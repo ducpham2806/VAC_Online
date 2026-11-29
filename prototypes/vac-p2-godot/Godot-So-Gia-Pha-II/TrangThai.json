@@ -1,0 +1,95 @@
+{
+  "chapter": "Chương 2 (Lv.3): Mùi Khói Bếp Của Mẹ & Bí Mật Đáy Ao",
+  "minLevel": 3,
+  "live": false,
+  "ordinary": {
+    "before": [
+      {
+        "key": "DREDGE",
+        "have": 0,
+        "target": 1,
+        "done": false
+      },
+      {
+        "key": "APPLY_MUD",
+        "have": 0,
+        "target": 1,
+        "done": false
+      }
+    ],
+    "dredged": [
+      {
+        "key": "DREDGE",
+        "have": 1,
+        "target": 1,
+        "done": true
+      },
+      {
+        "key": "APPLY_MUD",
+        "have": 0,
+        "target": 1,
+        "done": false
+      }
+    ],
+    "applied": [
+      {
+        "key": "DREDGE",
+        "have": 1,
+        "target": 1,
+        "done": true
+      },
+      {
+        "key": "APPLY_MUD",
+        "have": 1,
+        "target": 1,
+        "done": true
+      }
+    ],
+    "isGolden": false
+  },
+  "golden": {
+    "before": [
+      {
+        "key": "DREDGE",
+        "have": 0,
+        "target": 1,
+        "done": false
+      },
+      {
+        "key": "APPLY_MUD",
+        "have": 0,
+        "target": 1,
+        "done": false
+      }
+    ],
+    "dredged": [
+      {
+        "key": "DREDGE",
+        "have": 1,
+        "target": 1,
+        "done": true
+      },
+      {
+        "key": "APPLY_MUD",
+        "have": 0,
+        "target": 1,
+        "done": false
+      }
+    ],
+    "applied": [
+      {
+        "key": "DREDGE",
+        "have": 1,
+        "target": 1,
+        "done": true
+      },
+      {
+        "key": "APPLY_MUD",
+        "have": 1,
+        "target": 1,
+        "done": true
+      }
+    ],
+    "isGolden": true
+  }
+}

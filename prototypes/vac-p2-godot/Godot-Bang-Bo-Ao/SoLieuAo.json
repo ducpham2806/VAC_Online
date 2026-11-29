@@ -1,0 +1,16 @@
+{
+  "source": "offline engine pond harvest / decoded save; not connected",
+  "capacity": 10,
+  "waiting_before_harvest": {
+    "pondMudCounter": 9
+  },
+  "ready_after_harvest": {
+    "pondMudCounter": 10
+  },
+  "ready_after_reopen": {
+    "pondMudCounter": 10
+  },
+  "ready_after_next_harvest": {
+    "pondMudCounter": 10
+  }
+}

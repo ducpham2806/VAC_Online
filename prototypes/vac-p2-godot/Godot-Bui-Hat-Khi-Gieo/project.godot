@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="VAC - Bụi hạt khi gieo (cảnh thử)"
+run/main_scene="res://Preview.tscn"
+[display]
+window/size/viewport_width=650
+window/size/viewport_height=420
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.126,0.087,0.060,1)

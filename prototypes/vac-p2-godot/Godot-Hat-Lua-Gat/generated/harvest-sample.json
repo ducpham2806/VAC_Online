@@ -1,0 +1,66 @@
+[
+  {
+    "plotIds": [
+      "P5_7",
+      "P8_7"
+    ],
+    "receipts": [
+      {
+        "serial": 1,
+        "ok": false,
+        "source": "HARVEST",
+        "tileId": "P5_7"
+      },
+      {
+        "serial": 2,
+        "ok": true,
+        "source": "HARVEST",
+        "tileId": "P5_7"
+      },
+      {
+        "serial": 3,
+        "ok": false,
+        "source": "HARVEST",
+        "tileId": "P5_7"
+      },
+      {
+        "serial": 4,
+        "ok": true,
+        "source": "HARVEST",
+        "tileId": "P8_7"
+      }
+    ]
+  },
+  {
+    "plotIds": [
+      "P5_7",
+      "P8_7"
+    ],
+    "receipts": [
+      {
+        "serial": 1,
+        "ok": false,
+        "source": "HARVEST",
+        "tileId": "P8_7"
+      },
+      {
+        "serial": 2,
+        "ok": true,
+        "source": "HARVEST",
+        "tileId": "P8_7"
+      },
+      {
+        "serial": 3,
+        "ok": false,
+        "source": "HARVEST",
+        "tileId": "P8_7"
+      },
+      {
+        "serial": 4,
+        "ok": true,
+        "source": "HARVEST",
+        "tileId": "P5_7"
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://asset/AnhHoangKim.gd" id="1"]
+[ext_resource type="Texture2D" path="res://asset/anh_hoang_kim_01.svg" id="2"]
+[ext_resource type="Texture2D" path="res://asset/anh_hoang_kim_02.svg" id="3"]
+[ext_resource type="Texture2D" path="res://asset/anh_hoang_kim_03.svg" id="4"]
+[ext_resource type="Texture2D" path="res://asset/anh_hoang_kim_04.svg" id="5"]
+
+[sub_resource type="SpriteFrames" id="Burst"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("2")}, {"duration": 1.0, "texture": ExtResource("3")}, {"duration": 1.0, "texture": ExtResource("4")}, {"duration": 1.0, "texture": ExtResource("5")}],
+"loop": false,
+"name": &"burst",
+"speed": 8.0
+}]
+
+[node name="AnhHoangKim" type="AnimatedSprite2D"]
+visible = false
+texture_filter = 1
+sprite_frames = SubResource("Burst")
+animation = &"burst"
+offset = Vector2(0, -13)
+script = ExtResource("1")

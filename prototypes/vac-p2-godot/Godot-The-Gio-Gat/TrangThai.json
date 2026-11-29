@@ -1,0 +1,15 @@
+{
+  "source": "offline parseActions/serverApply/loadServerSave",
+  "growing_before": {
+    "marker": "growing",
+    "itemId": "CROP_01"
+  },
+  "ready_at": {
+    "marker": "ready",
+    "itemId": "CROP_01"
+  },
+  "empty_after": {
+    "marker": "empty",
+    "itemId": null
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "species": "ANI_01",
+  "locked": {
+    "coopOpen": false,
+    "zone": null,
+    "itemId": null,
+    "cycles": null,
+    "ripe": false
+  },
+  "empty": {
+    "coopOpen": true,
+    "zone": "COOP",
+    "itemId": null,
+    "cycles": null,
+    "ripe": false
+  },
+  "growing": {
+    "coopOpen": true,
+    "zone": "COOP",
+    "itemId": "ANI_01",
+    "cycles": 5,
+    "ripe": false
+  },
+  "many": {
+    "coopOpen": true,
+    "zone": "COOP",
+    "itemId": "ANI_01",
+    "cycles": 5,
+    "ripe": true
+  },
+  "laterGrowing": {
+    "coopOpen": true,
+    "zone": "COOP",
+    "itemId": "ANI_01",
+    "cycles": 1,
+    "ripe": false
+  },
+  "last": {
+    "coopOpen": true,
+    "zone": "COOP",
+    "itemId": "ANI_01",
+    "cycles": 1,
+    "ripe": true
+  },
+  "gone": {
+    "coopOpen": true,
+    "zone": "COOP",
+    "itemId": null,
+    "cycles": null,
+    "ripe": false
+  },
+  "neighbor": {
+    "coopOpen": true,
+    "zone": "COOP",
+    "itemId": "ANI_01",
+    "cycles": 5,
+    "ripe": true
+  },
+  "restarted": {
+    "coopOpen": true,
+    "zone": "COOP",
+    "itemId": "ANI_01",
+    "cycles": 5,
+    "ripe": false
+  }
+}

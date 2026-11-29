@@ -1,0 +1,60 @@
+import { writeFileSync } from "node:fs";
+import { expect,it,vi } from "vitest";
+import { sliceUnlockLevel } from "../src/data/sliceContent";
+import { estateOf, plotId, RECLAIM_REGIONS, reclaimCost } from "../src/domain/estate";
+import { EXPAND_STAMINA, findItem, MUD_ITEM_ID, type FarmSave } from "../src/domain/farm";
+import { SEASON_EPOCH_MS } from "../src/domain/season";
+import { parseActions,serverApply } from "../src/engine/sliceServer";
+import { newSliceSave } from "../src/game/slice/sliceSave";
+import { prepareP2Mud,applyP2Mud } from "./p2-mud-target";
+const at=SEASON_EPOCH_MS+86_400_000;
+const clone=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
+const action=(type:string,tileId:string,itemId?:string)=>({type,tileId,...(itemId?{itemId}:{})});
+function run(save:FarmSave, now:number, ...intents:unknown[]){
+  const parsed=parseActions(clone(intents));
+  if(!parsed) throw Error("invalid fixture action");
+  const result=serverApply(clone(save),parsed,now,()=>0);
+  expect(result.results.map(r=>r.ok)).toEqual(intents.map(()=>true));
+  return clone(result.save);
+}
+const rows: unknown[]=[];
+it.each(["CROP_01","CROP_02"])("native handoff fixture confirms changed intent %s on original and reclaimed plots", cropId=>{
+  const farm=newSliceSave(at), crop=findItem(cropId), primary=farm.tiles.find(t=>t.zoneType==="LAND");
+  const claim=RECLAIM_REGIONS[0]?.[0];
+  if(!crop||!primary||!claim) throw Error("fixture tiles unavailable");
+  const a=primary.id,b=plotId(claim.x,claim.y);
+  const land=run({...farm,level:sliceUnlockLevel(crop),stamina:EXPAND_STAMINA,
+    gold:reclaimCost(0)+4*crop.buyCostGold,inventory:{[MUD_ITEM_ID]:1}},at,{type:"RECLAIM",regionIndex:0});
+  expect(estateOf(land).reclaimed).toBe(1);
+  const dry=run(land,at,action("PLANT",a,cropId),action("PLANT",b,cropId));
+  const dryA=prepareP2Mud(dry,a,at);
+  expect(dryA).toMatchObject({ok:false,reason:"NEED_WATER"});
+  const singleWet=run(dry,at,action("WATER",a));
+  const wet=run(singleWet,at,action("WATER",b));
+  const validA=prepareP2Mud(wet,a,at+1), validB=prepareP2Mud(wet,b,at+1);
+  if(!validA.ok||!validB.ok) throw Error("eligible fixture missing");
+  const usedElsewhere=applyP2Mud(wet,validB.intent,at+1,()=>0);
+  if(!usedElsewhere.ok) throw Error(usedElsewhere.reason);
+  const noMudA=prepareP2Mud(clone(usedElsewhere.save),a,at+1);
+  expect(noMudA).toMatchObject({ok:false,reason:"NO_MUD"});
+  expect(usedElsewhere.save.tiles.find(t=>t.id===a)).toEqual(wet.tiles.find(t=>t.id===a));
+
+  const due=wet.tiles.find(t=>t.id===a)?.matureAt;
+  if(typeof due!=="number") throw Error("no crop due");
+  const expiredA=prepareP2Mud(wet,a,due);
+  expect(expiredA).toMatchObject({ok:false,reason:"READY_TO_HARVEST"});
+  const newPlant=run(wet,due,action("HARVEST",a),action("PLANT",a,cropId),action("WATER",a));
+  const newA=prepareP2Mud(newPlant,a,due+1);
+  if(!newA.ok) throw Error("refreshed fixture invalid");
+  expect(newA.intent.itemId).toBe(validA.intent.itemId);
+  expect(newA.intent.plantedAt).not.toBe(validA.intent.plantedAt);
+  const random=vi.fn(()=>0);
+  expect(applyP2Mud(newPlant,validA.intent,due+1,random)).toMatchObject({ok:false,reason:"STALE_CROP"});
+  expect(random).not.toHaveBeenCalled();
+  const accepted=applyP2Mud(newPlant,newA.intent,due+1,random);
+  if(!accepted.ok) throw Error(accepted.reason);
+  expect(random).toHaveBeenCalledTimes(1);
+  expect(accepted.save.inventory[MUD_ITEM_ID]).toBe(0);
+  rows.push({a,b,cropId,estate:estateOf(wet), dryA,validA,validB,expiredA,newA,noMudA});
+  if(cropId==="CROP_02"&&process.env.VAC_ART_FIXTURE) writeFileSync(process.env.VAC_ART_FIXTURE,JSON.stringify(rows,null,2)+"\n");
+});

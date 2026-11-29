@@ -1,0 +1,14 @@
+config_version=5
+[application]
+config/name="VAC · Gợn mặt ao (cảnh thử)"
+run/main_scene="res://Preview.tscn"
+[display]
+window/size/viewport_width=680
+window/size/viewport_height=570
+window/size/window_width_override=680
+window/size/window_height_override=570
+window/stretch/mode="canvas_items"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.12, 0.079, 0.059, 1)

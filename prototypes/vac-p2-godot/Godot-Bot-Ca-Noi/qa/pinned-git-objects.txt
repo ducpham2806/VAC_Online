@@ -1,0 +1,9 @@
+800c51b598da41d31dcd6d99ab65005d15544bdc  animal_slot.gd
+998d9a4b6cae314c9a44483cf4b928d3c910ac8c  animal_slot.tscn
+0454c14a43ac1ceb34f0175c89b506f5cf0da6c0  generated/AQUA_01_0.png
+eb4501c0f1bddfb9b4f5fbc735e5115c1094d4e3  generated/AQUA_01_1.png
+280132e6c33e3b68cbdcefc1770502dd27eb6770  generated/tile_grass_xuan.png
+f187e1bc858315c48df94cf08fd857b1b0f10e3a  sprites/ANI_01_stride.png
+6d2dbee081ee0d6d6010ce8a7a10ad0b958de3d1  sprites/ANI_03_stride.png
+41d61aa7616dd7def793120a4ed542d5152114b3  pinned/estate_features.tscn.txt
+76473035479f56456ff447f9da81e35c7e77b4ea  qa/vac_base.gpl

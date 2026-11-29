@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://asset/BangBoAo.tscn" id="1"]
+
+[ext_resource type="Script" path="res://PondReadout.gd" id="2"]
+
+[node name="ThuBangBoAo" type="Node2D"]
+script = ExtResource("2")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 68.0
+offset_top = 35.0
+theme_override_colors/font_color = Color(1, 0.973, 0.922, 1)
+theme_override_font_sizes/font_size = 28
+text = "VAC Online · Bảng bờ ao"
+
+[node name="Sub" type="Label" parent="."]
+offset_left = 68.0
+offset_top = 78.0
+theme_override_colors/font_color = Color(0.878, 0.78, 0.604, 1)
+theme_override_font_sizes/font_size = 16
+text = "Chương 2 · hai ảnh chụp dữ liệu engine ngoại tuyến; không có nút vét"
+
+[node name="Waiting" parent="." instance=ExtResource("1")]
+position = Vector2(264, 348)
+scale = Vector2(7, 7)
+
+[node name="Ready" parent="." instance=ExtResource("1")]
+position = Vector2(696, 348)
+scale = Vector2(7, 7)
+du_bun = true
+
+[node name="WaitingLabel" type="Label" parent="."]
+offset_left = 190.0
+offset_top = 411.0
+theme_override_colors/font_color = Color(0.953, 0.89, 0.765, 1)
+theme_override_font_sizes/font_size = 23
+text = "01  CHỜ BÙN"
+
+[node name="ReadyLabel" type="Label" parent="."]
+offset_left = 632.0
+offset_top = 411.0
+theme_override_colors/font_color = Color(0.953, 0.89, 0.765, 1)
+theme_override_font_sizes/font_size = 23
+text = "02  ĐỦ BÙN"

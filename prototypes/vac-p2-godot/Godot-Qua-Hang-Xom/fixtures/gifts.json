@@ -1,0 +1,182 @@
+[
+  {
+    "npc": "BAC_BAY",
+    "item": "CROP_01",
+    "states": [
+      {
+        "key": "empty",
+        "action": "GIFT",
+        "npc": "BAC_BAY",
+        "item": "CROP_01",
+        "ok": false,
+        "day": 20461,
+        "points": 0,
+        "gain": 0,
+        "liked": false,
+        "stock": 0
+      },
+      {
+        "key": "ready",
+        "action": "HARVEST",
+        "npc": "BAC_BAY",
+        "item": "CROP_01",
+        "ok": true,
+        "day": 20461,
+        "points": 0,
+        "gain": 0,
+        "liked": false,
+        "stock": 2
+      },
+      {
+        "key": "first",
+        "action": "GIFT",
+        "npc": "BAC_BAY",
+        "item": "CROP_01",
+        "ok": true,
+        "day": 20461,
+        "points": 80,
+        "gain": 80,
+        "liked": true,
+        "stock": 1
+      },
+      {
+        "key": "repeat",
+        "action": "GIFT",
+        "npc": "BAC_BAY",
+        "item": "CROP_01",
+        "ok": false,
+        "day": 20461,
+        "points": 80,
+        "gain": 0,
+        "liked": true,
+        "stock": 1
+      },
+      {
+        "key": "restore",
+        "action": "RESTORE",
+        "npc": "BAC_BAY",
+        "item": "CROP_01",
+        "ok": null,
+        "day": 20461,
+        "points": 80,
+        "gain": 0,
+        "liked": true,
+        "stock": 1
+      },
+      {
+        "key": "next",
+        "action": "GIFT",
+        "npc": "BAC_BAY",
+        "item": "CROP_01",
+        "ok": true,
+        "day": 20462,
+        "points": 160,
+        "gain": 80,
+        "liked": true,
+        "stock": 0
+      },
+      {
+        "key": "after",
+        "action": "RESTORE",
+        "npc": "BAC_BAY",
+        "item": "CROP_01",
+        "ok": null,
+        "day": 20462,
+        "points": 160,
+        "gain": 0,
+        "liked": true,
+        "stock": 0
+      }
+    ]
+  },
+  {
+    "npc": "CO_HUONG",
+    "item": "CROP_02",
+    "states": [
+      {
+        "key": "empty",
+        "action": "GIFT",
+        "npc": "CO_HUONG",
+        "item": "CROP_02",
+        "ok": false,
+        "day": 20461,
+        "points": 0,
+        "gain": 0,
+        "liked": false,
+        "stock": 0
+      },
+      {
+        "key": "ready",
+        "action": "HARVEST",
+        "npc": "CO_HUONG",
+        "item": "CROP_02",
+        "ok": true,
+        "day": 20461,
+        "points": 0,
+        "gain": 0,
+        "liked": false,
+        "stock": 2
+      },
+      {
+        "key": "first",
+        "action": "GIFT",
+        "npc": "CO_HUONG",
+        "item": "CROP_02",
+        "ok": true,
+        "day": 20461,
+        "points": 80,
+        "gain": 80,
+        "liked": true,
+        "stock": 1
+      },
+      {
+        "key": "repeat",
+        "action": "GIFT",
+        "npc": "CO_HUONG",
+        "item": "CROP_02",
+        "ok": false,
+        "day": 20461,
+        "points": 80,
+        "gain": 0,
+        "liked": true,
+        "stock": 1
+      },
+      {
+        "key": "restore",
+        "action": "RESTORE",
+        "npc": "CO_HUONG",
+        "item": "CROP_02",
+        "ok": null,
+        "day": 20461,
+        "points": 80,
+        "gain": 0,
+        "liked": true,
+        "stock": 1
+      },
+      {
+        "key": "next",
+        "action": "GIFT",
+        "npc": "CO_HUONG",
+        "item": "CROP_02",
+        "ok": true,
+        "day": 20462,
+        "points": 160,
+        "gain": 80,
+        "liked": true,
+        "stock": 0
+      },
+      {
+        "key": "after",
+        "action": "RESTORE",
+        "npc": "CO_HUONG",
+        "item": "CROP_02",
+        "ok": null,
+        "day": 20462,
+        "points": 160,
+        "gain": 0,
+        "liked": true,
+        "stock": 0
+      }
+    ]
+  }
+]

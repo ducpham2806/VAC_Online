@@ -1,0 +1,66 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://asset/TheMucTieu.tscn" id="1"]
+[ext_resource type="Script" path="res://DocMau.gd" id="2"]
+[ext_resource type="Texture2D" path="res://asset/vet_bun.svg" id="3"]
+[ext_resource type="Texture2D" path="res://asset/bon_bun.svg" id="4"]
+
+[node name="SoGiaPhaHai" type="Node2D"]
+texture_filter = 1
+script = ExtResource("2")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 50.0
+offset_top = 22.0
+theme_override_font_sizes/font_size = 32
+text = "VAC Online · Sổ Gia Phả II"
+
+[node name="Subtitle" type="Label" parent="."]
+offset_left = 50.0
+offset_top = 72.0
+theme_override_font_sizes/font_size = 18
+text = "Mùi Khói Bếp Của Mẹ & Bí Mật Đáy Ao"
+
+[node name="DredgeIcon" type="Sprite2D" parent="."]
+position = Vector2(85, 139)
+scale = Vector2(2, 2)
+texture = ExtResource("3")
+
+[node name="ApplyIcon" type="Sprite2D" parent="."]
+position = Vector2(368, 139)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+
+[node name="DredgeText" type="Label" parent="."]
+offset_left = 124.0
+offset_top = 126.0
+theme_override_font_sizes/font_size = 19
+text = "Vét bùn đáy ao"
+
+[node name="ApplyText" type="Label" parent="."]
+offset_left = 406.0
+offset_top = 126.0
+theme_override_font_sizes/font_size = 19
+text = "Bón bùn phù sa"
+
+[node name="Before" parent="." instance=ExtResource("1")]
+position = Vector2(50, 190)
+label = "Trước khi vét"
+
+[node name="Dredged" parent="." instance=ExtResource("1")]
+position = Vector2(471, 190)
+label = "Đã vét"
+
+[node name="Ordinary" parent="." instance=ExtResource("1")]
+position = Vector2(50, 315)
+label = "Bón thường"
+
+[node name="Golden" parent="." instance=ExtResource("1")]
+position = Vector2(471, 315)
+label = "Bón ra Hoàng Kim"
+
+[node name="Mode" type="Label" parent="."]
+offset_left = 50.0
+offset_top = 452.0
+theme_override_font_sizes/font_size = 18
+text = "Cảnh minh họa mục tiêu. Không mở Chương 2 và không nhận thưởng."

@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="VAC · Thẻ sọt HTX — bản thử tài nguyên"
+run/main_scene="res://Preview.tscn"
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.12, 0.20, 0.15, 1)

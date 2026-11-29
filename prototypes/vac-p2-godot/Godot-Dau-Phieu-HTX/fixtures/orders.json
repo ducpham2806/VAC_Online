@@ -1,0 +1,284 @@
+[
+  {
+    "id": "CROP_01",
+    "slot": 0,
+    "states": [
+      {
+        "label": "open",
+        "action": "RESTORE",
+        "ok": null,
+        "slot": 0,
+        "from": 1,
+        "to": 1,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_01",
+            "qty": 3
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "qty": 3
+          },
+          {
+            "id": 3,
+            "item": "CROP_01",
+            "qty": 3
+          }
+        ],
+        "stock": 0,
+        "gold": 0
+      },
+      {
+        "label": "denied",
+        "action": "DELIVER_ORDER",
+        "ok": false,
+        "slot": 0,
+        "from": 1,
+        "to": 1,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_01",
+            "qty": 3
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "qty": 3
+          },
+          {
+            "id": 3,
+            "item": "CROP_01",
+            "qty": 3
+          }
+        ],
+        "stock": 0,
+        "gold": 0
+      },
+      {
+        "label": "ready",
+        "action": "HARVEST",
+        "ok": true,
+        "slot": 0,
+        "from": 1,
+        "to": 1,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_01",
+            "qty": 3
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "qty": 3
+          },
+          {
+            "id": 3,
+            "item": "CROP_01",
+            "qty": 3
+          }
+        ],
+        "stock": 4,
+        "gold": 0
+      },
+      {
+        "label": "accepted",
+        "action": "DELIVER_ORDER",
+        "ok": true,
+        "slot": 0,
+        "from": 1,
+        "to": 4,
+        "board": [
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "qty": 3
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "qty": 3
+          },
+          {
+            "id": 3,
+            "item": "CROP_01",
+            "qty": 3
+          }
+        ],
+        "stock": 1,
+        "gold": 14
+      },
+      {
+        "label": "restore",
+        "action": "RESTORE",
+        "ok": null,
+        "slot": 0,
+        "from": 4,
+        "to": 4,
+        "board": [
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "qty": 3
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "qty": 3
+          },
+          {
+            "id": 3,
+            "item": "CROP_01",
+            "qty": 3
+          }
+        ],
+        "stock": 1,
+        "gold": 0
+      }
+    ]
+  },
+  {
+    "id": "CROP_02",
+    "slot": 2,
+    "states": [
+      {
+        "label": "open",
+        "action": "RESTORE",
+        "ok": null,
+        "slot": 2,
+        "from": 3,
+        "to": 3,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_02",
+            "qty": 3
+          },
+          {
+            "id": 2,
+            "item": "CROP_02",
+            "qty": 3
+          },
+          {
+            "id": 3,
+            "item": "CROP_02",
+            "qty": 3
+          }
+        ],
+        "stock": 0,
+        "gold": 0
+      },
+      {
+        "label": "denied",
+        "action": "DELIVER_ORDER",
+        "ok": false,
+        "slot": 2,
+        "from": 3,
+        "to": 3,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_02",
+            "qty": 3
+          },
+          {
+            "id": 2,
+            "item": "CROP_02",
+            "qty": 3
+          },
+          {
+            "id": 3,
+            "item": "CROP_02",
+            "qty": 3
+          }
+        ],
+        "stock": 0,
+        "gold": 0
+      },
+      {
+        "label": "ready",
+        "action": "HARVEST",
+        "ok": true,
+        "slot": 2,
+        "from": 3,
+        "to": 3,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_02",
+            "qty": 3
+          },
+          {
+            "id": 2,
+            "item": "CROP_02",
+            "qty": 3
+          },
+          {
+            "id": 3,
+            "item": "CROP_02",
+            "qty": 3
+          }
+        ],
+        "stock": 4,
+        "gold": 0
+      },
+      {
+        "label": "accepted",
+        "action": "DELIVER_ORDER",
+        "ok": true,
+        "slot": 2,
+        "from": 3,
+        "to": 4,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_02",
+            "qty": 3
+          },
+          {
+            "id": 2,
+            "item": "CROP_02",
+            "qty": 3
+          },
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "qty": 3
+          }
+        ],
+        "stock": 1,
+        "gold": 22
+      },
+      {
+        "label": "restore",
+        "action": "RESTORE",
+        "ok": null,
+        "slot": 2,
+        "from": 4,
+        "to": 4,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_02",
+            "qty": 3
+          },
+          {
+            "id": 2,
+            "item": "CROP_02",
+            "qty": 3
+          },
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "qty": 3
+          }
+        ],
+        "stock": 1,
+        "gold": 0
+      }
+    ]
+  }
+]

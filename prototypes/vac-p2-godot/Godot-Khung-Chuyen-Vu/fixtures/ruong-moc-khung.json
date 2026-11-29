@@ -1,0 +1,292 @@
+{
+  "cuts": [
+    0.25,
+    0.6
+  ],
+  "rows": [
+    {
+      "cropId": "CROP_01",
+      "where": "original",
+      "wet": false,
+      "tile": {
+        "id": "P5_7",
+        "tileX": 5,
+        "tileY": 7,
+        "zoneType": "LAND",
+        "itemId": "CROP_01",
+        "plantedAt": 1767632400000,
+        "matureAt": 1767632508000,
+        "watered": false,
+        "mudApplied": false,
+        "isGolden": false,
+        "totalYield": 2,
+        "remainingYield": 2,
+        "harvestsLeft": 1
+      },
+      "after": {
+        "id": "P5_7",
+        "tileX": 5,
+        "tileY": 7,
+        "zoneType": "LAND",
+        "itemId": null,
+        "plantedAt": null,
+        "matureAt": null,
+        "watered": false,
+        "mudApplied": false,
+        "isGolden": false,
+        "totalYield": 2,
+        "remainingYield": 2
+      },
+      "samples": [
+        {
+          "at": 1767632400000,
+          "stage": 0,
+          "frame": "CROP_01_0"
+        },
+        {
+          "at": 1767632426999,
+          "stage": 0,
+          "frame": "CROP_01_0"
+        },
+        {
+          "at": 1767632427000,
+          "stage": 1,
+          "frame": "CROP_01_1"
+        },
+        {
+          "at": 1767632464799,
+          "stage": 1,
+          "frame": "CROP_01_1"
+        },
+        {
+          "at": 1767632464800,
+          "stage": 2,
+          "frame": "CROP_01_2"
+        },
+        {
+          "at": 1767632507999,
+          "stage": 2,
+          "frame": "CROP_01_2"
+        },
+        {
+          "at": 1767632508000,
+          "stage": 3,
+          "frame": "CROP_01_3"
+        }
+      ]
+    },
+    {
+      "cropId": "CROP_01",
+      "where": "reclaimed",
+      "wet": true,
+      "tile": {
+        "id": "P8_7",
+        "tileX": 8,
+        "tileY": 7,
+        "zoneType": "LAND",
+        "itemId": "CROP_01",
+        "plantedAt": 1767632400000,
+        "matureAt": 1767632491809,
+        "watered": true,
+        "mudApplied": false,
+        "isGolden": false,
+        "totalYield": 2,
+        "remainingYield": 2,
+        "harvestsLeft": 1
+      },
+      "after": {
+        "id": "P8_7",
+        "tileX": 8,
+        "tileY": 7,
+        "zoneType": "LAND",
+        "itemId": null,
+        "plantedAt": null,
+        "matureAt": null,
+        "watered": false,
+        "mudApplied": false,
+        "isGolden": false,
+        "totalYield": 2,
+        "remainingYield": 2
+      },
+      "samples": [
+        {
+          "at": 1767632400000,
+          "stage": 0,
+          "frame": "CROP_01_0"
+        },
+        {
+          "at": 1767632422952,
+          "stage": 0,
+          "frame": "CROP_01_0"
+        },
+        {
+          "at": 1767632422953,
+          "stage": 1,
+          "frame": "CROP_01_1"
+        },
+        {
+          "at": 1767632455085,
+          "stage": 1,
+          "frame": "CROP_01_1"
+        },
+        {
+          "at": 1767632455086,
+          "stage": 2,
+          "frame": "CROP_01_2"
+        },
+        {
+          "at": 1767632491808,
+          "stage": 2,
+          "frame": "CROP_01_2"
+        },
+        {
+          "at": 1767632491809,
+          "stage": 3,
+          "frame": "CROP_01_3"
+        }
+      ]
+    },
+    {
+      "cropId": "CROP_02",
+      "where": "original",
+      "wet": true,
+      "tile": {
+        "id": "P5_7",
+        "tileX": 5,
+        "tileY": 7,
+        "zoneType": "LAND",
+        "itemId": "CROP_02",
+        "plantedAt": 1767632400000,
+        "matureAt": 1767632583609,
+        "watered": true,
+        "mudApplied": false,
+        "isGolden": false,
+        "totalYield": 2,
+        "remainingYield": 2,
+        "harvestsLeft": 1
+      },
+      "after": {
+        "id": "P5_7",
+        "tileX": 5,
+        "tileY": 7,
+        "zoneType": "LAND",
+        "itemId": null,
+        "plantedAt": null,
+        "matureAt": null,
+        "watered": false,
+        "mudApplied": false,
+        "isGolden": false,
+        "totalYield": 2,
+        "remainingYield": 2
+      },
+      "samples": [
+        {
+          "at": 1767632400000,
+          "stage": 0,
+          "frame": "CROP_02_0"
+        },
+        {
+          "at": 1767632445902,
+          "stage": 0,
+          "frame": "CROP_02_0"
+        },
+        {
+          "at": 1767632445903,
+          "stage": 1,
+          "frame": "CROP_02_1"
+        },
+        {
+          "at": 1767632510165,
+          "stage": 1,
+          "frame": "CROP_02_1"
+        },
+        {
+          "at": 1767632510166,
+          "stage": 2,
+          "frame": "CROP_02_2"
+        },
+        {
+          "at": 1767632583608,
+          "stage": 2,
+          "frame": "CROP_02_2"
+        },
+        {
+          "at": 1767632583609,
+          "stage": 3,
+          "frame": "CROP_02_3"
+        }
+      ]
+    },
+    {
+      "cropId": "CROP_02",
+      "where": "reclaimed",
+      "wet": false,
+      "tile": {
+        "id": "P8_7",
+        "tileX": 8,
+        "tileY": 7,
+        "zoneType": "LAND",
+        "itemId": "CROP_02",
+        "plantedAt": 1767632400000,
+        "matureAt": 1767632616000,
+        "watered": false,
+        "mudApplied": false,
+        "isGolden": false,
+        "totalYield": 2,
+        "remainingYield": 2,
+        "harvestsLeft": 1
+      },
+      "after": {
+        "id": "P8_7",
+        "tileX": 8,
+        "tileY": 7,
+        "zoneType": "LAND",
+        "itemId": null,
+        "plantedAt": null,
+        "matureAt": null,
+        "watered": false,
+        "mudApplied": false,
+        "isGolden": false,
+        "totalYield": 2,
+        "remainingYield": 2
+      },
+      "samples": [
+        {
+          "at": 1767632400000,
+          "stage": 0,
+          "frame": "CROP_02_0"
+        },
+        {
+          "at": 1767632453999,
+          "stage": 0,
+          "frame": "CROP_02_0"
+        },
+        {
+          "at": 1767632454000,
+          "stage": 1,
+          "frame": "CROP_02_1"
+        },
+        {
+          "at": 1767632529599,
+          "stage": 1,
+          "frame": "CROP_02_1"
+        },
+        {
+          "at": 1767632529600,
+          "stage": 2,
+          "frame": "CROP_02_2"
+        },
+        {
+          "at": 1767632615999,
+          "stage": 2,
+          "frame": "CROP_02_2"
+        },
+        {
+          "at": 1767632616000,
+          "stage": 3,
+          "frame": "CROP_02_3"
+        }
+      ]
+    }
+  ]
+}

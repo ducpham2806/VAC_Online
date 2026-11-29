@@ -1,0 +1,86 @@
+[
+  {
+    "shortGold": false,
+    "receipts": [
+      {
+        "id": 1,
+        "kind": "REPAIR",
+        "structure": "WELL",
+        "ok": false,
+        "repaired": false,
+        "stamina": 50,
+        "stones": 3
+      },
+      {
+        "id": 2,
+        "kind": "CLEAR",
+        "structure": "",
+        "ok": true,
+        "repaired": false,
+        "stamina": 48,
+        "stones": 6
+      },
+      {
+        "id": 3,
+        "kind": "REPAIR",
+        "structure": "WELL",
+        "ok": true,
+        "repaired": true,
+        "stamina": 48,
+        "stones": 2
+      },
+      {
+        "id": 4,
+        "kind": "REPAIR",
+        "structure": "WELL",
+        "ok": false,
+        "repaired": true,
+        "stamina": 48,
+        "stones": 2
+      }
+    ],
+    "restored": true
+  },
+  {
+    "shortGold": true,
+    "receipts": [
+      {
+        "id": 1,
+        "kind": "REPAIR",
+        "structure": "WELL",
+        "ok": false,
+        "repaired": false,
+        "stamina": 50,
+        "stones": 4
+      },
+      {
+        "id": 2,
+        "kind": "SELL",
+        "structure": "",
+        "ok": true,
+        "repaired": false,
+        "stamina": 50,
+        "stones": 4
+      },
+      {
+        "id": 3,
+        "kind": "REPAIR",
+        "structure": "WELL",
+        "ok": true,
+        "repaired": true,
+        "stamina": 50,
+        "stones": 0
+      },
+      {
+        "id": 4,
+        "kind": "REPAIR",
+        "structure": "WELL",
+        "ok": false,
+        "repaired": true,
+        "stamina": 50,
+        "stones": 0
+      }
+    ],
+    "restored": true
+  }
+]
