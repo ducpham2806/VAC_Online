@@ -1,0 +1,26 @@
+{
+  "target": "P5_7",
+  "golden": [
+    {
+      "kind": "golden",
+      "tileId": "P5_7"
+    }
+  ],
+  "ordinary": [],
+  "stable": [],
+  "rejected": [],
+  "collected": [
+    {
+      "kind": "harvest",
+      "tileId": "P5_7",
+      "text": "+6 🌾"
+    }
+  ],
+  "differentTile": [
+    {
+      "kind": "golden",
+      "tileId": "P6_7"
+    }
+  ],
+  "bulk": []
+}

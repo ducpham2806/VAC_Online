@@ -1,0 +1,13 @@
+{
+  "source": "offline parseActions/serverApply/effectiveCharAt",
+  "locked": {
+    "marker": "locked",
+    "mapTile": "w",
+    "plotPresent": false
+  },
+  "open": {
+    "marker": "open",
+    "mapTile": "F",
+    "plotPresent": true
+  }
+}

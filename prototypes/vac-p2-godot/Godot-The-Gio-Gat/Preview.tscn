@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://asset/TheGioGat.tscn" id="1"]
+[ext_resource type="Script" path="res://DocMau.gd" id="2"]
+
+[node name="ThuTheGioGat" type="Node2D"]
+script = ExtResource("2")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 38.0
+theme_override_font_sizes/font_size = 31
+text = "VAC Online · Thẻ giờ gặt"
+
+[node name="Sub" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 88.0
+theme_override_font_sizes/font_size = 18
+text = "Mẫu từ engine ngoại tuyến: trước hạn, đúng hạn, sau khi gặt"
+
+[node name="DangLon" parent="." instance=ExtResource("1")]
+position = Vector2(198, 349)
+scale = Vector2(7, 7)
+
+[node name="DenGio" parent="." instance=ExtResource("1")]
+position = Vector2(480, 349)
+scale = Vector2(7, 7)
+
+[node name="DaGat" parent="." instance=ExtResource("1")]
+position = Vector2(762, 349)
+scale = Vector2(7, 7)
+
+[node name="A" type="Label" parent="."]
+offset_left = 145.0
+offset_top = 385.0
+theme_override_font_sizes/font_size = 22
+text = "Đang lớn"
+
+[node name="B" type="Label" parent="."]
+offset_left = 422.0
+offset_top = 385.0
+theme_override_font_sizes/font_size = 22
+text = "Đến giờ gặt"
+
+[node name="C" type="Label" parent="."]
+offset_left = 696.0
+offset_top = 385.0
+theme_override_font_sizes/font_size = 22
+text = "Ô đã trống"

@@ -1,0 +1,94 @@
+[
+  {
+    "plotIds": [
+      "P5_7",
+      "P8_7"
+    ],
+    "receipts": [
+      {
+        "serial": 1,
+        "source": "PLANT",
+        "tileId": "P5_9",
+        "cropId": "CROP_01",
+        "ok": false
+      },
+      {
+        "serial": 2,
+        "source": "PLANT",
+        "tileId": "P5_7",
+        "cropId": "CROP_01",
+        "ok": true
+      },
+      {
+        "serial": 3,
+        "source": "PLANT",
+        "tileId": "P5_7",
+        "cropId": "CROP_01",
+        "ok": false
+      },
+      {
+        "serial": 4,
+        "source": "PLANT",
+        "tileId": "P8_7",
+        "cropId": "CROP_02",
+        "ok": true
+      }
+    ],
+    "loaded": [
+      {
+        "tileId": "P5_7",
+        "cropId": "CROP_01"
+      },
+      {
+        "tileId": "P8_7",
+        "cropId": "CROP_02"
+      }
+    ]
+  },
+  {
+    "plotIds": [
+      "P5_7",
+      "P8_7"
+    ],
+    "receipts": [
+      {
+        "serial": 1,
+        "source": "PLANT",
+        "tileId": "P5_9",
+        "cropId": "CROP_01",
+        "ok": false
+      },
+      {
+        "serial": 2,
+        "source": "PLANT",
+        "tileId": "P8_7",
+        "cropId": "CROP_01",
+        "ok": true
+      },
+      {
+        "serial": 3,
+        "source": "PLANT",
+        "tileId": "P8_7",
+        "cropId": "CROP_01",
+        "ok": false
+      },
+      {
+        "serial": 4,
+        "source": "PLANT",
+        "tileId": "P5_7",
+        "cropId": "CROP_02",
+        "ok": true
+      }
+    ],
+    "loaded": [
+      {
+        "tileId": "P5_7",
+        "cropId": "CROP_02"
+      },
+      {
+        "tileId": "P8_7",
+        "cropId": "CROP_01"
+      }
+    ]
+  }
+]

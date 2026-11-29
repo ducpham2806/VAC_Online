@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://asset/DauRo.tscn" id="1"]
+[ext_resource type="Script" path="res://DocMau.gd" id="2"]
+
+[node name="ThuDauRo" type="Node2D"]
+script = ExtResource("2")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 38.0
+theme_override_font_sizes/font_size = 31
+text = "VAC Online · Dấu rổ trứng Gà Ri"
+
+[node name="Sub" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 88.0
+theme_override_font_sizes/font_size = 18
+text = "Dữ liệu engine ngoại tuyến · Biểu tượng không chỉ số trứng nhận"
+
+[node name="Many" parent="." instance=ExtResource("1")]
+position = Vector2(175, 350)
+scale = Vector2(6, 6)
+
+[node name="Last" parent="." instance=ExtResource("1")]
+position = Vector2(480, 350)
+scale = Vector2(6, 6)
+
+[node name="Gone" parent="." instance=ExtResource("1")]
+position = Vector2(785, 350)
+scale = Vector2(6, 6)
+
+[node name="A" type="Label" parent="."]
+offset_left = 128.0
+offset_top = 385.0
+theme_override_font_sizes/font_size = 22
+text = "Còn nhiều lứa"
+
+[node name="B" type="Label" parent="."]
+offset_left = 391.0
+offset_top = 385.0
+theme_override_font_sizes/font_size = 22
+text = "Lứa cuối"
+
+[node name="C" type="Label" parent="."]
+offset_left = 694.0
+offset_top = 385.0
+theme_override_font_sizes/font_size = 22
+text = "Ô trống: ẩn dấu"

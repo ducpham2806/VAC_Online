@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="Script" path="res://Preview.gd" id="1"]
+[ext_resource type="Script" path="res://DemoNen.gd" id="2"]
+[ext_resource type="PackedScene" path="res://asset/DomDom.tscn" id="3"]
+
+[node name="ThuDomDom" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 50.0
+offset_top = 25.0
+theme_override_font_sizes/font_size = 30
+text = "VAC Online · Đom đóm ven bờ"
+
+[node name="Sub" type="Label" parent="."]
+offset_left = 50.0
+offset_top = 73.0
+text = "AR-31 · Ánh sáng lệch nhịp, cảnh thử không điều khiển giờ hoặc thời tiết"
+
+[node name="Landscape" type="Node2D" parent="."]
+position = Vector2(240, 103)
+scale = Vector2(3, 3)
+script = ExtResource("2")
+
+[node name="DomDom" parent="Landscape" instance=ExtResource("3")]
+
+[node name="Toggle" type="Button" parent="."]
+offset_left = 50.0
+offset_top = 491.0
+offset_right = 291.0
+offset_bottom = 532.0
+text = "Tắt đom đóm thử"

@@ -1,0 +1,144 @@
+[
+  {
+    "region": "NORTH",
+    "id": "PROD_01",
+    "duration": 300000,
+    "states": [
+      {
+        "key": "idle",
+        "action": "CLOCK",
+        "accepted": null,
+        "at": 0,
+        "id": null,
+        "readyAt": null
+      },
+      {
+        "key": "denied",
+        "action": "COOK",
+        "accepted": false,
+        "at": 0,
+        "id": null,
+        "readyAt": null
+      },
+      {
+        "key": "started",
+        "action": "COOK",
+        "accepted": true,
+        "at": 0,
+        "id": "PROD_01",
+        "readyAt": 300000
+      },
+      {
+        "key": "retry",
+        "action": "COOK",
+        "accepted": false,
+        "at": 77,
+        "id": "PROD_01",
+        "readyAt": 300000
+      },
+      {
+        "key": "early",
+        "action": "COLLECT_DISH",
+        "accepted": false,
+        "at": 299999,
+        "id": "PROD_01",
+        "readyAt": 300000
+      },
+      {
+        "key": "exact",
+        "action": "CLOCK",
+        "accepted": null,
+        "at": 300000,
+        "id": "PROD_01",
+        "readyAt": 300000
+      },
+      {
+        "key": "done",
+        "action": "COLLECT_DISH",
+        "accepted": true,
+        "at": 300000,
+        "id": null,
+        "readyAt": null
+      },
+      {
+        "key": "duplicate",
+        "action": "COLLECT_DISH",
+        "accepted": false,
+        "at": 300001,
+        "id": null,
+        "readyAt": null
+      }
+    ]
+  },
+  {
+    "region": "CENTRAL",
+    "id": "PROD_03",
+    "duration": 1080000,
+    "states": [
+      {
+        "key": "idle",
+        "action": "CLOCK",
+        "accepted": null,
+        "at": 0,
+        "id": null,
+        "readyAt": null
+      },
+      {
+        "key": "denied",
+        "action": "COOK",
+        "accepted": false,
+        "at": 0,
+        "id": null,
+        "readyAt": null
+      },
+      {
+        "key": "started",
+        "action": "COOK",
+        "accepted": true,
+        "at": 0,
+        "id": "PROD_03",
+        "readyAt": 1080000
+      },
+      {
+        "key": "retry",
+        "action": "COOK",
+        "accepted": false,
+        "at": 77,
+        "id": "PROD_03",
+        "readyAt": 1080000
+      },
+      {
+        "key": "early",
+        "action": "COLLECT_DISH",
+        "accepted": false,
+        "at": 1079999,
+        "id": "PROD_03",
+        "readyAt": 1080000
+      },
+      {
+        "key": "exact",
+        "action": "CLOCK",
+        "accepted": null,
+        "at": 1080000,
+        "id": "PROD_03",
+        "readyAt": 1080000
+      },
+      {
+        "key": "done",
+        "action": "COLLECT_DISH",
+        "accepted": true,
+        "at": 1080000,
+        "id": null,
+        "readyAt": null
+      },
+      {
+        "key": "duplicate",
+        "action": "COLLECT_DISH",
+        "accepted": false,
+        "at": 1080001,
+        "id": null,
+        "readyAt": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://asset/AnhHoangKim.tscn" id="1"]
+[ext_resource type="Script" path="res://DocMau.gd" id="2"]
+
+[node name="ThuAnhHoangKim" type="Node2D"]
+script = ExtResource("2")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 38.0
+theme_override_font_sizes/font_size = 31
+text = "VAC Online · Ánh Hoàng Kim"
+
+[node name="Sub" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 88.0
+theme_override_font_sizes/font_size = 18
+text = "Hiệu ứng 4 khung · Chỉ nở một lần khi ô đổi sang Hoàng Kim"
+
+[node name="Soil" type="ColorRect" parent="."]
+offset_left = 135.0
+offset_top = 175.0
+offset_right = 395.0
+offset_bottom = 350.0
+mouse_filter = 2
+color = Color(0.36, 0.25, 0.15, 1)
+
+[node name="SoilOrdinary" type="ColorRect" parent="."]
+offset_left = 565.0
+offset_top = 175.0
+offset_right = 825.0
+offset_bottom = 350.0
+mouse_filter = 2
+color = Color(0.36, 0.25, 0.15, 1)
+
+[node name="Golden" parent="." instance=ExtResource("1")]
+position = Vector2(265, 349)
+scale = Vector2(7, 7)
+
+[node name="Ordinary" parent="." instance=ExtResource("1")]
+position = Vector2(695, 349)
+scale = Vector2(7, 7)
+
+[node name="A" type="Label" parent="."]
+offset_left = 165.0
+offset_top = 362.0
+theme_override_font_sizes/font_size = 22
+text = "Bón thành Hoàng Kim"
+
+[node name="B" type="Label" parent="."]
+offset_left = 549.0
+offset_top = 362.0
+theme_override_font_sizes/font_size = 22
+text = "Bón thường: không ánh vàng"
+
+[node name="Replay" type="Button" parent="."]
+offset_left = 365.0
+offset_top = 428.0
+offset_right = 595.0
+offset_bottom = 474.0
+text = "Xem lại hiệu ứng mẫu"

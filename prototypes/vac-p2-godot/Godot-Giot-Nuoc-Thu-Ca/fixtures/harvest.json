@@ -1,0 +1,146 @@
+[
+  {
+    "ids": [
+      "P25_8",
+      "P27_8"
+    ],
+    "initial": [
+      true,
+      true
+    ],
+    "receipts": [
+      {
+        "serial": 1,
+        "tileId": "P25_8",
+        "ok": false,
+        "kind": "FISH_HARVEST",
+        "qty": 0,
+        "occupied": true
+      },
+      {
+        "serial": 2,
+        "tileId": "P25_8",
+        "ok": true,
+        "kind": "FISH_HARVEST",
+        "qty": 1,
+        "occupied": true
+      },
+      {
+        "serial": 3,
+        "tileId": "P25_8",
+        "ok": false,
+        "kind": "FISH_HARVEST",
+        "qty": 0,
+        "occupied": true
+      },
+      {
+        "serial": 4,
+        "tileId": "P27_8",
+        "ok": true,
+        "kind": "FISH_HARVEST",
+        "qty": 1,
+        "occupied": true
+      },
+      {
+        "serial": 5,
+        "tileId": "P25_8",
+        "ok": true,
+        "kind": "FISH_HARVEST",
+        "qty": 1,
+        "occupied": true
+      },
+      {
+        "serial": 6,
+        "tileId": "P25_8",
+        "ok": true,
+        "kind": "FISH_HARVEST",
+        "qty": 1,
+        "occupied": false
+      },
+      {
+        "serial": 7,
+        "tileId": "P25_8",
+        "ok": false,
+        "kind": "FISH_HARVEST",
+        "qty": 0,
+        "occupied": false
+      }
+    ],
+    "loaded": [
+      false,
+      true
+    ]
+  },
+  {
+    "ids": [
+      "P27_8",
+      "P25_8"
+    ],
+    "initial": [
+      true,
+      true
+    ],
+    "receipts": [
+      {
+        "serial": 1,
+        "tileId": "P27_8",
+        "ok": false,
+        "kind": "FISH_HARVEST",
+        "qty": 0,
+        "occupied": true
+      },
+      {
+        "serial": 2,
+        "tileId": "P27_8",
+        "ok": true,
+        "kind": "FISH_HARVEST",
+        "qty": 1,
+        "occupied": true
+      },
+      {
+        "serial": 3,
+        "tileId": "P27_8",
+        "ok": false,
+        "kind": "FISH_HARVEST",
+        "qty": 0,
+        "occupied": true
+      },
+      {
+        "serial": 4,
+        "tileId": "P25_8",
+        "ok": true,
+        "kind": "FISH_HARVEST",
+        "qty": 1,
+        "occupied": true
+      },
+      {
+        "serial": 5,
+        "tileId": "P27_8",
+        "ok": true,
+        "kind": "FISH_HARVEST",
+        "qty": 1,
+        "occupied": true
+      },
+      {
+        "serial": 6,
+        "tileId": "P27_8",
+        "ok": true,
+        "kind": "FISH_HARVEST",
+        "qty": 1,
+        "occupied": false
+      },
+      {
+        "serial": 7,
+        "tileId": "P27_8",
+        "ok": false,
+        "kind": "FISH_HARVEST",
+        "qty": 0,
+        "occupied": false
+      }
+    ],
+    "loaded": [
+      false,
+      true
+    ]
+  }
+]

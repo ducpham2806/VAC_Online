@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2" height="12" viewBox="0 0 2 12" shape-rendering="crispEdges">
+  <title>Mưa nhẹ · 2×12</title>
+  <rect x="1" y="0" width="1" height="2" fill="#2E8B8D"/>
+  <rect x="1" y="2" width="1" height="4" fill="#80DEEA"/>
+  <rect x="0" y="4" width="1" height="3" fill="#1D5F6E"/>
+  <rect x="0" y="7" width="2" height="3" fill="#80DEEA"/>
+  <rect x="0" y="10" width="1" height="1" fill="#CDEFF2"/>
+  <rect x="0" y="11" width="1" height="1" fill="#1D5F6E"/>
+</svg>

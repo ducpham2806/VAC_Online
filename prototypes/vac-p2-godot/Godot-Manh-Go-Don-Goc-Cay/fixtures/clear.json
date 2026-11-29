@@ -1,0 +1,104 @@
+[
+  {
+    "primary": "T_5_1",
+    "neighbor": "T_22_1",
+    "receipts": [
+      {
+        "serial": 1,
+        "action": "CLEAR",
+        "obstacleId": "T_5_1",
+        "kind": "TREE",
+        "accepted": false,
+        "cleared": false
+      },
+      {
+        "serial": 2,
+        "action": "CLEAR",
+        "obstacleId": "T_5_1",
+        "kind": "TREE",
+        "accepted": true,
+        "cleared": true
+      },
+      {
+        "serial": 3,
+        "action": "CLEAR",
+        "obstacleId": "T_5_1",
+        "kind": "TREE",
+        "accepted": false,
+        "cleared": true
+      },
+      {
+        "serial": 4,
+        "action": "CLEAR",
+        "obstacleId": "R_19_10",
+        "kind": "ROCK",
+        "accepted": true,
+        "cleared": true
+      },
+      {
+        "serial": 5,
+        "action": "CLEAR",
+        "obstacleId": "T_22_1",
+        "kind": "TREE",
+        "accepted": true,
+        "cleared": true
+      }
+    ],
+    "savedCleared": [
+      "T_5_1",
+      "R_19_10",
+      "T_22_1"
+    ]
+  },
+  {
+    "primary": "T_22_1",
+    "neighbor": "T_5_1",
+    "receipts": [
+      {
+        "serial": 1,
+        "action": "CLEAR",
+        "obstacleId": "T_22_1",
+        "kind": "TREE",
+        "accepted": false,
+        "cleared": false
+      },
+      {
+        "serial": 2,
+        "action": "CLEAR",
+        "obstacleId": "T_22_1",
+        "kind": "TREE",
+        "accepted": true,
+        "cleared": true
+      },
+      {
+        "serial": 3,
+        "action": "CLEAR",
+        "obstacleId": "T_22_1",
+        "kind": "TREE",
+        "accepted": false,
+        "cleared": true
+      },
+      {
+        "serial": 4,
+        "action": "CLEAR",
+        "obstacleId": "R_19_10",
+        "kind": "ROCK",
+        "accepted": true,
+        "cleared": true
+      },
+      {
+        "serial": 5,
+        "action": "CLEAR",
+        "obstacleId": "T_5_1",
+        "kind": "TREE",
+        "accepted": true,
+        "cleared": true
+      }
+    ],
+    "savedCleared": [
+      "T_22_1",
+      "R_19_10",
+      "T_5_1"
+    ]
+  }
+]

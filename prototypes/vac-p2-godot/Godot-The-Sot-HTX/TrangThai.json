@@ -1,0 +1,81 @@
+{
+  "shortage": {
+    "trackedId": 1,
+    "activeId": 1,
+    "lines": [
+      {
+        "itemId": "CROP_01",
+        "required": 3,
+        "onHand": 3
+      },
+      {
+        "itemId": "CROP_02",
+        "required": 3,
+        "onHand": 2
+      },
+      {
+        "itemId": "AQUA_01",
+        "required": 1,
+        "onHand": 0
+      }
+    ]
+  },
+  "partial": {
+    "trackedId": 1,
+    "activeId": 1,
+    "lines": [
+      {
+        "itemId": "CROP_01",
+        "required": 3,
+        "onHand": 3
+      },
+      {
+        "itemId": "CROP_02",
+        "required": 3,
+        "onHand": 4
+      },
+      {
+        "itemId": "AQUA_01",
+        "required": 1,
+        "onHand": 0
+      }
+    ]
+  },
+  "complete": {
+    "trackedId": 1,
+    "activeId": 1,
+    "lines": [
+      {
+        "itemId": "CROP_01",
+        "required": 3,
+        "onHand": 3
+      },
+      {
+        "itemId": "CROP_02",
+        "required": 3,
+        "onHand": 4
+      },
+      {
+        "itemId": "AQUA_01",
+        "required": 1,
+        "onHand": 1
+      }
+    ]
+  },
+  "retired": {
+    "trackedId": 1,
+    "activeId": 4,
+    "lines": [
+      {
+        "itemId": "CROP_01",
+        "required": 3,
+        "onHand": 0
+      }
+    ]
+  },
+  "empty": {
+    "trackedId": 1,
+    "activeId": null,
+    "lines": []
+  }
+}

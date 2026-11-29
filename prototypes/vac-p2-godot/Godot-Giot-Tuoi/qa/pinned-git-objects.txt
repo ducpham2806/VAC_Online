@@ -1,0 +1,5 @@
+280132e6c33e3b68cbdcefc1770502dd27eb6770  pinned/tile_grass_xuan.png
+34b30c0e9405d38b3522df89868adebe665c1336  pinned/CROP_01_1.png
+382946acebab83d83104f41e9e717c824c79eb7f  pinned/tile_tilled_wet.png
+bb58319a1f4933dbaf4e13df98ddc833ef931ac7  pinned/tile_tilled_dry.png
+76473035479f56456ff447f9da81e35c7e77b4ea  qa/vac_base.gpl

@@ -2,6 +2,10 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 29/11/2026 · Bản thử P2 Đợt 1
+- Rà riêng vòng lõi: cảnh ruộng, ao, chuồng, NPC, HTX, bếp và lưu cục bộ. Mẫu Godot/VFX chỉ là cảnh rời; không đổi gameplay P1, máy chủ hay dữ liệu phát hành.
+- [Tổng hợp đầy đủ từng lượt](archive/COMPLETED-2026-11-29-P2-LOOP.md) · [Danh sách cảnh thử](../prototypes/vac-p2-godot/README.md).
+
 ## P1-12 · Bảng phản hồi và báo cáo theo mã · 22/11/2026
 - Mẫu bảng riêng cho PO, truy vấn xuất theo mã và mẫu báo cáo LT-13.
 - Dữ liệu giả kiểm mã lặp, trùng, thiếu và loại mã ngoài nhóm.
@@ -110,11 +114,3 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Engine luật dùng chung ở `src/engine/applyActions.ts` (ADR-001).
 - `?p1`: scene điền trang Bắc Bộ, nhân vật đi 4 hướng bằng joystick nổi hoặc chạm-đi-tới (A*), kéo xem bản đồ (UI-20). Ảnh `docs/screenshots/p1-3-*.png`.
 - Chưa: thao tác ô, HUD, lưu, server (P1-4…8).
-
-## P0 · Chốt nền · 10/11/2026 — DONE (trừ P0-6)
-- **Quyết định:** PO duyệt toàn bộ đề xuất (QD-18…32); không cấp API key ảnh (QD-33).
-- **P0-3 ADR + dữ liệu:** ADR-001 một bản luật TS trên Edge Function; ADR-002 `farm_states` + `ledger` + khóa lạc quan; ADR-003 một nguồn dữ liệu `data/`. Thêm cột `Seasons` (48 cây) và lịch mùa `src/domain/season.ts`, có test.
-- **P0-4 thử nghiệm kỹ thuật** (`prototypes/p0-4-edge/`): chạy được ở máy cục bộ, p95 3,1 ms chưa tính mạng, khóa lạc quan + sổ cái đúng. Còn P0-6: đo trên Supabase thật (QD-81: dùng project cũ; chờ kết nối Supabase tới project VAC).
-- **P0-5:** wireframe HUD điều khiển lai (`docs/wireframes/`). Rút ra: thanh công cụ thu gọn mặc định.
-- **P0-2:** mẫu hình vẽ code 28 khung theo chuẩn mới; ảnh thật PO tạo (QD-80) nhập bằng `tools/art/import_sheet.py` → `art/source/p0_ai/` (28 khung, 0 pixel lạc bảng, cảnh ghép `scene_x3.png`).
-- **Bằng chứng:** typecheck, 190 test, build, check:docs, test:art PASS; `run-local.sh` PASS.

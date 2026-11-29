@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://asset/MocDat.tscn" id="1"]
+[ext_resource type="Script" path="res://DocMau.gd" id="2"]
+
+[node name="ThuMocDat" type="Node2D"]
+script = ExtResource("2")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 38.0
+theme_override_font_sizes/font_size = 31
+text = "VAC Online · Mốc đất khai hoang"
+
+[node name="Sub" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 88.0
+theme_override_font_sizes/font_size = 18
+text = "Ảnh chụp dữ liệu từ engine ngoại tuyến, chưa đặt vào bản đồ"
+
+[node name="DatHoang" parent="." instance=ExtResource("1")]
+position = Vector2(275, 349)
+scale = Vector2(7, 7)
+
+[node name="RuongMo" parent="." instance=ExtResource("1")]
+position = Vector2(685, 349)
+scale = Vector2(7, 7)
+
+[node name="A" type="Label" parent="."]
+offset_left = 214.0
+offset_top = 385.0
+theme_override_font_sizes/font_size = 22
+text = "Đất hoang"
+
+[node name="B" type="Label" parent="."]
+offset_left = 617.0
+offset_top = 385.0
+theme_override_font_sizes/font_size = 22
+text = "Ruộng đã mở"
