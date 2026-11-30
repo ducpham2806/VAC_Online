@@ -7,7 +7,7 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Nối gieo, tưới, thả giống, vét/bón bùn, dọn, sửa và khai hoang.
 - Nối bán, bỏ và xin phiếu HTX. Nồi Đất mở công thức Canh.
 - Nối chào, tặng quà và nhận Gia Phả chương 1.
-- [Phiếu nghiệm thu tổng hợp](qa/P2-GOI-MAP-2026-11-30.md).
+- PO nghiệm thu và duyệt merge (QD-42). [Phiếu nghiệm thu tổng hợp](qa/P2-GOI-MAP-2026-11-30.md).
 
 ## 30/11/2026 · Ăn Cơm Trắng từ Kho P2
 - Nấu và nhận cơm từ Bếp, mở Kho để ăn.
