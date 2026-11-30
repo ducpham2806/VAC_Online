@@ -1,0 +1,512 @@
+[
+  {
+    "pick": 0,
+    "rows": [
+      {
+        "key": "opening",
+        "at": 899999,
+        "action": "SNAPSHOT",
+        "ok": null,
+        "receiptTarget": null,
+        "pick": 0,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5
+          }
+        ],
+        "before": 0,
+        "after": 0,
+        "qty": 0
+      },
+      {
+        "key": "early",
+        "at": 899999,
+        "action": "HARVEST",
+        "ok": false,
+        "receiptTarget": "P20_13",
+        "pick": 0,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5
+          }
+        ],
+        "before": 0,
+        "after": 0,
+        "qty": 0
+      },
+      {
+        "key": "first_ready",
+        "at": 900000,
+        "action": "SNAPSHOT",
+        "ok": null,
+        "receiptTarget": null,
+        "pick": 0,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          }
+        ],
+        "before": 0,
+        "after": 0,
+        "qty": 0
+      },
+      {
+        "key": "first",
+        "at": 900000,
+        "action": "HARVEST",
+        "ok": true,
+        "receiptTarget": "P20_13",
+        "pick": 0,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          }
+        ],
+        "before": 0,
+        "after": 1,
+        "qty": 1
+      },
+      {
+        "key": "first_reload",
+        "at": 900000,
+        "action": "SNAPSHOT",
+        "ok": null,
+        "receiptTarget": null,
+        "pick": 0,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          }
+        ],
+        "before": 1,
+        "after": 1,
+        "qty": 0
+      },
+      {
+        "key": "first_retry",
+        "at": 900000,
+        "action": "HARVEST",
+        "ok": false,
+        "receiptTarget": "P20_13",
+        "pick": 0,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          }
+        ],
+        "before": 1,
+        "after": 1,
+        "qty": 0
+      },
+      {
+        "key": "last_ready",
+        "at": 4500000,
+        "action": "SNAPSHOT",
+        "ok": null,
+        "receiptTarget": null,
+        "pick": 0,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 1
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          }
+        ],
+        "before": 4,
+        "after": 4,
+        "qty": 0
+      },
+      {
+        "key": "last",
+        "at": 4500000,
+        "action": "HARVEST",
+        "ok": true,
+        "receiptTarget": "P20_13",
+        "pick": 0,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": false,
+            "mature": false,
+            "cycles": 0
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          }
+        ],
+        "before": 4,
+        "after": 5,
+        "qty": 1
+      },
+      {
+        "key": "last_reload",
+        "at": 4500000,
+        "action": "SNAPSHOT",
+        "ok": null,
+        "receiptTarget": null,
+        "pick": 0,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": false,
+            "mature": false,
+            "cycles": 0
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          }
+        ],
+        "before": 5,
+        "after": 5,
+        "qty": 0
+      },
+      {
+        "key": "last_retry",
+        "at": 4500000,
+        "action": "HARVEST",
+        "ok": false,
+        "receiptTarget": "P20_13",
+        "pick": 0,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": false,
+            "mature": false,
+            "cycles": 0
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          }
+        ],
+        "before": 5,
+        "after": 5,
+        "qty": 0
+      }
+    ]
+  },
+  {
+    "pick": 1,
+    "rows": [
+      {
+        "key": "opening",
+        "at": 899999,
+        "action": "SNAPSHOT",
+        "ok": null,
+        "receiptTarget": null,
+        "pick": 1,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5
+          }
+        ],
+        "before": 0,
+        "after": 0,
+        "qty": 0
+      },
+      {
+        "key": "early",
+        "at": 899999,
+        "action": "HARVEST",
+        "ok": false,
+        "receiptTarget": "P21_13",
+        "pick": 1,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5
+          }
+        ],
+        "before": 0,
+        "after": 0,
+        "qty": 0
+      },
+      {
+        "key": "first_ready",
+        "at": 900000,
+        "action": "SNAPSHOT",
+        "ok": null,
+        "receiptTarget": null,
+        "pick": 1,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          }
+        ],
+        "before": 0,
+        "after": 0,
+        "qty": 0
+      },
+      {
+        "key": "first",
+        "at": 900000,
+        "action": "HARVEST",
+        "ok": true,
+        "receiptTarget": "P21_13",
+        "pick": 1,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4
+          }
+        ],
+        "before": 0,
+        "after": 1,
+        "qty": 1
+      },
+      {
+        "key": "first_reload",
+        "at": 900000,
+        "action": "SNAPSHOT",
+        "ok": null,
+        "receiptTarget": null,
+        "pick": 1,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4
+          }
+        ],
+        "before": 1,
+        "after": 1,
+        "qty": 0
+      },
+      {
+        "key": "first_retry",
+        "at": 900000,
+        "action": "HARVEST",
+        "ok": false,
+        "receiptTarget": "P21_13",
+        "pick": 1,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4
+          }
+        ],
+        "before": 1,
+        "after": 1,
+        "qty": 0
+      },
+      {
+        "key": "last_ready",
+        "at": 4500000,
+        "action": "SNAPSHOT",
+        "ok": null,
+        "receiptTarget": null,
+        "pick": 1,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 1
+          }
+        ],
+        "before": 4,
+        "after": 4,
+        "qty": 0
+      },
+      {
+        "key": "last",
+        "at": 4500000,
+        "action": "HARVEST",
+        "ok": true,
+        "receiptTarget": "P21_13",
+        "pick": 1,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": false,
+            "mature": false,
+            "cycles": 0
+          }
+        ],
+        "before": 4,
+        "after": 5,
+        "qty": 1
+      },
+      {
+        "key": "last_reload",
+        "at": 4500000,
+        "action": "SNAPSHOT",
+        "ok": null,
+        "receiptTarget": null,
+        "pick": 1,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": false,
+            "mature": false,
+            "cycles": 0
+          }
+        ],
+        "before": 5,
+        "after": 5,
+        "qty": 0
+      },
+      {
+        "key": "last_retry",
+        "at": 4500000,
+        "action": "HARVEST",
+        "ok": false,
+        "receiptTarget": "P21_13",
+        "pick": 1,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5
+          },
+          {
+            "id": "P21_13",
+            "stocked": false,
+            "mature": false,
+            "cycles": 0
+          }
+        ],
+        "before": 5,
+        "after": 5,
+        "qty": 0
+      }
+    ]
+  }
+]

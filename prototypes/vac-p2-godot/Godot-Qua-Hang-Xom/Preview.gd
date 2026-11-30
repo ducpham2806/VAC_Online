@@ -16,7 +16,7 @@ var cue := false
 var age := 0.0
 var reduced := false
 var cue_starts := 0
-var last_key := ""
+var latest_cued_day_by_npc: Dictionary = {}
 var step_button: Button
 var restore_button: Button
 var target_button: Button
@@ -62,7 +62,6 @@ func _next() -> void:
 func _switch() -> void:
 	case_index = (case_index+1)%cases.size()
 	state_index = 0
-	last_key = ""
 	_apply(cases[case_index].states[0])
 
 func _reduce(on:bool) -> void:
@@ -75,11 +74,15 @@ func _restore() -> void:
 
 func _apply(receipt:Dictionary, restored:bool=false) -> void:
 	current = receipt
-	var key := "%s:%s:%s" % [receipt.npc,receipt.day,receipt.item]
-	cue = not restored and receipt.action=="GIFT" and receipt.ok==true and receipt.liked==true and receipt.gain>0 and key!=last_key
+	# Rewinding the preview selector re-reads fixture history, not new gifts.
+	# The plan allows one effective gift per NPC/day; this is presentation state only.
+	var npc := String(receipt.npc)
+	var day := int(receipt.day)
+	var latest_day := int(latest_cued_day_by_npc.get(npc, -1))
+	cue = not restored and receipt.action=="GIFT" and receipt.ok==true and receipt.liked==true and receipt.gain>0 and day>latest_day
 	age = 0.0
 	if cue:
-		last_key = key
+		latest_cued_day_by_npc[npc] = day
 		cue_starts += 1
 	caption.text = "%s · Kho: %d · Điểm: %d" % [("Mở lại bản lưu" if restored else LABELS[state_index]),receipt.stock,receipt.points]
 	step_button.disabled = state_index+1>=cases[case_index].states.size()

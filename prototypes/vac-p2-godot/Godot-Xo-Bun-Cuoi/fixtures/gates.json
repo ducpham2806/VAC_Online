@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "ids": [
+        "P5_7",
+        "P6_7"
+      ],
+      "winner": "P5_7",
+      "loser": "P6_7",
+      "ready": {
+        "mud": 1,
+        "counter": 0,
+        "rice": 0,
+        "plots": [
+          {
+            "mud": false,
+            "gold": false,
+            "item": "CROP_01"
+          },
+          {
+            "mud": false,
+            "gold": false,
+            "item": "CROP_01"
+          }
+        ]
+      },
+      "spent": {
+        "mud": 0,
+        "counter": 1,
+        "rice": 0,
+        "plots": [
+          {
+            "mud": true,
+            "gold": true,
+            "item": "CROP_01"
+          },
+          {
+            "mud": false,
+            "gold": false,
+            "item": "CROP_01"
+          }
+        ]
+      },
+      "winnerStatePreserved": true,
+      "loserStatePreserved": true,
+      "accepted": [
+        true,
+        false
+      ],
+      "draws": [
+        1,
+        0
+      ],
+      "successFx": [
+        "P5_7"
+      ],
+      "reopenFx": [],
+      "noGoldDebit": true,
+      "harvest": {
+        "mud": 0,
+        "counter": 1,
+        "rice": 6,
+        "plots": [
+          {
+            "mud": false,
+            "gold": false,
+            "item": null
+          },
+          {
+            "mud": false,
+            "gold": false,
+            "item": "CROP_01"
+          }
+        ]
+      },
+      "harvestOk": [
+        true,
+        false
+      ],
+      "harvestQty": 6,
+      "expectedQty": 6,
+      "noHarvestGold": true
+    },
+    {
+      "ids": [
+        "P5_7",
+        "P6_7"
+      ],
+      "winner": "P6_7",
+      "loser": "P5_7",
+      "ready": {
+        "mud": 1,
+        "counter": 0,
+        "rice": 0,
+        "plots": [
+          {
+            "mud": false,
+            "gold": false,
+            "item": "CROP_01"
+          },
+          {
+            "mud": false,
+            "gold": false,
+            "item": "CROP_01"
+          }
+        ]
+      },
+      "spent": {
+        "mud": 0,
+        "counter": 1,
+        "rice": 0,
+        "plots": [
+          {
+            "mud": false,
+            "gold": false,
+            "item": "CROP_01"
+          },
+          {
+            "mud": true,
+            "gold": true,
+            "item": "CROP_01"
+          }
+        ]
+      },
+      "winnerStatePreserved": true,
+      "loserStatePreserved": true,
+      "accepted": [
+        true,
+        false
+      ],
+      "draws": [
+        1,
+        0
+      ],
+      "successFx": [
+        "P6_7"
+      ],
+      "reopenFx": [],
+      "noGoldDebit": true,
+      "harvest": {
+        "mud": 0,
+        "counter": 1,
+        "rice": 6,
+        "plots": [
+          {
+            "mud": false,
+            "gold": false,
+            "item": "CROP_01"
+          },
+          {
+            "mud": false,
+            "gold": false,
+            "item": null
+          }
+        ]
+      },
+      "harvestOk": [
+        true,
+        false
+      ],
+      "harvestQty": 6,
+      "expectedQty": 6,
+      "noHarvestGold": true
+    }
+  ]
+}

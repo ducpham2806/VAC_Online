@@ -1,0 +1,93 @@
+{
+  "begin": {
+    "gold": 17,
+    "rice": 3,
+    "greens": 1
+  },
+  "steps": [
+    {
+      "id": "rice-two",
+      "item": "CROP_01",
+      "qty": 2,
+      "ok": true,
+      "ledger": [
+        {
+          "currency": "GOLD",
+          "delta": 8,
+          "balance_after": 25,
+          "reason": "SELL",
+          "ref": "CROP_01"
+        }
+      ],
+      "store": {
+        "gold": 25,
+        "rice": 1,
+        "greens": 1
+      }
+    },
+    {
+      "id": "rice-short",
+      "item": "CROP_01",
+      "qty": 2,
+      "ok": false,
+      "ledger": [],
+      "store": {
+        "gold": 25,
+        "rice": 1,
+        "greens": 1
+      }
+    },
+    {
+      "id": "greens-one",
+      "item": "CROP_02",
+      "qty": 1,
+      "ok": true,
+      "ledger": [
+        {
+          "currency": "GOLD",
+          "delta": 6,
+          "balance_after": 31,
+          "reason": "SELL",
+          "ref": "CROP_02"
+        }
+      ],
+      "store": {
+        "gold": 31,
+        "rice": 1,
+        "greens": 0
+      }
+    },
+    {
+      "id": "greens-repeat",
+      "item": "CROP_02",
+      "qty": 1,
+      "ok": false,
+      "ledger": [],
+      "store": {
+        "gold": 31,
+        "rice": 1,
+        "greens": 0
+      }
+    },
+    {
+      "id": "rice-last",
+      "item": "CROP_01",
+      "qty": 1,
+      "ok": true,
+      "ledger": [
+        {
+          "currency": "GOLD",
+          "delta": 4,
+          "balance_after": 35,
+          "reason": "SELL",
+          "ref": "CROP_01"
+        }
+      ],
+      "store": {
+        "gold": 35,
+        "rice": 0,
+        "greens": 0
+      }
+    }
+  ]
+}

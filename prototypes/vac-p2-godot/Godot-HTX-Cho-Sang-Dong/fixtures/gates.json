@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "snapshots": [
+    {
+      "season": "THU",
+      "remaining": 600000,
+      "draws": 0,
+      "lines": [],
+      "sugarEligible": null,
+      "refillId": null,
+      "held": "CROP_09",
+      "p1Success": null,
+      "balanceUnchanged": true
+    },
+    {
+      "season": "THU",
+      "remaining": 1,
+      "draws": 0,
+      "lines": [],
+      "sugarEligible": null,
+      "refillId": null,
+      "held": "CROP_09",
+      "p1Success": false,
+      "balanceUnchanged": true
+    },
+    {
+      "season": "DONG",
+      "remaining": 0,
+      "draws": 5,
+      "lines": [
+        "CROP_N01",
+        "CROP_01"
+      ],
+      "sugarEligible": false,
+      "refillId": 5,
+      "held": "CROP_09",
+      "p1Success": true,
+      "balanceUnchanged": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "heldId": 4,
+  "stages": [
+    {
+      "name": "early",
+      "season": "THU",
+      "issued": [],
+      "draws": 0,
+      "ids": [
+        null,
+        4,
+        null
+      ],
+      "rows": [
+        null,
+        "CROP_09",
+        null
+      ],
+      "wait": [
+        1,
+        0,
+        1
+      ],
+      "heldUnchanged": true,
+      "balanceUnchanged": true
+    },
+    {
+      "name": "due",
+      "season": "DONG",
+      "issued": [
+        0,
+        2
+      ],
+      "draws": 6,
+      "ids": [
+        5,
+        4,
+        6
+      ],
+      "rows": [
+        "CROP_N01",
+        "CROP_09",
+        "CROP_01"
+      ],
+      "wait": [
+        0,
+        0,
+        0
+      ],
+      "heldUnchanged": true,
+      "balanceUnchanged": true
+    },
+    {
+      "name": "again",
+      "season": "DONG",
+      "issued": [],
+      "draws": 0,
+      "ids": [
+        5,
+        4,
+        6
+      ],
+      "rows": [
+        "CROP_N01",
+        "CROP_09",
+        "CROP_01"
+      ],
+      "wait": [
+        0,
+        0,
+        0
+      ],
+      "heldUnchanged": true,
+      "balanceUnchanged": true
+    }
+  ]
+}

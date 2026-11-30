@@ -6,6 +6,7 @@ const KITCHEN := preload("res://fixtures/kitchen_1.png")
 const GRASS := preload("res://fixtures/tile_grass_xuan.png")
 const CELL := Vector2(24,28)
 const COUNT := 8
+const STILL_FRAME := 2
 const FRAME_MS := 95
 var cases: Array
 var route:=0
@@ -16,6 +17,8 @@ var clock_ms:=0
 var auto_tick:=true
 var next_button:Button
 var reopen_button:Button
+var motion_toggle:CheckButton
+var reduce_motion:=false
 var status:=""
 
 func _ready() -> void:
@@ -24,7 +27,18 @@ func _ready() -> void:
 	start(0)
 	next_button=_button("Bước tiếp theo",36,advance)
 	reopen_button=_button("Nạp ảnh tại mốc này",244,reopen)
-	_button("Đổi món và miền",452,func():start(1-route))
+	_button("Đổi món và miền",452,func():start(1-route)).name="SwitchRecipe"
+	motion_toggle=CheckButton.new()
+	motion_toggle.name="MotionToggle"
+	motion_toggle.text="Giảm chuyển động"
+	motion_toggle.position=Vector2(448,72)
+	motion_toggle.custom_minimum_size=Vector2(194,52)
+	add_child(motion_toggle)
+	motion_toggle.toggled.connect(_set_reduce_motion)
+
+func _set_reduce_motion(enabled:bool) -> void:
+	reduce_motion=enabled
+	_update_status()
 
 func _button(label:String,x:int,callback:Callable) -> Button:
 	var b:=Button.new()
@@ -65,8 +79,12 @@ func advance() -> void:
 	cursor+=1
 	apply_receipt(rows[cursor])
 
+func cooking() -> bool:
+	return recipe!="" and ready_at>=0 and clock_ms<ready_at
+
 func steam_frame() -> int:
-	if recipe=="" or ready_at<0 or clock_ms>=ready_at:return -1
+	if not cooking():return -1
+	if reduce_motion:return STILL_FRAME
 	return int(clock_ms/FRAME_MS)%COUNT
 
 func ready() -> bool:
@@ -74,12 +92,12 @@ func ready() -> bool:
 
 func _update_status() -> void:
 	if ready():status="Nấu xong · có thể nhận món"
-	elif steam_frame()>=0:status="Đang nấu · hơi bếp đang bay"
+	elif cooking():status="Đang nấu · hơi bếp tĩnh" if reduce_motion else "Đang nấu · hơi bếp đang bay"
 	else:status="Bếp nghỉ · không có hơi"
 	queue_redraw()
 
 func _process(delta:float) -> void:
-	if auto_tick and steam_frame()>=0:
+	if auto_tick and cooking():
 		clock_ms=min(ready_at,clock_ms+maxi(1,int(delta*1000.0)))
 		_update_status()
 

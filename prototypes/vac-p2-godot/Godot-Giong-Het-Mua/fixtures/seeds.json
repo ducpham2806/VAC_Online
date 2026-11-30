@@ -1,0 +1,196 @@
+[
+  {
+    "id": "CROP_03",
+    "name": "Ngô (Bắp) Nếp",
+    "rows": [
+      {
+        "key": "spring",
+        "button": "start",
+        "season": "XUAN",
+        "selected": "CROP_03",
+        "selectedOk": true,
+        "requested": null,
+        "ok": null,
+        "outsideDue": false,
+        "gold": 6,
+        "spent": 0,
+        "planted": null
+      },
+      {
+        "key": "summer",
+        "button": "clock",
+        "season": "HA",
+        "selected": "CROP_03",
+        "selectedOk": false,
+        "requested": null,
+        "ok": null,
+        "outsideDue": false,
+        "gold": 6,
+        "spent": 0,
+        "planted": null
+      },
+      {
+        "key": "denied",
+        "button": "sow",
+        "season": "HA",
+        "selected": "CROP_03",
+        "selectedOk": false,
+        "requested": "CROP_03",
+        "ok": false,
+        "outsideDue": true,
+        "gold": 6,
+        "spent": 0,
+        "planted": null
+      },
+      {
+        "key": "reload",
+        "button": "clock",
+        "season": "HA",
+        "selected": "CROP_03",
+        "selectedOk": false,
+        "requested": null,
+        "ok": null,
+        "outsideDue": false,
+        "gold": 6,
+        "spent": 0,
+        "planted": null
+      },
+      {
+        "key": "pick",
+        "button": "pick",
+        "season": "HA",
+        "selected": "CROP_01",
+        "selectedOk": true,
+        "requested": null,
+        "ok": null,
+        "outsideDue": false,
+        "gold": 6,
+        "spent": 0,
+        "planted": null
+      },
+      {
+        "key": "accepted",
+        "button": "sow",
+        "season": "HA",
+        "selected": "CROP_01",
+        "selectedOk": true,
+        "requested": "CROP_01",
+        "ok": true,
+        "outsideDue": false,
+        "gold": 4,
+        "spent": 2,
+        "planted": "CROP_01"
+      },
+      {
+        "key": "final",
+        "button": "clock",
+        "season": "HA",
+        "selected": "CROP_01",
+        "selectedOk": true,
+        "requested": null,
+        "ok": null,
+        "outsideDue": false,
+        "gold": 4,
+        "spent": 0,
+        "planted": "CROP_01"
+      }
+    ]
+  },
+  {
+    "id": "CROP_04",
+    "name": "Hành Lá & Rau Mùi",
+    "rows": [
+      {
+        "key": "spring",
+        "button": "start",
+        "season": "XUAN",
+        "selected": "CROP_04",
+        "selectedOk": true,
+        "requested": null,
+        "ok": null,
+        "outsideDue": false,
+        "gold": 7,
+        "spent": 0,
+        "planted": null
+      },
+      {
+        "key": "summer",
+        "button": "clock",
+        "season": "HA",
+        "selected": "CROP_04",
+        "selectedOk": false,
+        "requested": null,
+        "ok": null,
+        "outsideDue": false,
+        "gold": 7,
+        "spent": 0,
+        "planted": null
+      },
+      {
+        "key": "denied",
+        "button": "sow",
+        "season": "HA",
+        "selected": "CROP_04",
+        "selectedOk": false,
+        "requested": "CROP_04",
+        "ok": false,
+        "outsideDue": true,
+        "gold": 7,
+        "spent": 0,
+        "planted": null
+      },
+      {
+        "key": "reload",
+        "button": "clock",
+        "season": "HA",
+        "selected": "CROP_04",
+        "selectedOk": false,
+        "requested": null,
+        "ok": null,
+        "outsideDue": false,
+        "gold": 7,
+        "spent": 0,
+        "planted": null
+      },
+      {
+        "key": "pick",
+        "button": "pick",
+        "season": "HA",
+        "selected": "CROP_01",
+        "selectedOk": true,
+        "requested": null,
+        "ok": null,
+        "outsideDue": false,
+        "gold": 7,
+        "spent": 0,
+        "planted": null
+      },
+      {
+        "key": "accepted",
+        "button": "sow",
+        "season": "HA",
+        "selected": "CROP_01",
+        "selectedOk": true,
+        "requested": "CROP_01",
+        "ok": true,
+        "outsideDue": false,
+        "gold": 5,
+        "spent": 2,
+        "planted": "CROP_01"
+      },
+      {
+        "key": "final",
+        "button": "clock",
+        "season": "HA",
+        "selected": "CROP_01",
+        "selectedOk": true,
+        "requested": null,
+        "ok": null,
+        "outsideDue": false,
+        "gold": 5,
+        "spent": 0,
+        "planted": "CROP_01"
+      }
+    ]
+  }
+]

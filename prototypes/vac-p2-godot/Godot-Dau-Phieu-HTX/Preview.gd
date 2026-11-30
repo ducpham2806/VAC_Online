@@ -20,6 +20,7 @@ var load_button: Button
 var switch_button: Button
 var motion_button: CheckButton
 var caption: Label
+var receipt_line: Label
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -30,9 +31,15 @@ func _ready() -> void:
 	title.add_theme_font_size_override("font_size",25)
 	add_child(title)
 	caption = Label.new()
-	caption.position = Vector2(30,350)
+	caption.position = Vector2(30,340)
 	caption.add_theme_font_size_override("font_size",18)
 	add_child(caption)
+	receipt_line = Label.new()
+	receipt_line.name = "DeliveryReceipt"
+	receipt_line.position = Vector2(30,367)
+	receipt_line.add_theme_font_size_override("font_size",16)
+	receipt_line.add_theme_color_override("font_color",Color("#fff3b0"))
+	add_child(receipt_line)
 	next_button = make_button("Bước tiếp theo",Vector2(30,398),_next)
 	load_button = make_button("Nạp ảnh hiện tại",Vector2(192,398),_restore)
 	switch_button = make_button("Đổi phiếu thử",Vector2(365,398),_switch)
@@ -70,6 +77,9 @@ func _switch() -> void:
 	_apply(cases[route].states[0])
 
 func _apply(receipt:Dictionary,restored:bool=false) -> void:
+	# A duplicate of the same accepted board state is not a new message.
+	# Explicit restores (even of that same board) must never present it as new.
+	var same_displayed_state := not restored and current == receipt
 	current = receipt
 	active_slot = -1
 	stamped_id = -1
@@ -82,6 +92,9 @@ func _apply(receipt:Dictionary,restored:bool=false) -> void:
 		active_slot = slot
 		stamped_id = int(receipt.from)
 		starts += 1
+		receipt_line.text = "Đã giao phiếu #%d · Ô %d nhận phiếu mới #%d" % [stamped_id,slot+1,int(receipt.to)]
+	elif not same_displayed_state:
+		receipt_line.text = ""
 	caption.text = "%s · Kho còn %d" % [("Mở lại bản lưu" if restored else TEXT[index]),receipt.stock]
 	next_button.disabled = index+1>=cases[route].states.size()
 	queue_redraw()

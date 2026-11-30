@@ -1,0 +1,160 @@
+[
+  {
+    "id": "CROP_03",
+    "name": "Ngô (Bắp) Nếp",
+    "heldId": 1,
+    "steps": [
+      {
+        "label": "Đơn Xuân",
+        "season": "XUAN",
+        "sowable": true,
+        "activeId": 1,
+        "requested": "CROP_03",
+        "requestedName": "Ngô (Bắp) Nếp",
+        "required": 3,
+        "oldStock": 0,
+        "balance": 2492,
+        "payout": null
+      },
+      {
+        "label": "Qua Hạ: không gieo mới",
+        "season": "HA",
+        "sowable": false,
+        "activeId": 1,
+        "requested": "CROP_03",
+        "requestedName": "Ngô (Bắp) Nếp",
+        "required": 3,
+        "oldStock": 0,
+        "balance": 2492,
+        "payout": null
+      },
+      {
+        "label": "Chưa đến giờ thu",
+        "season": "HA",
+        "sowable": false,
+        "activeId": 1,
+        "requested": "CROP_03",
+        "requestedName": "Ngô (Bắp) Nếp",
+        "required": 3,
+        "oldStock": 0,
+        "balance": 2492,
+        "payout": null
+      },
+      {
+        "label": "Vừa thu hai ô đã gieo",
+        "season": "HA",
+        "sowable": false,
+        "activeId": 1,
+        "requested": "CROP_03",
+        "requestedName": "Ngô (Bắp) Nếp",
+        "required": 3,
+        "oldStock": 4,
+        "balance": 2492,
+        "payout": null
+      },
+      {
+        "label": "Giao đơn thành công",
+        "season": "HA",
+        "sowable": false,
+        "activeId": 4,
+        "requested": "CROP_01",
+        "requestedName": "Lúa Nước (Tẻ Thơm)",
+        "required": 3,
+        "oldStock": 1,
+        "balance": 2521,
+        "payout": 29
+      },
+      {
+        "label": "Lượt giao tiếp bị từ chối",
+        "season": "HA",
+        "sowable": false,
+        "activeId": 4,
+        "requested": "CROP_01",
+        "requestedName": "Lúa Nước (Tẻ Thơm)",
+        "required": 3,
+        "oldStock": 1,
+        "balance": 2521,
+        "payout": null
+      }
+    ]
+  },
+  {
+    "id": "CROP_04",
+    "name": "Hành Lá & Rau Mùi",
+    "heldId": 1,
+    "steps": [
+      {
+        "label": "Đơn Xuân",
+        "season": "XUAN",
+        "sowable": true,
+        "activeId": 1,
+        "requested": "CROP_04",
+        "requestedName": "Hành Lá & Rau Mùi",
+        "required": 3,
+        "oldStock": 0,
+        "balance": 2490,
+        "payout": null
+      },
+      {
+        "label": "Qua Hạ: không gieo mới",
+        "season": "HA",
+        "sowable": false,
+        "activeId": 1,
+        "requested": "CROP_04",
+        "requestedName": "Hành Lá & Rau Mùi",
+        "required": 3,
+        "oldStock": 0,
+        "balance": 2490,
+        "payout": null
+      },
+      {
+        "label": "Chưa đến giờ thu",
+        "season": "HA",
+        "sowable": false,
+        "activeId": 1,
+        "requested": "CROP_04",
+        "requestedName": "Hành Lá & Rau Mùi",
+        "required": 3,
+        "oldStock": 0,
+        "balance": 2490,
+        "payout": null
+      },
+      {
+        "label": "Vừa thu hai ô đã gieo",
+        "season": "HA",
+        "sowable": false,
+        "activeId": 1,
+        "requested": "CROP_04",
+        "requestedName": "Hành Lá & Rau Mùi",
+        "required": 3,
+        "oldStock": 4,
+        "balance": 2490,
+        "payout": null
+      },
+      {
+        "label": "Giao đơn thành công",
+        "season": "HA",
+        "sowable": false,
+        "activeId": 4,
+        "requested": "CROP_01",
+        "requestedName": "Lúa Nước (Tẻ Thơm)",
+        "required": 3,
+        "oldStock": 1,
+        "balance": 2526,
+        "payout": 36
+      },
+      {
+        "label": "Lượt giao tiếp bị từ chối",
+        "season": "HA",
+        "sowable": false,
+        "activeId": 4,
+        "requested": "CROP_01",
+        "requestedName": "Lúa Nước (Tẻ Thơm)",
+        "required": 3,
+        "oldStock": 1,
+        "balance": 2526,
+        "payout": null
+      }
+    ]
+  }
+]

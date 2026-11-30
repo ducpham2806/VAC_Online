@@ -1,0 +1,185 @@
+[
+  {
+    "region": "NORTH",
+    "path": "one-before",
+    "rows": [
+      {
+        "key": "ready",
+        "action": "RESTORE",
+        "ok": null,
+        "before": 49,
+        "hp": 49,
+        "max": 50,
+        "beforeMeal": 1,
+        "meal": 1,
+        "delta": 0
+      },
+      {
+        "key": "eat",
+        "action": "EAT",
+        "ok": true,
+        "before": 49,
+        "hp": 50,
+        "max": 50,
+        "beforeMeal": 1,
+        "meal": 0,
+        "delta": 1
+      },
+      {
+        "key": "restore",
+        "action": "RESTORE",
+        "ok": null,
+        "before": 50,
+        "hp": 50,
+        "max": 50,
+        "beforeMeal": 0,
+        "meal": 0,
+        "delta": 0
+      },
+      {
+        "key": "retry",
+        "action": "EAT",
+        "ok": false,
+        "before": 50,
+        "hp": 50,
+        "max": 50,
+        "beforeMeal": 0,
+        "meal": 0,
+        "delta": 0
+      },
+      {
+        "key": "done",
+        "action": "RESTORE",
+        "ok": null,
+        "before": 50,
+        "hp": 50,
+        "max": 50,
+        "beforeMeal": 0,
+        "meal": 0,
+        "delta": 0
+      }
+    ]
+  },
+  {
+    "region": "CENTRAL",
+    "path": "full-on-tick",
+    "rows": [
+      {
+        "key": "ready",
+        "action": "RESTORE",
+        "ok": null,
+        "before": 49,
+        "hp": 49,
+        "max": 50,
+        "beforeMeal": 1,
+        "meal": 1,
+        "delta": 0
+      },
+      {
+        "key": "eat",
+        "action": "EAT",
+        "ok": false,
+        "before": 49,
+        "hp": 50,
+        "max": 50,
+        "beforeMeal": 1,
+        "meal": 1,
+        "delta": 0
+      },
+      {
+        "key": "restore",
+        "action": "RESTORE",
+        "ok": null,
+        "before": 50,
+        "hp": 50,
+        "max": 50,
+        "beforeMeal": 1,
+        "meal": 1,
+        "delta": 0
+      },
+      {
+        "key": "retry",
+        "action": "EAT",
+        "ok": false,
+        "before": 50,
+        "hp": 50,
+        "max": 50,
+        "beforeMeal": 1,
+        "meal": 1,
+        "delta": 0
+      },
+      {
+        "key": "done",
+        "action": "RESTORE",
+        "ok": null,
+        "before": 50,
+        "hp": 50,
+        "max": 50,
+        "beforeMeal": 1,
+        "meal": 1,
+        "delta": 0
+      }
+    ]
+  },
+  {
+    "region": "CENTRAL",
+    "path": "partial-before",
+    "rows": [
+      {
+        "key": "ready",
+        "action": "RESTORE",
+        "ok": null,
+        "before": 42,
+        "hp": 42,
+        "max": 50,
+        "beforeMeal": 1,
+        "meal": 1,
+        "delta": 0
+      },
+      {
+        "key": "eat",
+        "action": "EAT",
+        "ok": true,
+        "before": 42,
+        "hp": 47,
+        "max": 50,
+        "beforeMeal": 1,
+        "meal": 0,
+        "delta": 5
+      },
+      {
+        "key": "restore",
+        "action": "RESTORE",
+        "ok": null,
+        "before": 47,
+        "hp": 47,
+        "max": 50,
+        "beforeMeal": 0,
+        "meal": 0,
+        "delta": 0
+      },
+      {
+        "key": "retry",
+        "action": "EAT",
+        "ok": false,
+        "before": 47,
+        "hp": 48,
+        "max": 50,
+        "beforeMeal": 0,
+        "meal": 0,
+        "delta": 0
+      },
+      {
+        "key": "done",
+        "action": "RESTORE",
+        "ok": null,
+        "before": 48,
+        "hp": 48,
+        "max": 50,
+        "beforeMeal": 0,
+        "meal": 0,
+        "delta": 0
+      }
+    ]
+  }
+]

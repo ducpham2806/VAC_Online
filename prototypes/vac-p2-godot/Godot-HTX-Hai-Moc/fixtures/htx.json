@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "step": "spring",
+      "now": 1768150200016,
+      "slots": [
+        {
+          "id": 1,
+          "crop": "CROP_03"
+        },
+        {
+          "id": 2,
+          "crop": "CROP_03"
+        },
+        {
+          "id": 3,
+          "crop": "CROP_03"
+        }
+      ],
+      "readyAt": [
+        0,
+        0,
+        0
+      ],
+      "ok": [],
+      "season": "XUAN"
+    },
+    {
+      "step": "skip-a",
+      "now": 1768150200017,
+      "slots": [
+        null,
+        {
+          "id": 2,
+          "crop": "CROP_03"
+        },
+        {
+          "id": 3,
+          "crop": "CROP_03"
+        }
+      ],
+      "readyAt": [
+        1768150800017,
+        0,
+        0
+      ],
+      "ok": [
+        true
+      ],
+      "season": "XUAN"
+    },
+    {
+      "step": "skip-c",
+      "now": 1768150247017,
+      "slots": [
+        null,
+        {
+          "id": 2,
+          "crop": "CROP_03"
+        },
+        null
+      ],
+      "readyAt": [
+        1768150800017,
+        0,
+        1768150847017
+      ],
+      "ok": [
+        false,
+        true
+      ],
+      "season": "XUAN"
+    },
+    {
+      "step": "early-a",
+      "now": 1768150800016,
+      "slots": [
+        null,
+        {
+          "id": 2,
+          "crop": "CROP_03"
+        },
+        null
+      ],
+      "readyAt": [
+        1768150800017,
+        0,
+        1768150847017
+      ],
+      "ok": [
+        false,
+        false
+      ],
+      "season": "HA"
+    },
+    {
+      "step": "due-a",
+      "now": 1768150800017,
+      "slots": [
+        null,
+        {
+          "id": 2,
+          "crop": "CROP_03"
+        },
+        null
+      ],
+      "readyAt": [
+        1768150800017,
+        0,
+        1768150847017
+      ],
+      "ok": [],
+      "season": "HA"
+    },
+    {
+      "step": "refresh-a",
+      "now": 1768150800017,
+      "slots": [
+        {
+          "id": 4,
+          "crop": "CROP_01"
+        },
+        {
+          "id": 2,
+          "crop": "CROP_03"
+        },
+        null
+      ],
+      "readyAt": [
+        0,
+        0,
+        1768150847017
+      ],
+      "ok": [
+        true,
+        false
+      ],
+      "season": "HA"
+    },
+    {
+      "step": "early-c",
+      "now": 1768150847016,
+      "slots": [
+        {
+          "id": 4,
+          "crop": "CROP_01"
+        },
+        {
+          "id": 2,
+          "crop": "CROP_03"
+        },
+        null
+      ],
+      "readyAt": [
+        0,
+        0,
+        1768150847017
+      ],
+      "ok": [
+        false
+      ],
+      "season": "HA"
+    },
+    {
+      "step": "due-c",
+      "now": 1768150847017,
+      "slots": [
+        {
+          "id": 4,
+          "crop": "CROP_01"
+        },
+        {
+          "id": 2,
+          "crop": "CROP_03"
+        },
+        null
+      ],
+      "readyAt": [
+        0,
+        0,
+        1768150847017
+      ],
+      "ok": [],
+      "season": "HA"
+    },
+    {
+      "step": "refresh-c",
+      "now": 1768150847017,
+      "slots": [
+        {
+          "id": 4,
+          "crop": "CROP_01"
+        },
+        {
+          "id": 2,
+          "crop": "CROP_03"
+        },
+        {
+          "id": 5,
+          "crop": "CROP_01"
+        }
+      ],
+      "readyAt": [
+        0,
+        0,
+        0
+      ],
+      "ok": [
+        true,
+        false
+      ],
+      "season": "HA"
+    }
+  ]
+}

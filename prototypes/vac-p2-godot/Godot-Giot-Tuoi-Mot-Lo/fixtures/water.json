@@ -1,0 +1,117 @@
+{
+  "cells": [
+    "P5_7",
+    "P6_7"
+  ],
+  "initial": [
+    false,
+    false
+  ],
+  "first": {
+    "actions": [
+      {
+        "type": "WATER",
+        "tileId": "P5_7"
+      },
+      {
+        "type": "WATER",
+        "tileId": "P6_7"
+      }
+    ],
+    "results": [
+      {
+        "index": 0,
+        "ok": true,
+        "message": "💧 Đã tưới Nước Giếng Làng / Chăm sóc [Lúa Nước (Tẻ Thơm)] (-15% thời gian chờ)!"
+      },
+      {
+        "index": 1,
+        "ok": false,
+        "message": "🪣 Sửa Giếng để tưới cả loạt — giờ tưới từng ô."
+      }
+    ],
+    "wet": [
+      true,
+      false
+    ]
+  },
+  "reopened": [
+    true,
+    false
+  ],
+  "fixed": {
+    "actions": [
+      {
+        "type": "REPAIR",
+        "structureId": "WELL"
+      }
+    ],
+    "results": [
+      {
+        "index": 0,
+        "ok": true,
+        "message": "🔨 Đã sửa Giếng: mở tưới cả loạt khi kéo (+20 Phong Thủy)"
+      }
+    ],
+    "wet": [
+      true,
+      false
+    ]
+  },
+  "second": {
+    "actions": [
+      {
+        "type": "WATER",
+        "tileId": "P5_7"
+      },
+      {
+        "type": "WATER",
+        "tileId": "P6_7"
+      }
+    ],
+    "results": [
+      {
+        "index": 0,
+        "ok": false,
+        "message": "💧 Ô này đã được tưới trong vụ này rồi!"
+      },
+      {
+        "index": 1,
+        "ok": true,
+        "message": "💧 Đã tưới Nước Giếng Làng / Chăm sóc [Lúa Nước (Tẻ Thơm)] (-15% thời gian chờ)!"
+      }
+    ],
+    "wet": [
+      true,
+      true
+    ]
+  },
+  "repeated": {
+    "actions": [
+      {
+        "type": "WATER",
+        "tileId": "P5_7"
+      },
+      {
+        "type": "WATER",
+        "tileId": "P6_7"
+      }
+    ],
+    "results": [
+      {
+        "index": 0,
+        "ok": false,
+        "message": "💧 Ô này đã được tưới trong vụ này rồi!"
+      },
+      {
+        "index": 1,
+        "ok": false,
+        "message": "💧 Ô này đã được tưới trong vụ này rồi!"
+      }
+    ],
+    "wet": [
+      true,
+      true
+    ]
+  }
+}

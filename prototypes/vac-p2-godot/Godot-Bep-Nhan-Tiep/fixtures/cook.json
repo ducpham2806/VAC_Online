@@ -1,0 +1,160 @@
+[
+  {
+    "region": "NORTH",
+    "id": "PROD_01",
+    "duration": 300000,
+    "states": [
+      {
+        "at": 0,
+        "id": null,
+        "readyAt": null,
+        "bowls": 0,
+        "accepted": null,
+        "results": []
+      },
+      {
+        "at": 0,
+        "id": "PROD_01",
+        "readyAt": 300000,
+        "bowls": 0,
+        "accepted": true,
+        "results": [
+          true
+        ]
+      },
+      {
+        "at": 299999,
+        "id": "PROD_01",
+        "readyAt": 300000,
+        "bowls": 0,
+        "accepted": false,
+        "results": [
+          false,
+          false
+        ]
+      },
+      {
+        "at": 300000,
+        "id": "PROD_01",
+        "readyAt": 300000,
+        "bowls": 0,
+        "accepted": false,
+        "results": [
+          false
+        ]
+      },
+      {
+        "at": 300000,
+        "id": "PROD_01",
+        "readyAt": 600000,
+        "bowls": 1,
+        "accepted": false,
+        "results": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "at": 599999,
+        "id": "PROD_01",
+        "readyAt": 600000,
+        "bowls": 1,
+        "accepted": false,
+        "results": [
+          false
+        ]
+      },
+      {
+        "at": 600000,
+        "id": null,
+        "readyAt": null,
+        "bowls": 2,
+        "accepted": false,
+        "results": [
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "region": "CENTRAL",
+    "id": "PROD_01",
+    "duration": 270000,
+    "states": [
+      {
+        "at": 0,
+        "id": null,
+        "readyAt": null,
+        "bowls": 0,
+        "accepted": null,
+        "results": []
+      },
+      {
+        "at": 0,
+        "id": "PROD_01",
+        "readyAt": 270000,
+        "bowls": 0,
+        "accepted": true,
+        "results": [
+          true
+        ]
+      },
+      {
+        "at": 269999,
+        "id": "PROD_01",
+        "readyAt": 270000,
+        "bowls": 0,
+        "accepted": false,
+        "results": [
+          false,
+          false
+        ]
+      },
+      {
+        "at": 270000,
+        "id": "PROD_01",
+        "readyAt": 270000,
+        "bowls": 0,
+        "accepted": false,
+        "results": [
+          false
+        ]
+      },
+      {
+        "at": 270000,
+        "id": "PROD_01",
+        "readyAt": 540000,
+        "bowls": 1,
+        "accepted": false,
+        "results": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "at": 539999,
+        "id": "PROD_01",
+        "readyAt": 540000,
+        "bowls": 1,
+        "accepted": false,
+        "results": [
+          false
+        ]
+      },
+      {
+        "at": 540000,
+        "id": null,
+        "readyAt": null,
+        "bowls": 2,
+        "accepted": false,
+        "results": [
+          true,
+          false
+        ]
+      }
+    ]
+  }
+]

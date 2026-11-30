@@ -1,0 +1,56 @@
+[
+  {
+    "id": "CROP_04",
+    "name": "Hành Lá & Rau Mùi",
+    "short": 0,
+    "steps": [
+      {
+        "label": "Trước khi giao",
+        "level": 2,
+        "eligible": false,
+        "stock": 0,
+        "needed": null,
+        "shortage": null,
+        "sowable": false,
+        "p1": false
+      },
+      {
+        "label": "Sau biên nhận",
+        "level": 3,
+        "eligible": true,
+        "stock": 0,
+        "needed": 3,
+        "shortage": true,
+        "sowable": false,
+        "p1": false
+      }
+    ]
+  },
+  {
+    "id": "CROP_04",
+    "name": "Hành Lá & Rau Mùi",
+    "short": 1,
+    "steps": [
+      {
+        "label": "Trước khi giao",
+        "level": 2,
+        "eligible": false,
+        "stock": 0,
+        "needed": null,
+        "shortage": null,
+        "sowable": false,
+        "p1": false
+      },
+      {
+        "label": "Sau biên nhận",
+        "level": 2,
+        "eligible": false,
+        "stock": 0,
+        "needed": null,
+        "shortage": null,
+        "sowable": false,
+        "p1": false
+      }
+    ]
+  }
+]
