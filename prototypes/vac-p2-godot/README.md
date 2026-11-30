@@ -64,5 +64,17 @@ Hồ sơ mẫu đủ lúa giao ô 1 và thiếu rau muống ở ô 2. Bấm **Gi
 
 Để chạy kịch bản và lưu ảnh render, đặt `VAC_P2_HTX_SHOTS` thành thư mục ảnh có sẵn, rồi thêm `--resolution 1280x720 --script res://qa/check_live.gd` vào lệnh trên. Lặp lại với `844x390`. `Preview.tscn` vẫn mở được riêng để phát lại fixture trước đây.
 
+## Thu trứng Gà Ri trên P2 cục bộ
+
+Sau `npm ci`, chạy lệnh sau từ thư mục gốc với Godot 4.7.2 trong PATH. Có thể đặt `GODOT_BIN` thành đường dẫn tới chương trình Godot.
+
+```bash
+bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh
+```
+
+Hồ sơ thử mở với ô 1 đủ lứa, ô 2 chưa đủ. Thử thu ô 2 trước, rồi bấm **Tới mốc cả hai ô đủ lứa** để dịch đồng hồ của hồ sơ thử tới mốc do engine tính. Thu một ô, đóng mở chuồng và kiểm kho, số lứa và lịch tiếp theo của từng ô. Trạng thái tồn tại trong phiên chạy launcher.
+
+Để chạy bài kiểm và lưu ảnh, đặt `VAC_P2_EGGS_SHOTS` thành thư mục ảnh có sẵn. Thêm `--resolution 1280x720 --script res://qa/check_live.gd` vào lệnh trên và lặp lại với `844x390`. Cảnh `Preview.tscn` vẫn phát lại được fixture cũ.
+
 ## Chạy kiểm tra Godot cục bộ
 Dùng bản sao của dự án con để cache QA không vào Git. Chạy `godot --headless --path <bản-sao> --editor --import` rồi dùng `--script res://qa/check.gd` hoặc `check_scene.gd` theo tên tệp có sẵn. Với bài kiểm đường dựng ảnh SVG, đặt `VAC_ART_QA_DIR` thành một thư mục tạm ghi được. Với Khung Chuyển Vụ, đặt `VAC_STAGE_JSON` thành đường dẫn tuyệt đối đến `fixtures/ruong-moc-khung.json` trong dự án con. Đây là fixture dispatcher, không phải dữ liệu máy chủ.
