@@ -4,6 +4,7 @@ const FARM := preload("../farm.tscn")
 
 @export var coop_scene: PackedScene
 @export var pond_scene: PackedScene
+@export var garden_scene: PackedScene
 var farm_view: Node3D
 var room_view: Node2D
 var room_index := 0
@@ -35,7 +36,8 @@ func _show_room(index: int) -> void:
 	farm_view = null
 	get_window().content_scale_size = room_canvas_size
 	room_index = index
-	var view = (pond_scene if index == 1 else coop_scene).instantiate()
+	var scene: PackedScene = [garden_scene, pond_scene, coop_scene][index]
+	var view = scene.instantiate()
 	view.show_farm_return = true
 	view.farm_requested.connect(_show_farm, CONNECT_DEFERRED)
 	room_view = view

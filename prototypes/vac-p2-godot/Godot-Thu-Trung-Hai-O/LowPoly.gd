@@ -15,6 +15,8 @@ var show_farm_return := false
 var farm_return_button: Button
 var art: CoopArt
 var board_title := "Chuồng Gà Ri"
+var waiting_state := "Chờ lứa kế"
+var empty_state := "Ô trống"
 var card_width := 265.0
 var marker_offset := Vector3(-0.55, 0.37, 1.33)
 var cue_offset := Vector3(0.72, 1.12, 0.30)
@@ -124,7 +126,7 @@ func _update_controls() -> void:
 		if rows.is_empty():
 			continue
 		var row: Dictionary = rows[slot]
-		var detail := "Ô trống" if not row.stocked else ("Có thể thu" if row.mature else "Chờ lứa kế")
+		var detail := empty_state if not row.stocked else ("Có thể thu" if row.mature else waiting_state)
 		states[slot].text = "Ô %d  ·  %s" % [slot + 1, detail]
 		states[slot].add_theme_color_override("font_color", Color("#4a562a") if row.mature else INK)
 	motion_button.visible = board_open

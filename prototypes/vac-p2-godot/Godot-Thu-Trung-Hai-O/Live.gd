@@ -108,8 +108,10 @@ func _schedule(row: Dictionary, now: int) -> String:
 		return empty_schedule
 	if row.mature:
 		return "Còn %d lứa" % int(row.cycles)
-	var minutes := maxi(1, ceili((int(row.matureAt) - now) / 60000.0))
-	return next_batch_text % [int(row.cycles), minutes]
+	return next_batch_text % [int(row.cycles), _minutes_to_ready(row, now)]
+
+func _minutes_to_ready(row: Dictionary, now: int) -> int:
+	return maxi(1, ceili((int(row.matureAt) - now) / 60000.0))
 
 func _update_controls() -> void:
 	board_button.disabled = busy

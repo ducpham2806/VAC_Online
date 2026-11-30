@@ -66,12 +66,9 @@ func _run() -> void:
 	var front: Vector2 = farm.camera.unproject_position(Vector3(farm.MAP_SIDE * 0.5, -1.02, farm.MAP_SIDE * 0.5))
 	_check(front.y < farm.tabs[0].get_global_rect().position.y, "Square map front corner clears the tabs")
 	await _capture(key + "-map-vuong.png")
-	_press(farm.tabs[0])
+	_click(farm.camera.unproject_position(Vector3(0.0, 0.15, 1.3)))
 	await process_frame
-	_check(host.farm_view == farm and farm.region_label.text == farm.DESCRIPTIONS[0], "Garden tab stays on the farm")
-	_click(farm.camera.unproject_position(farm.REGIONS[0]))
-	await process_frame
-	_check(host.farm_view == farm and host.room_view == null, "Clicking the garden stays on the farm")
+	_check(host.farm_view == farm and host.room_view == null, "Clicking the farm path leaves the overview open")
 	_press(farm.tabs[2])
 	var opened := await _opened(host)
 	_check(opened and host.farm_view == null, "Coop tab opens the existing 2-slot board")

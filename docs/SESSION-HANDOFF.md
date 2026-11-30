@@ -1,7 +1,7 @@
 # Bàn giao · 30/11/2026 · P2 Đợt 1
 
 ## Tiếp theo
-- PO nghiệm thu map vuông và Chuồng theo QD-36. Đã nối khu Ao với luồng thu Cá Rô Đồng trên nhánh `codex/p2-square-farm-pond-20261130`. Cá trong kho, lịch lứa và bùn ao theo engine. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu khu Ao.
+- PO nghiệm thu Ao theo QD-37. Đã nối thu lúa vào khu Vườn trên nhánh `codex/p2-square-farm-garden-20261130`. Cả ba khu dùng chung hồ sơ thử trong phiên launcher. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu khu Vườn.
 - PO duyệt mức chi tiết Gà Ri theo QD-34. Đã áp vào cảnh mẫu Vườn–Ao–Chuồng, nhánh `codex/p2-vac-mesh-detail-20261130`. [Cách mở, QA và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu cảnh P2.
 - Đồ họa low-poly ấm đã nối vào luồng thu trứng Gà Ri hai ô P2 cục bộ theo QD-99, nhánh `codex/p2-egg-low-poly-20261130`. [Cách chạy và QA](../prototypes/vac-p2-godot/README.md#thu-trứng-gà-ri-trên-p2-cục-bộ). Chờ PO nghiệm thu. Mẫu Vườn–Ao–Chuồng vẫn ở [cảnh riêng](../prototypes/vac-low-poly/README.md).
 - Theo quyết định PO ngày 30/11, dừng vòng hourly của VAC. [Bàn giao P2 và cách kiểm](archive/VAC-P2-BAN-GIAO-2026-11-30.md); [nhật ký từng lượt](archive/WORKLOG-2026-11-30-P2-BAN-GIAO.md). Các mẫu rời không được tuyến P1 import, không phải điều kiện phát hành.

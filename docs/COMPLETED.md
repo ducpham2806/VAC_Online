@@ -2,12 +2,19 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Nối thu hoạch lúa vào khu Vườn P2
+- Mở Vườn từ nút HUD hoặc bấm ruộng trên map vuông.
+- Hai ô ruộng gọi engine qua dispatcher dùng chung với Ao và Chuồng.
+- Thu sớm không có dấu. Thu đúng ô hiện lượng lúa và chuyển ô thành đất trống.
+- Về map rồi vào lại giữ kho và trạng thái hai ô trong cùng phiên chạy.
+- Godot đạt 25/25 mỗi cỡ 1280×720 và 844×390. [Phiếu nghiệm thu](qa/P2-THU-LUA-2026-11-30.md).
+
 ## 30/11/2026 · Nối luồng thu Cá Rô Đồng vào khu Ao P2
 - Mở khu Ao qua nút hoặc bấm mặt ao trên map vuông.
 - Nối đúng mã ô tới engine qua dispatcher dùng chung với Chuồng.
 - Thu sớm yên lặng. Thu đúng ô hiện lượng cá vào kho và cập nhật bùn, lệch lứa theo từng ô.
 - Về map rồi vào lại giữ lịch, kho và bùn trong phiên chạy.
-- Godot 26/26 ở 1280×720 và 844×390. Chờ nghiệm thu Ao. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md).
+- Godot 26/26 ở 1280×720 và 844×390. PO nghiệm thu Ao theo QD-37. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md).
 
 ## 30/11/2026 · Map vuông nối Chuồng P2
 - QD-35. Map vuông, tông ấm, camera trực giao hơi chéo.
@@ -130,10 +137,3 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Đọc các định nghĩa VAC; lập bản đồ 10 nhóm skill và 3 tầng vai trò của Game Studio theo chỉ mục ghim.
 - Đối chiếu kiến trúc bằng Graphify và mã nguồn. Build và check:docs qua tại checkout cục bộ.
 - Kiểm thử đầy đủ còn vướng thành phần môi trường, chi tiết trong WORKLOG. P1-12 tiếp tục theo LT-13.
-
-## P1-8 · Lưu online bản thử · 11/11/2026 — DONE (đã áp DB thật, đã triển khai; chưa có người chơi thử)
-- DB VAC: `farm_states` + `ledger` + `_commit_farm_state` (ADR-002) và `playtest_events` (migration `0016`, chỉ thêm).
-- Edge Function `apply-actions` chạy đúng luật `src/engine` (ADR-001); giờ, số ngẫu nhiên, kết quả do server quyết.
-- Người chơi đăng nhập ẩn danh; thao tác hiện ngay, gửi lô, server thắng khi lệch; mất mạng giữ hàng chờ.
-- Đo: xử lý trên server p95 11 ms (function chạy cùng vùng DB `ap-southeast-1`).
-- Kiểm: test SQL, chạy cục bộ Postgres + Deno, kịch bản online thật `tools/qa/p1-8-online-smoke.cjs`.

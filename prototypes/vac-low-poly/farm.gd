@@ -16,6 +16,7 @@ const RICE := Color("#a8ae53")
 const STONE := Color("#938574")
 const REGIONS := [Vector3(-3.2, 0.21, 2.4), Vector3(2.65, 0.21, 2.3), Vector3(3.2, 0.21, -2.2)]
 const POND_HITBOX := AABB(Vector3(0.48, 0.04, 0.71), Vector3(4.34, 0.48, 3.18))
+const GARDEN_HITBOX := AABB(Vector3(-5.51, 0.14, 0.66), Vector3(4.20, 0.57, 3.25))
 const TITLES := ["Vườn", "Ao", "Chuồng"]
 const DESCRIPTIONS := ["Ruộng lúa", "Ao sen", "Chuồng Gà Ri"]
 const CAMERA_OFFSET := Vector3(10.0, 10.0, 13.5)
@@ -351,14 +352,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick_region(2)
 	elif POND_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(1)
+	elif GARDEN_HITBOX.intersects_ray(ray_origin, direction) != null:
+		_pick_region(0)
 	else:
 		return
 	get_viewport().set_input_as_handled()
 
 func _pick_region(index: int) -> void:
 	_select_region(index)
-	if index > 0:
-		room_requested.emit(index)
+	room_requested.emit(index)
 
 func _select_region(index: int) -> void:
 	tabs[index].set_pressed_no_signal(true)

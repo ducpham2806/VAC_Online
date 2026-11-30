@@ -6,44 +6,50 @@ import { SEASON_EPOCH_MS } from '../../../../src/domain/season';
 import { serverApply } from '../../../../src/engine/sliceServer';
 import { newSliceSave } from '../../../../src/game/slice/sliceSave';
 
+const start = SEASON_EPOCH_MS + 86_400_000;
+const random = () => 0.5;
+const initial = newSliceSave(start);
 const idsFor = (kind: 'HEN' | 'FISH') =>
   ANIMAL_SLOTS.filter((slot) => slot.kind === kind).map(({ x, y }) => plotId(x, y));
 const regions = {
   coop: { ids: idsFor('HEN').slice(0, 2), species: SLOT_SPECIES.HEN },
   pond: { ids: idsFor('FISH'), species: SLOT_SPECIES.FISH },
+  garden: { ids: initial.tiles.filter((tile) => tile.zoneType === 'LAND').slice(0, 2).map((tile) => tile.id), species: 'CROP_01' },
 };
 const hen = findItem(regions.coop.species);
 const fish = findItem(regions.pond.species);
-if (!hen || !fish || regions.coop.ids.length !== 2 || regions.pond.ids.length !== 3) {
-  throw new Error('Thiếu dữ liệu mẫu của chuồng hoặc ao.');
+const rice = findItem(regions.garden.species);
+if (!hen || !fish || !rice || regions.coop.ids.length !== 2 || regions.pond.ids.length !== 3 || regions.garden.ids.length !== 2) {
+  throw new Error('Thiếu dữ liệu mẫu của Vườn, Ao hoặc Chuồng.');
 }
-const start = SEASON_EPOCH_MS + 86_400_000;
-const random = () => 0.5;
-const initial = newSliceSave(start);
 const repaired = serverApply({
-  ...initial, level: Math.max(sliceUnlockLevel(hen), sliceUnlockLevel(fish)),
-  gold: REPAIRS.COOP.gold + 2 * hen.buyCostGold + 2 * fish.buyCostGold,
+  ...initial, level: Math.max(sliceUnlockLevel(hen), sliceUnlockLevel(fish), sliceUnlockLevel(rice)),
+  gold: REPAIRS.COOP.gold + 2 * hen.buyCostGold + 2 * fish.buyCostGold + 2 * rice.buyCostGold,
   inventory: { ...initial.inventory, ...REPAIRS.COOP.mats },
 }, [{ type: 'REPAIR', structureId: 'COOP' }], start, random);
 if (!repaired.results[0].ok) throw new Error(repaired.results[0].message);
 
 let save = repaired.save;
 const tileFor = (id: string) => save.tiles.find((tile) => tile.id === id);
-// Keep the first slots ready together and leave one unstocked fish slot to exercise the view.
-const firstMaturity = start + Math.max(growMs(hen, initial.region), growMs(fish, initial.region));
-const planting = [hen, fish].flatMap((item) => {
-  const region = item.id === regions.coop.species ? regions.coop : regions.pond;
+// The first slot of each area starts ready. The second matures a minute later.
+const fixtureItems = [
+  { item: hen, ids: regions.coop.ids },
+  { item: fish, ids: regions.pond.ids.slice(0, 2) },
+  { item: rice, ids: regions.garden.ids },
+];
+const firstMaturity = start + Math.max(...fixtureItems.map(({ item }) => growMs(item, initial.region)));
+const planting = fixtureItems.flatMap(({ item, ids }) => {
   const at = firstMaturity - growMs(item, initial.region);
-  return region.ids.slice(0, 2).map((id, slot) => ({ id, species: item.id, at: at + slot * 60_000 }));
+  return ids.map((id, slot) => ({ id, species: item.id, at: at + slot * 60_000 }));
 }).sort((a, b) => a.at - b.at);
-for (const {id, species, at} of planting) {
+for (const { id, species, at } of planting) {
   const out = serverApply(save, [{ type: 'PLANT', tileId: id, itemId: species }], at, random);
   if (!out.results[0].ok) throw new Error(out.results[0].message);
   save = out.save;
 }
 let now = firstMaturity;
 
-type Region = 'coop' | 'pond';
+type Region = keyof typeof regions;
 
 function snapshot(region: Region) {
   const { species, ids } = regions[region];
@@ -69,10 +75,11 @@ function reply(response: ServerResponse, status: number, payload: unknown) {
 const port = Number(process.env.VAC_P2_EGGS_PORT || 8800);
 createServer(async (request, response) => {
   const path = request.url ?? '';
-  const region: Region = path === '/pond' || path.startsWith('/pond/') ? 'pond' : 'coop';
+  const area = path.split('/')[1];
+  const region: Region = area === 'garden' || area === 'pond' ? area : 'coop';
   const { species, ids } = regions[region];
   if (request.method === 'GET' && path === '/' + region) return reply(response, 200, snapshot(region));
-  const prefix = region === 'pond' ? '/pond' : '';
+  const prefix = region === 'coop' ? '' : '/' + region;
   if (request.method === 'POST' && path === prefix + '/advance') {
     now = Math.max(now, ...ids.map((id) => tileFor(id)?.matureAt ?? now));
     return reply(response, 200, snapshot(region));
@@ -102,7 +109,7 @@ createServer(async (request, response) => {
   const state = snapshot(region);
   return reply(response, 200, {
     ...state, before, targetIds: [payload.id], results: out.results.map(({ ok }) => ok),
-    ...(region === 'pond' ? { qty: state.after - before } : {}),
+    ...(region !== 'coop' ? { qty: state.after - before } : {}),
     message: out.results[0].message,
   });
 }).listen(port, '127.0.0.1', () => console.log(`Nông trại P2 · http://127.0.0.1:${port}`));
