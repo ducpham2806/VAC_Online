@@ -11,7 +11,7 @@ var harvest_buttons: Array[Button] = []
 var board_button: Button
 var clock_button: Button
 var schedules: Array[Label] = []
-var request := HTTPRequest.new()
+var request: Node
 var board_open := false
 var busy := false
 
@@ -34,6 +34,8 @@ func _ready() -> void:
 	board_button.custom_minimum_size = Vector2(152, 46)
 	clock_button = button(clock_text, Vector2(198, 420), _advance_clock)
 	clock_button.custom_minimum_size = Vector2(250, 46)
+	var web := get_node_or_null("/root/P2Web")
+	request = web.create_request() if web != null else HTTPRequest.new()
 	request.timeout = 4.0
 	request.request_completed.connect(_received)
 	add_child(request)
@@ -66,7 +68,7 @@ func _send(path: String, method := HTTPClient.METHOD_GET, payload: Dictionary = 
 	status.text = "Đang đọc kết quả từ " + place_name + "…"
 	var port := OS.get_environment("VAC_P2_EGGS_PORT")
 	var url := "http://127.0.0.1:%s%s" % [port if not port.is_empty() else "8800", path]
-	var error := request.request(url, ["Content-Type: application/json"], method, JSON.stringify(payload) if not payload.is_empty() else "")
+	var error: Error = request.request(url, ["Content-Type: application/json"], method, JSON.stringify(payload) if not payload.is_empty() else "")
 	if error != OK:
 		_failed()
 

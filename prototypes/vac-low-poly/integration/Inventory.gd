@@ -5,7 +5,7 @@ signal dismissed
 const INK := Color("#513321")
 const PAPER := Color("#fff0d1")
 const GOODS := {"rice": "Lúa", "fish": "Cá Rô Đồng", "eggs": "Trứng Gà Ri", "cookedRice": "Cơm Trắng", "soup": "Canh Cải Cá Rô", "wallet": "Vàng"}
-var request := HTTPRequest.new()
+var request: Node
 var values: Dictionary[String, Label] = {}
 var soup_row: HBoxContainer
 var close_button: Button
@@ -63,6 +63,8 @@ func _ready() -> void:
 	close_button = _button("Đóng kho", func() -> void: dismissed.emit())
 	actions.add_child(close_button)
 	close_button.grab_focus()
+	var web := get_node_or_null("/root/P2Web")
+	request = web.create_request() if web != null else HTTPRequest.new()
 	request.timeout = 4.0
 	request.request_completed.connect(_receive)
 	add_child(request)

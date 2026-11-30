@@ -7,7 +7,7 @@ var default_port := "8799"
 var board_snapshot: Dictionary = {}
 var delivery_buttons: Array[Button] = []
 var board_button: Button
-var request := HTTPRequest.new()
+var request: Node
 var board_open := false
 var busy := false
 var wallet := 0
@@ -29,6 +29,8 @@ func _ready() -> void:
 		delivery_buttons.append(button)
 	board_button = make_button("Mở bảng HTX", Vector2(30, 423), _toggle_board)
 	board_button.custom_minimum_size = Vector2(142, 46)
+	var web := get_node_or_null("/root/P2Web")
+	request = web.create_request() if web != null else HTTPRequest.new()
 	request.timeout = 4.0
 	request.request_completed.connect(_received)
 	add_child(request)
@@ -63,7 +65,7 @@ func _send(path: String, payload: Dictionary = {}) -> void:
 	caption.text = "Đang đọc bảng HTX…" if payload.is_empty() else "Đang giao phiếu…"
 	var port := OS.get_environment(port_setting)
 	var url := "http://127.0.0.1:%s%s" % [port if not port.is_empty() else default_port, path]
-	var error := request.request(url) if payload.is_empty() else request.request(
+	var error: Error = request.request(url) if payload.is_empty() else request.request(
 		url, ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(payload))
 	if error != OK:
 		_failed()

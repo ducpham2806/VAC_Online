@@ -35,6 +35,16 @@ Thêm `--script res://farm/integration/check_farm_bundle.gd` vào lệnh trên �
 
 [Phiếu nghiệm thu ăn Cơm Trắng](../../docs/qa/P2-AN-COM-2026-11-30.md) · [Phiếu nghiệm thu Bếp Củi](../../docs/qa/P2-BEP-CUI-2026-11-30.md) · [Phiếu nghiệm thu Kho](../../docs/qa/P2-KHO-MAP-2026-11-30.md) · [Map có quầy HTX](../../docs/screenshots/p2-vac-htx-map-1280x720.png) · [Phiếu nghiệm thu HTX](../../docs/qa/P2-HTX-MAP-2026-11-30.md)
 
+## Xuất Web cho Vercel Preview
+
+Cài Web export template của Godot 4.7.2 và chạy từ thư mục gốc với một thư mục đích trống.
+
+```sh
+bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/build-web.sh /tmp/vac-p2-preview
+```
+
+Chỉ triển khai thư mục đích vào môi trường Preview. [Bản đã triển khai và kết quả kiểm](../../docs/qa/P2-GOI-MAP-2026-11-30.md#vercel-preview-cho-điện-thoại).
+
 ## Mở cảnh bản đồ riêng
 
 ```sh

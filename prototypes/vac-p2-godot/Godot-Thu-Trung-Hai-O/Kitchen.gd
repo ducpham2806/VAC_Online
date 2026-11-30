@@ -18,7 +18,7 @@ var stage: Label
 var feedback: Label
 var panel: PanelContainer
 var art := KitchenArt.new()
-var request := HTTPRequest.new()
+var request: Node
 var snapshot: Dictionary = {}
 var busy := false
 var board_open := false
@@ -56,6 +56,8 @@ func _ready() -> void:
 	reload_button = _button("Đọc lại bếp", _send.bind(""), false)
 	for control in [cook_button, collect_button, clock_button, reload_button]:
 		sheet.add_child(control)
+	var web := get_node_or_null("/root/P2Web")
+	request = web.create_request() if web != null else HTTPRequest.new()
 	request.timeout = 4.0
 	request.request_completed.connect(_receive)
 	add_child(request)

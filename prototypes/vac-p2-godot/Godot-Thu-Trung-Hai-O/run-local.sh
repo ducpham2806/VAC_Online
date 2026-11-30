@@ -17,21 +17,8 @@ cleanup() {
   rm -rf "$stage"
 }
 trap cleanup EXIT
-cp -R "$project/" "$stage/"
-if [[ "${1:-}" == "--farm" ]]; then
-  shift
-  overview="$repo/prototypes/vac-low-poly"
-  mkdir -p "$stage/farm"
-  cp "$overview/farm.gd" "$overview/farm.tscn" "$stage/farm/"
-  cp -R "$overview/integration" "$stage/farm/"
-  htx="$project/../Godot-Dau-Phieu-HTX"
-  mkdir -p "$stage/htx"
-  cp "$htx/Preview.gd" "$htx/Live.gd" "$htx/MapHtx.gd" "$htx/MapHtx.tscn" "$stage/htx/"
-  cp -R "$htx/asset" "$htx/fixtures" "$stage/htx/"
-  sed 's|^run/main_scene=.*|run/main_scene="res://farm/integration/IntegratedFarm.tscn"|' \
-    "$stage/project.godot" > "$stage/farm-project.godot"
-  mv "$stage/farm-project.godot" "$stage/project.godot"
-fi
+bash "$project/stage.sh" "$stage" "${1:-}"
+if [[ "${1:-}" == "--farm" ]]; then shift; fi
 node --import tsx "$project/qa/local-eggs.ts" &
 server=$!
 for _ in $(seq 1 30); do
