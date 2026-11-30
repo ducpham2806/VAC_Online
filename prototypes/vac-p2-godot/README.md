@@ -76,7 +76,12 @@ Launcher mặc định mở cảnh low-poly theo AR-01. Hồ sơ thử mở vớ
 
 Để chạy bài kiểm và lưu ảnh, đặt `VAC_P2_EGGS_SHOTS` thành thư mục ảnh có sẵn. Thêm `--resolution 1280x720 --script res://qa/check_live.gd -- --low-poly` vào lệnh trên và lặp lại với `844x390`. Bỏ `-- --low-poly` để kiểm giao diện pixel dùng cùng dispatcher. Mở `res://Live.tscn` bằng launcher để đối chiếu bản pixel hoặc `Preview.tscn` để phát lại fixture.
 
-Ảnh chạy thật: [Thu ô 1 · 1280×720](../../docs/screenshots/p2-ga-ri-low-poly-1280x720.png) và [Thu ô 2 · 844×390](../../docs/screenshots/p2-ga-ri-low-poly-844x390.png).
+Bản thử tăng chi tiết có 14.292 tam giác so với 4.652 ở bản đầu. Số đếm là tổng số mặt tam giác của các mesh trong cảnh, gồm trứng ở cả hai tổ. Bảng ảnh dùng cùng camera và cùng mốc trong kịch bản.
+
+| Cỡ cửa sổ | Bản đầu | Bản tăng chi tiết |
+|---|---|---|
+| 1280×720 | [Thu ô 1](../../docs/screenshots/p2-ga-ri-low-poly-1280x720.png) | [Thu ô 1](../../docs/screenshots/p2-ga-ri-chi-tiet-1280x720.png) |
+| 844×390 | [Thu ô 2](../../docs/screenshots/p2-ga-ri-low-poly-844x390.png) | [Thu ô 2](../../docs/screenshots/p2-ga-ri-chi-tiet-844x390.png) |
 
 ## Chạy kiểm tra Godot cục bộ
 Dùng bản sao của dự án con để cache QA không vào Git. Chạy `godot --headless --path <bản-sao> --editor --import` rồi dùng `--script res://qa/check.gd` hoặc `check_scene.gd` theo tên tệp có sẵn. Với bài kiểm đường dựng ảnh SVG, đặt `VAC_ART_QA_DIR` thành một thư mục tạm ghi được. Với Khung Chuyển Vụ, đặt `VAC_STAGE_JSON` thành đường dẫn tuyệt đối đến `fixtures/ruong-moc-khung.json` trong dự án con. Đây là fixture dispatcher, không phải dữ liệu máy chủ.
