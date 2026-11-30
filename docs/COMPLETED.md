@@ -2,6 +2,13 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Ăn Cơm Trắng từ Kho P2
+- Nấu và nhận cơm từ Bếp, mở Kho để ăn.
+- Engine giới hạn mức hồi và chỉ trừ một phần khi thành công.
+- Đầy thể lực giữ nguyên phần cơm, Kho hiện phản hồi của engine.
+- Đóng rồi mở Kho đọc lại số dư và mức thể lực, không phát lại biên nhận.
+- [Phiếu nghiệm thu](qa/P2-AN-COM-2026-11-30.md).
+
 ## 30/11/2026 · Bếp Củi nấu Cơm Trắng trên map P2
 - Mở Bếp từ dock hoặc công trình trên bản đồ.
 - Dùng lúa đã thu từ Vườn, trừ nguyên liệu theo công thức hiện có.
@@ -146,9 +153,3 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Dùng lại sprite P1. Gà, vịt, cá lệch nhịp và mặt ao có gợn.
 - Kiểm build, 303 test, Chrome 2 cỡ, P1-9 và hướng dẫn tới Chương 1.
 - Chờ PO duyệt nhánh. P1-12 tiếp tục theo LT-13.
-
-## Mẫu VFX tưới P1 · 11/11/2026 · codex/p1-vfx-tuoi
-- Giọt nước theo AR-31 chạy từ sự kiện đã tưới thành công trên `?p1`.
-- Đã kiểm đúng ô, kết thúc tự dọn, không phát lại khi chạm ô đã tưới.
-- Typecheck, 303 test, build, check:docs và Chrome 2 cỡ PASS.
-- Chờ PO xem mẫu trên nhánh riêng. Bước tiếp của playtest vẫn ở LT-13.

@@ -69,3 +69,4 @@ Quy tắc: mỗi quyết định có mã `QD-nn`, không xóa, không sửa ngh�
 | QD-37 | 30/11 | PO nghiệm thu luồng Ao P2. Nối thu hoạch lúa vào khu Vườn của map vuông P2 cục bộ. Giữ P1 và luật thu, chưa merge main. | GP-11, LT-05, AR-60 |
 | QD-38 | 30/11 | PO nghiệm thu Vườn. Nối giao phiếu HTX vào map P2, dùng chung kho với Vườn–Ao–Chuồng. Giữ P1 và luật thưởng, chưa merge main. | GP-40, KT-14, LT-05 |
 | QD-39 | 30/11 | PO nghiệm thu Kho và HTX trên map. Nối Bếp Củi vào P2 cục bộ để thử nấu Cơm Trắng từ lúa trong Kho chung. Giữ P1 và luật nấu, chưa merge main. | GP-30, LT-05 |
+| QD-40 | 30/11 | PO nghiệm thu Bếp Củi. Nối ăn Cơm Trắng từ Kho chung để hồi thể lực trong P2 cục bộ. Giữ P1 và luật hồi thể lực, chưa merge main. | GP-30, KT-20, LT-05 |

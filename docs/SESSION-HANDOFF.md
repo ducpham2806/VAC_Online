@@ -1,7 +1,7 @@
 # Bàn giao · 30/11/2026 · P2 Đợt 1
 
 ## Tiếp theo
-- PO nghiệm thu Kho và HTX theo QD-39. Bếp Củi nấu Cơm Trắng từ kho chung trên nhánh `codex/p2-square-farm-kitchen-20261130`. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu Bếp.
+- PO nghiệm thu Bếp Củi theo QD-40. Kho có thao tác ăn Cơm Trắng và hiển thị thể lực trên nhánh `codex/p2-square-farm-eat-20261130`. [Cách mở và kiểm](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu ăn cơm.
 - PO nghiệm thu Vườn theo QD-38. Đã nối bảng HTX dùng chung kho với Vườn–Ao–Chuồng trên nhánh `codex/p2-square-farm-htx-20261130`. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu HTX trên map.
 - PO duyệt mức chi tiết Gà Ri theo QD-34. Đã áp vào cảnh mẫu Vườn–Ao–Chuồng, nhánh `codex/p2-vac-mesh-detail-20261130`. [Cách mở, QA và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu cảnh P2.
 - Đồ họa low-poly ấm đã nối vào luồng thu trứng Gà Ri hai ô P2 cục bộ theo QD-99, nhánh `codex/p2-egg-low-poly-20261130`. [Cách chạy và QA](../prototypes/vac-p2-godot/README.md#thu-trứng-gà-ri-trên-p2-cục-bộ). Chờ PO nghiệm thu. Mẫu Vườn–Ao–Chuồng vẫn ở [cảnh riêng](../prototypes/vac-low-poly/README.md).

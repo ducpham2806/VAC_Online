@@ -79,3 +79,9 @@
 - Đọc các định nghĩa VAC; lập bản đồ 10 nhóm skill và 3 tầng vai trò của Game Studio theo chỉ mục ghim.
 - Đối chiếu kiến trúc bằng Graphify và mã nguồn. Build và check:docs qua tại checkout cục bộ.
 - Kiểm thử đầy đủ còn vướng thành phần môi trường, chi tiết trong WORKLOG. P1-12 tiếp tục theo LT-13.
+
+## Mẫu VFX tưới P1 · 11/11/2026 · codex/p1-vfx-tuoi
+- Giọt nước theo AR-31 chạy từ sự kiện đã tưới thành công trên `?p1`.
+- Đã kiểm đúng ô, kết thúc tự dọn, không phát lại khi chạm ô đã tưới.
+- Typecheck, 303 test, build, check:docs và Chrome 2 cỡ PASS.
+- Chờ PO xem mẫu trên nhánh riêng. Bước tiếp của playtest vẫn ở LT-13.

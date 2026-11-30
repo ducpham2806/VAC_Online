@@ -31,7 +31,9 @@ func _run() -> void:
 		return
 	var view = host.inventory_view
 	var farm = host.farm_view
-	_check(view.snapshot == {"rice": 0, "fish": 0, "eggs": 0, "cookedRice": 0, "wallet": 0}, "Initial server balances are visible")
+	_check(view.snapshot.rice == 0 and view.snapshot.fish == 0 and view.snapshot.eggs == 0
+		and view.snapshot.cookedRice == 0 and view.snapshot.wallet == 0 and view.snapshot.stamina <= view.snapshot.maxStamina,
+		"Initial server balances and stamina are visible")
 	var bounds: Rect2 = view.close_button.get_global_rect()
 	_check(bounds.size.y >= 44.0 and root.get_visible_rect().encloses(bounds), "Close button fits at both sizes")
 	_press(farm.tabs[3])

@@ -8,6 +8,10 @@ const GOODS := {"rice": "Lúa", "fish": "Cá Rô Đồng", "eggs": "Trứng Gà 
 var request := HTTPRequest.new()
 var values: Dictionary[String, Label] = {}
 var close_button: Button
+var eat_button: Button
+var stamina_label: Label
+var eating := false
+var last_eat: Dictionary = {}
 var retry_button: Button
 var status: Label
 var snapshot: Dictionary = {}
@@ -30,6 +34,8 @@ func _ready() -> void:
 	sheet.add_theme_constant_override("separation", 8)
 	panel.add_child(sheet)
 	sheet.add_child(_label("Kho nông trại", 23))
+	stamina_label = _label("Thể lực: —", 16)
+	sheet.add_child(stamina_label)
 	for key in GOODS:
 		var row := HBoxContainer.new()
 		sheet.add_child(row)
@@ -40,10 +46,13 @@ func _ready() -> void:
 		row.add_child(values[key])
 	status = _label("", 14)
 	status.custom_minimum_size.y = 22
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sheet.add_child(status)
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_END
 	actions.add_theme_constant_override("separation", 8)
+	eat_button = _button("Ăn Cơm Trắng", _eat)
+	actions.add_child(eat_button)
 	sheet.add_child(actions)
 	retry_button = _button("Thử lại", _load)
 	actions.add_child(retry_button)
@@ -79,16 +88,30 @@ func _button(caption: String, action: Callable) -> Button:
 	control.add_theme_stylebox_override("normal", _fill(wood, 9, 12))
 	control.add_theme_stylebox_override("hover", _fill(wood.lightened(0.12), 9, 12))
 	control.add_theme_stylebox_override("pressed", _fill(wood.darkened(0.12), 9, 12))
+	control.add_theme_stylebox_override("disabled", _fill(Color("#d8c4a1"), 9, 12))
+	control.add_theme_color_override("font_disabled_color", Color("#6a5241"))
 	control.pressed.connect(action)
 	return control
 
 func _load() -> void:
+	_send("")
+
+func _eat() -> void:
+	if not busy and int(snapshot.get("cookedRice", 0)) > 0:
+		_send("/eat", HTTPClient.METHOD_POST)
+
+func _send(path: String, method := HTTPClient.METHOD_GET) -> void:
+	if busy:
+		return
 	busy = true
+	eating = method == HTTPClient.METHOD_POST
+	last_eat.clear()
 	retry_button.hide()
-	status.text = "Đang đọc kho…"
+	status.text = "Đang ăn…" if eating else "Đang đọc kho…"
+	_update_controls()
 	var port := OS.get_environment("VAC_P2_EGGS_PORT")
-	var url := "http://127.0.0.1:%s/inventory" % (port if not port.is_empty() else "8800")
-	if request.request(url) != OK:
+	var url := "http://127.0.0.1:%s/inventory%s" % [port if not port.is_empty() else "8800", path]
+	if request.request(url, [], method) != OK:
 		_failed()
 
 func _receive(result: int, http_status: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
@@ -101,19 +124,36 @@ func _receive(result: int, http_status: int, _headers: PackedStringArray, body: 
 		return
 	var data: Dictionary = decoded.data
 	var counts := {}
-	for key in GOODS:
+	for key in GOODS.keys() + ["stamina", "maxStamina"]:
 		var amount: Variant = data.get(key)
 		if not (amount is int or amount is float) or amount < 0 or amount != floorf(amount):
 			_failed()
 			return
 		counts[key] = int(amount)
-	snapshot = counts
-	for key in GOODS:
-		values[key].text = str(snapshot[key])
+	var gained: Variant = data.get("gained")
+	if eating and (data.get("ok") is not bool or not (gained is int or gained is float) or data.get("message") is not String):
+		_failed()
+		return
 	status.text = ""
+	if eating:
+		last_eat = {"ok": data.ok, "gained": int(gained)}
+		status.text = "Đã ăn Cơm Trắng · +%d thể lực" % int(gained) if data.ok else data.message
+	snapshot = counts
 	busy = false
+	eating = false
+	_update_controls()
+
+func _update_controls() -> void:
+	eat_button.disabled = busy or int(snapshot.get("cookedRice", 0)) < 1
+	close_button.disabled = eating
+	for key in GOODS:
+		values[key].text = str(snapshot.get(key, "—"))
+	stamina_label.text = "Thể lực: —" if snapshot.is_empty() else "Thể lực: %d/%d" % [snapshot.stamina, snapshot.maxStamina]
 
 func _failed() -> void:
 	busy = false
+	eating = false
+	snapshot.clear()
 	status.text = "Chưa đọc được kho."
 	retry_button.show()
+	_update_controls()

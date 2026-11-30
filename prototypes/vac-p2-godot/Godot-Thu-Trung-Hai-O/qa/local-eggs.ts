@@ -1,8 +1,8 @@
 import { createServer, type ServerResponse } from 'node:http';
 import { ANIMAL_SLOTS, SLICE_KITCHEN_ID, SLOT_SPECIES, sliceUnlockLevel } from '../../../../src/data/sliceContent';
 import { STARTER_RECIPE_ID } from '../../../../src/domain/cooking';
-import { plotId, REPAIRS } from '../../../../src/domain/estate';
-import { findItem, growMs, isMature, MAX_POND_MUD } from '../../../../src/domain/farm';
+import { OBSTACLES, plotId, REPAIRS } from '../../../../src/domain/estate';
+import { findItem, growMs, isMature, MAX_POND_MUD, withRegen } from '../../../../src/domain/farm';
 import { boardOf, makeOrder } from '../../../../src/domain/orders';
 import { SEASON_EPOCH_MS } from '../../../../src/domain/season';
 import { serverApply } from '../../../../src/engine/sliceServer';
@@ -62,6 +62,15 @@ for (const { id, species, at } of planting) {
   save = out.save;
 }
 let now = firstMaturity;
+// Exercise eating in the local demo after a real heavy-work action. The full
+// fixture leaves stamina untouched for the refusal case.
+if (process.env.VAC_P2_EAT_FIXTURE !== 'full') {
+  const stump = OBSTACLES.find((obstacle) => obstacle.kind === 'TREE');
+  if (!stump) throw new Error('Thiếu gốc cây cho hồ sơ thử thể lực.');
+  const cleared = serverApply(save, [{ type: 'CLEAR', obstacleId: stump.id }], now, random);
+  if (!cleared.results[0].ok) throw new Error(cleared.results[0].message);
+  save = cleared.save;
+}
 // Seed one fixture order per harvest area. Both the requirements and payouts
 // come from makeOrder, and the player starts without any of those goods.
 const orderFixtures = [rice, fish, hen];
@@ -81,6 +90,8 @@ function inventorySnapshot() {
     eggs: save.inventory[regions.coop.species] ?? 0,
     cookedRice: save.inventory[STARTER_RECIPE_ID] ?? 0,
     wallet: save.gold,
+    stamina: withRegen(save, now).stamina,
+    maxStamina: save.maxStamina,
   };
 }
 
@@ -141,6 +152,14 @@ createServer(async (request, response) => {
   if (request.method === 'GET' && path === '/htx/board') return reply(response, 200, htxSnapshot());
   if (request.method === 'GET' && path === '/kitchen') return reply(response, 200, kitchenSnapshot());
   if (request.method === 'POST') {
+    if (path === '/inventory/eat') {
+      const before = withRegen(save, now).stamina;
+      const out = serverApply(save, [{ type: 'EAT', productId: STARTER_RECIPE_ID }], now, random);
+      save = out.save;
+      const state = inventorySnapshot();
+      const { ok, message } = out.results[0];
+      return reply(response, 200, { ...state, ok, message, gained: ok ? state.stamina - before : 0 });
+    }
     if (path === '/kitchen/advance') {
       const readyAt = save.machines?.[SLICE_KITCHEN_ID]?.readyAt;
       if (readyAt != null) now = Math.max(now, readyAt);
