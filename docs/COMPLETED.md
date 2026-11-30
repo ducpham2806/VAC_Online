@@ -2,6 +2,13 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · HTX dùng chung kho trên map P2
+- Mở bảng qua nút HTX hoặc bấm quầy trên map.
+- Phiếu đọc lúa, cá và trứng từ kho của ba khu thu hoạch.
+- Engine xử lý thiếu hàng, trừ kho, trả vàng và XP, cấp phiếu thay.
+- Về map rồi vào lại đọc đúng bảng và số dư, không lặp dấu.
+- [Phiếu nghiệm thu](qa/P2-HTX-MAP-2026-11-30.md).
+
 ## 30/11/2026 · Nối thu hoạch lúa vào khu Vườn P2
 - Mở Vườn từ nút HUD hoặc bấm ruộng trên map vuông.
 - Hai ô ruộng gọi engine qua dispatcher dùng chung với Ao và Chuồng.

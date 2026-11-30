@@ -7,6 +7,9 @@ const MAP_SIDE := 12.8
 const COOP_ORIGIN := Vector3(3.15, 0.14, -2.97)
 const COOP_HITBOX := AABB(COOP_ORIGIN + Vector3(-1.18, 0, -0.87), Vector3(2.36, 1.59, 1.82))
 
+const HTX_ORIGIN := Vector3(5.14, 0.14, -0.03)
+const HTX_HITBOX := AABB(HTX_ORIGIN + Vector3(-0.71, 0, -0.59), Vector3(1.42, 1.63, 1.18))
+
 const GRASS := Color("#899154")
 const EARTH := Color("#a15c43")
 const PATH := Color("#d2ad77")
@@ -14,11 +17,11 @@ const BAMBOO := Color("#ba854d")
 const DARK_WOOD := Color("#694931")
 const RICE := Color("#a8ae53")
 const STONE := Color("#938574")
-const REGIONS := [Vector3(-3.2, 0.21, 2.4), Vector3(2.65, 0.21, 2.3), Vector3(3.2, 0.21, -2.2)]
+const REGIONS := [Vector3(-3.2, 0.21, 2.4), Vector3(2.65, 0.21, 2.3), Vector3(3.2, 0.21, -2.2), HTX_ORIGIN]
 const POND_HITBOX := AABB(Vector3(0.48, 0.04, 0.71), Vector3(4.34, 0.48, 3.18))
 const GARDEN_HITBOX := AABB(Vector3(-5.51, 0.14, 0.66), Vector3(4.20, 0.57, 3.25))
-const TITLES := ["Vườn", "Ao", "Chuồng"]
-const DESCRIPTIONS := ["Ruộng lúa", "Ao sen", "Chuồng Gà Ri"]
+const TITLES := ["Vườn", "Ao", "Chuồng", "HTX"]
+const DESCRIPTIONS := ["Ruộng lúa", "Ao sen", "Chuồng Gà Ri", "Hợp tác xã"]
 const CAMERA_OFFSET := Vector3(10.0, 10.0, 13.5)
 
 var camera: Camera3D
@@ -158,6 +161,7 @@ func _make_farm() -> void:
 	_piece("box", Vector3(0, 0.15, -0.82), Vector3(10.65, 0.028, 1.3), PATH)
 	_house(Vector3(-2.65, 0.14, -2.8), false)
 	_house(COOP_ORIGIN, true)
+	_htx_stall()
 	_clay_jar(Vector3(-3.94, 0.14, -1.47), 1.0)
 	_clay_jar(Vector3(-4.24, 0.14, -1.25), 0.72)
 	for field_x in [-4.5, -2.32]:
@@ -199,6 +203,24 @@ func _house(origin: Vector3, coop: bool) -> void:
 		_piece("box", origin + Vector3(x, 0.88, 0.983) * scale_factor, Vector3(0.49, 0.51, 0.07) * scale_factor, BAMBOO)
 		_piece("box", origin + Vector3(x, 0.88, 0.99) * scale_factor, Vector3(0.39, 0.42, 0.08) * scale_factor, DARK_WOOD)
 	_piece("box", origin + Vector3(0, 0.07, 1.08) * scale_factor, Vector3(2.84, 0.14, 0.44) * scale_factor, roof)
+
+func _htx_stall() -> void:
+	_piece("box", HTX_ORIGIN + Vector3.UP * 0.06, Vector3(1.36, 0.12, 1.14), EARTH)
+	for x in [-0.56, 0.56]:
+		for z in [-0.43, 0.43]:
+			_piece("box", HTX_ORIGIN + Vector3(x, 0.65, z), Vector3(0.09, 1.18, 0.09), DARK_WOOD)
+	_piece("box", HTX_ORIGIN + Vector3(0, 0.60, 0.29), Vector3(1.25, 0.14, 0.41), BAMBOO)
+	_piece("box", HTX_ORIGIN + Vector3(0, 1.26, 0), Vector3(1.49, 0.13, 1.22),
+		Color("#ae573d"), Vector3(0.18, 0, 0))
+	_piece("box", HTX_ORIGIN + Vector3(0, 1.13, 0.57), Vector3(1.41, 0.18, 0.08), DARK_WOOD)
+	var sign := Label3D.new()
+	sign.text = "HTX"
+	sign.font_size = 28
+	sign.pixel_size = 0.006
+	sign.modulate = Color("#fff0d1")
+	sign.outline_size = 0
+	sign.position = HTX_ORIGIN + Vector3(0, 1.135, 0.62)
+	add_child(sign)
 
 func _clay_jar(origin: Vector3, amount: float) -> void:
 	var clay := Color("#ae633f")
@@ -348,7 +370,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var ray_origin := camera.project_ray_origin(event.position)
 	var direction := camera.project_ray_normal(event.position)
-	if COOP_HITBOX.intersects_ray(ray_origin, direction) != null:
+	if HTX_HITBOX.intersects_ray(ray_origin, direction) != null:
+		_pick_region(3)
+	elif COOP_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(2)
 	elif POND_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(1)
@@ -366,5 +390,5 @@ func _select_region(index: int) -> void:
 	tabs[index].set_pressed_no_signal(true)
 	region_label.text = DESCRIPTIONS[index]
 	marker.position = REGIONS[index] + Vector3(0, 0.32, 0)
-	var region_scale := [Vector3(4.85, 1.0, 3.84), Vector3(4.45, 1.0, 3.4), Vector3(4.1, 1.0, 3.35)]
+	var region_scale := [Vector3(4.85, 1.0, 3.84), Vector3(4.45, 1.0, 3.4), Vector3(4.1, 1.0, 3.35), Vector3(1.85, 1.0, 1.65)]
 	marker.scale = region_scale[index]

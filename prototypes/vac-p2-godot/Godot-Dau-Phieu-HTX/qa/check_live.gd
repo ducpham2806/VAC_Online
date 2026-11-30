@@ -33,7 +33,8 @@ func _settle(scene: Node) -> void:
 func _capture(dir: String, filename: String) -> void:
 	if dir.is_empty():
 		return
-	await RenderingServer.frame_post_draw
+	await process_frame
+	RenderingServer.force_draw(false)
 	var image := root.get_texture().get_image()
 	var window_size := root.size
 	var content := image.get_size()

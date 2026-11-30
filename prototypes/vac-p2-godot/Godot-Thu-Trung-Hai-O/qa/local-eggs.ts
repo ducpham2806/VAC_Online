@@ -2,6 +2,7 @@ import { createServer, type ServerResponse } from 'node:http';
 import { ANIMAL_SLOTS, SLOT_SPECIES, sliceUnlockLevel } from '../../../../src/data/sliceContent';
 import { plotId, REPAIRS } from '../../../../src/domain/estate';
 import { findItem, growMs, isMature, MAX_POND_MUD } from '../../../../src/domain/farm';
+import { boardOf, makeOrder } from '../../../../src/domain/orders';
 import { SEASON_EPOCH_MS } from '../../../../src/domain/season';
 import { serverApply } from '../../../../src/engine/sliceServer';
 import { newSliceSave } from '../../../../src/game/slice/sliceSave';
@@ -48,6 +49,35 @@ for (const { id, species, at } of planting) {
   save = out.save;
 }
 let now = firstMaturity;
+// Seed one fixture order per harvest area. Both the requirements and payouts
+// come from makeOrder, and the player starts without any of those goods.
+const orderFixtures = [rice, fish, hen];
+save = {
+  ...save,
+  orders: {
+    slots: orderFixtures.map((item, index) => makeOrder([item.id], () => 0, index + 1)),
+    readyAt: orderFixtures.map(() => 0),
+    seq: orderFixtures.length,
+  },
+};
+
+function htxSnapshot() {
+  return {
+    board: boardOf(save).slots.map((order) => order && ({
+      id: order.id, reward: order.gold, xp: order.xp,
+      lines: order.lines.map(({ itemId, qty }) => ({
+        itemId, qty, name: findItem(itemId)?.name ?? itemId, have: save.inventory[itemId] ?? 0,
+      })),
+    })),
+    rice: save.inventory[regions.garden.species] ?? 0,
+    fish: save.inventory[regions.pond.species] ?? 0,
+    eggs: save.inventory[regions.coop.species] ?? 0,
+    greens: save.inventory.CROP_02 ?? 0,
+    wallet: save.gold,
+    level: save.level,
+    xp: save.xp,
+  };
+}
 
 type Region = keyof typeof regions;
 
@@ -75,6 +105,8 @@ function reply(response: ServerResponse, status: number, payload: unknown) {
 const port = Number(process.env.VAC_P2_EGGS_PORT || 8800);
 createServer(async (request, response) => {
   const path = request.url ?? '';
+  if (request.method === 'GET' && path === '/htx/board') return reply(response, 200, htxSnapshot());
+  const delivery = path === '/htx/deliver';
   const area = path.split('/')[1];
   const region: Region = area === 'garden' || area === 'pond' ? area : 'coop';
   const { species, ids } = regions[region];
@@ -84,10 +116,10 @@ createServer(async (request, response) => {
     now = Math.max(now, ...ids.map((id) => tileFor(id)?.matureAt ?? now));
     return reply(response, 200, snapshot(region));
   }
-  if (request.method !== 'POST' || path !== prefix + '/harvest') {
+  if (request.method !== 'POST' || (!delivery && path !== prefix + '/harvest')) {
     return reply(response, 404, { message: 'Không tìm thấy thao tác.' });
   }
-  const invalid = { message: 'Ô thu không hợp lệ.' };
+  const invalid = { message: delivery ? 'Phiếu không hợp lệ.' : 'Ô thu không hợp lệ.' };
   let raw = '';
   for await (const chunk of request) {
     raw += String(chunk);
@@ -98,6 +130,26 @@ createServer(async (request, response) => {
     payload = JSON.parse(raw);
   } catch {
     return reply(response, 400, invalid);
+  }
+  if (delivery) {
+    if (!payload || typeof payload !== 'object' || !('slot' in payload) || !('id' in payload) ||
+        typeof payload.slot !== 'number' || !Number.isInteger(payload.slot) ||
+        typeof payload.id !== 'number' || !Number.isInteger(payload.id)) {
+      return reply(response, 400, invalid);
+    }
+    const { slot, id } = payload;
+    const order = boardOf(save).slots[slot];
+    if (!order || order.id !== id) {
+      return reply(response, 200, { ...htxSnapshot(), ok: false, message: 'Phiếu đã đổi. Hãy kiểm tra phiếu đang hiện.' });
+    }
+    const out = serverApply(save, [{ type: 'DELIVER_ORDER', slot }], now, () => 0);
+    save = out.save;
+    const result = out.results[0];
+    return reply(response, 200, {
+      ...htxSnapshot(), action: 'DELIVER_ORDER', ok: result.ok, message: result.message,
+      slot, from: order.id, to: boardOf(save).slots[slot]?.id ?? null,
+      gold: out.ledger.find((entry) => entry.reason === 'DELIVER_ORDER')?.delta ?? 0,
+    });
   }
   if (!payload || typeof payload !== 'object' || !('id' in payload) ||
       typeof payload.id !== 'string' || !ids.includes(payload.id)) {

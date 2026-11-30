@@ -67,3 +67,4 @@ Quy tắc: mỗi quyết định có mã `QD-nn`, không xóa, không sửa ngh�
 | QD-35 | 30/11 | PO chọn mặt bằng Vườn–Ao–Chuồng P2 hình vuông với góc isometric. Nối khu Chuồng vào luồng thu trứng Gà Ri hai ô cục bộ. Giữ P1 và luật thu, chưa merge main. | AR-01, AR-60 |
 | QD-36 | 30/11 | PO nghiệm thu map vuông và luồng Chuồng P2. Nối khu Ao vào luồng thu Cá Rô Đồng cục bộ. Giữ P1 và luật thu, chưa merge main. | QD-35, LT-05, AR-60 |
 | QD-37 | 30/11 | PO nghiệm thu luồng Ao P2. Nối thu hoạch lúa vào khu Vườn của map vuông P2 cục bộ. Giữ P1 và luật thu, chưa merge main. | GP-11, LT-05, AR-60 |
+| QD-38 | 30/11 | PO nghiệm thu Vườn. Nối giao phiếu HTX vào map P2, dùng chung kho với Vườn–Ao–Chuồng. Giữ P1 và luật thưởng, chưa merge main. | GP-40, KT-14, LT-05 |
