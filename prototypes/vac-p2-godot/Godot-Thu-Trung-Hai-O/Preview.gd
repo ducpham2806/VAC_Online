@@ -12,6 +12,7 @@ var seen:Dictionary={}
 var active:Dictionary={}
 var count:=0
 var reduced:=false
+var title:Label
 var status:Label
 var take_button:Button
 var load_button:Button
@@ -21,7 +22,7 @@ var motion_button:CheckButton
 func _ready()->void:
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	cases=JSON.parse_string(FileAccess.get_file_as_string("res://fixtures/eggs.json"))
-	label("VAC ONLINE · MỘT LƯỢT THU, HAI Ô CHUỒNG",Vector2(29,24),24)
+	title=label("VAC ONLINE · MỘT LƯỢT THU, HAI Ô CHUỒNG",Vector2(29,24),24)
 	status=label("",Vector2(29,344),18)
 	take_button=button("Bước tiếp theo",Vector2(29,398),_step)
 	load_button=button("Nạp ảnh mốc này",Vector2(196,398),_load)

@@ -62,3 +62,4 @@ Quy tắc: mỗi quyết định có mã `QD-nn`, không xóa, không sửa ngh�
 | QD-96 | 22/11 | PO duyệt bật nhật ký Godot bản B trên URL chính trong đợt P1-12 và thu phản hồi riêng theo mã. Kiểm ghi và xuất nhật ký trên Supabase chính thức, báo PO trước khi mời. Chưa merge `main`. | LT-13, [Phiếu P1-12](GODOT-ONLINE.md#phiếu-duyệt-chơi-thử-p1-12) |
 | QD-97 | 22/11 | PO duyệt merge nhánh `codex/godot-pwa-cutover-preflight` vào `main`. P1-12 tiếp tục theo QD-96. | LT-13, LT-14, [Phiếu P1-12](GODOT-ONLINE.md#kiểm-trên-production) |
 | QD-98 | 30/11 | PO chọn đổi toàn bộ đồ họa VAC sang hướng low-poly tiểu cảnh theo ảnh tham chiếu, giữ góc nhìn isometric hơi chéo như ảnh 1 và 3. | AR-01, AR-60 |
+| QD-99 | 30/11 | PO duyệt hướng low-poly, yêu cầu tông ấm cúng và giữ góc isometric hơi chéo. Nối trước vào luồng thu trứng hai ô P2 cục bộ. Giữ P1 và luật thu, chưa merge main. | AR-01, AR-60 |

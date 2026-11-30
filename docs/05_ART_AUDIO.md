@@ -4,8 +4,8 @@
 **Không chứa:** danh sách thực thể (dữ liệu), số lượng asset từng pha (`07`), bố cục màn hình (`06`).
 Kiểm tự động: `/vac-asset-audit`, `npm run test:art`, `src/data/palette.test.ts`.
 
-### AR-01 · Phong cách (QD-98)
-- Đích hình ảnh của VAC là **low-poly 3D dạng tiểu cảnh làng quê Việt**. Camera trực giao, góc isometric hơi chéo, thấy hai mặt khối đất và mái. Giữ thành phần tương tác nhìn rõ ở màn ngang. Dùng ánh sáng ấm, bóng mềm, mặt khối mờ và cạnh vát nhẹ. [Concept Vườn–Ao–Chuồng](art/vac-low-poly-concept.png).
+### AR-01 · Phong cách (QD-98, QD-99)
+- Đích hình ảnh của VAC là **low-poly 3D dạng tiểu cảnh làng quê Việt**. Camera trực giao, góc isometric hơi chéo, thấy hai mặt khối đất và mái. Giữ thành phần tương tác nhìn rõ ở màn ngang. Dùng nắng vàng dịu, bóng mềm, mặt khối mờ và cạnh vát nhẹ. Tông ấm lấy từ tre mật ong, ngói đất nung và giấy kem, phối xanh lá trầm. [Concept Vườn–Ao–Chuồng](art/vac-low-poly-concept.png).
 - Gỗ, tre, rơm, mái ngói đất nung, ao sen. Nhân vật dáng chibi, nhìn rõ nón lá và công cụ. Dùng hình dáng khác nhau cho vật nuôi và từng giai đoạn lớn của cây.
 - Giữ giấy dó, gỗ và tre trong HUD. Nền sáng chữ tối, tương phản đủ để đọc trên cả vùng nước và đất. Trạng thái chọn có cả dấu trên cảnh lẫn nhãn, bố cục và thao tác theo UI-20.
 - AR-10 đến AR-31 và AR-50 mô tả chuẩn asset pixel art của bản phát hành hiện hành. Chuẩn triển khai đồ họa mới ở AR-60. Âm thanh theo AR-40.
