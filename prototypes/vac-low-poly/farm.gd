@@ -14,6 +14,9 @@ const COOP_HITBOX := AABB(COOP_ORIGIN + Vector3(-1.18, 0, -0.87), Vector3(2.36, 
 const HTX_ORIGIN := Vector3(5.14, 0.14, -0.03)
 const HTX_HITBOX := AABB(HTX_ORIGIN + Vector3(-0.71, 0, -0.59), Vector3(1.42, 1.63, 1.18))
 
+const KITCHEN_ORIGIN := Vector3(-5.02, 0.14, -0.62)
+const KITCHEN_HITBOX := AABB(KITCHEN_ORIGIN + Vector3(-0.77, 0, -0.62), Vector3(1.54, 1.62, 1.24))
+
 const GRASS := Color("#899154")
 const EARTH := Color("#a15c43")
 const PATH := Color("#d2ad77")
@@ -21,11 +24,11 @@ const BAMBOO := Color("#ba854d")
 const DARK_WOOD := Color("#694931")
 const RICE := Color("#a8ae53")
 const STONE := Color("#938574")
-const REGIONS := [Vector3(-3.2, 0.21, 2.4), Vector3(2.65, 0.21, 2.3), Vector3(3.2, 0.21, -2.2), HTX_ORIGIN]
+const REGIONS := [Vector3(-3.2, 0.21, 2.4), Vector3(2.65, 0.21, 2.3), Vector3(3.2, 0.21, -2.2), HTX_ORIGIN, KITCHEN_ORIGIN]
 const POND_HITBOX := AABB(Vector3(0.48, 0.04, 0.71), Vector3(4.34, 0.48, 3.18))
 const GARDEN_HITBOX := AABB(Vector3(-5.51, 0.14, 0.66), Vector3(4.20, 0.57, 3.25))
-const TITLES := ["Vườn", "Ao", "Chuồng", "HTX"]
-const DESCRIPTIONS := ["Ruộng lúa", "Ao sen", "Chuồng Gà Ri", "Hợp tác xã"]
+const TITLES := ["Vườn", "Ao", "Chuồng", "HTX", "Bếp Củi"]
+const DESCRIPTIONS := ["Ruộng lúa", "Ao sen", "Chuồng Gà Ri", "Hợp tác xã", "Bếp Củi"]
 const CAMERA_OFFSET := Vector3(10.0, 10.0, 13.5)
 
 var camera: Camera3D
@@ -166,6 +169,7 @@ func _make_farm() -> void:
 	_house(Vector3(-2.65, 0.14, -2.8), false)
 	_house(COOP_ORIGIN, true)
 	_htx_stall()
+	_kitchen_stall()
 	_clay_jar(Vector3(-3.94, 0.14, -1.47), 1.0)
 	_clay_jar(Vector3(-4.24, 0.14, -1.25), 0.72)
 	for field_x in [-4.5, -2.32]:
@@ -225,6 +229,18 @@ func _htx_stall() -> void:
 	sign.outline_size = 0
 	sign.position = HTX_ORIGIN + Vector3(0, 1.135, 0.62)
 	add_child(sign)
+
+func _kitchen_stall() -> void:
+	var at := KITCHEN_ORIGIN
+	var clay := Color("#985b42")
+	_piece("box", at + Vector3.UP * 0.08, Vector3(1.49, 0.15, 1.2), EARTH)
+	_piece("box", at + Vector3(0, 0.55, -0.35), Vector3(1.42, 1.08, 0.13), BAMBOO.darkened(0.16))
+	for x in [-0.63, 0.63]:
+		_piece("box", at + Vector3(x, 0.58, 0.43), Vector3(0.10, 1.18, 0.10), DARK_WOOD)
+	_piece("box", at + Vector3(0, 1.18, 0.03), Vector3(1.61, 0.15, 1.27), clay, Vector3(0.16, 0, 0))
+	_piece("box", at + Vector3(0.43, 1.39, -0.31), Vector3(0.26, 0.58, 0.25), clay.darkened(0.20))
+	_piece("prism", at + Vector3(0, 0.32, 0.21), Vector3(0.95, 0.48, 0.66), clay)
+	_piece("facets", at + Vector3(0, 0.65, 0.21), Vector3(0.49, 0.32, 0.49), DARK_WOOD)
 
 func _clay_jar(origin: Vector3, amount: float) -> void:
 	var clay := Color("#ae633f")
@@ -382,7 +398,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var ray_origin := camera.project_ray_origin(event.position)
 	var direction := camera.project_ray_normal(event.position)
-	if HTX_HITBOX.intersects_ray(ray_origin, direction) != null:
+	if KITCHEN_HITBOX.intersects_ray(ray_origin, direction) != null:
+		_pick_region(4)
+	elif HTX_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(3)
 	elif COOP_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(2)
@@ -403,5 +421,5 @@ func _select_region(index: int) -> void:
 		tabs[slot].set_pressed_no_signal(slot == index)
 	region_label.text = DESCRIPTIONS[index]
 	marker.position = REGIONS[index] + Vector3(0, 0.32, 0)
-	var region_scale := [Vector3(4.85, 1.0, 3.84), Vector3(4.45, 1.0, 3.4), Vector3(4.1, 1.0, 3.35), Vector3(1.85, 1.0, 1.65)]
+	var region_scale := [Vector3(4.85, 1.0, 3.84), Vector3(4.45, 1.0, 3.4), Vector3(4.1, 1.0, 3.35), Vector3(1.85, 1.0, 1.65), Vector3(1.92, 1.0, 1.70)]
 	marker.scale = region_scale[index]

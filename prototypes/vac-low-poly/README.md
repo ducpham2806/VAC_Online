@@ -1,6 +1,6 @@
 # Mẫu Godot low-poly của VAC
 
-## Chạy P2 có thu hoạch và giao phiếu HTX
+## Chạy P2 có thu hoạch, giao phiếu và nấu cơm
 
 Chạy `npm ci` một lần trong repo, rồi mở từ thư mục gốc bằng Godot 4.7.2. Dùng biến `GODOT_BIN` nếu Godot chưa có trong PATH.
 
@@ -12,16 +12,17 @@ bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm --resolut
 - Bấm **Ao** hoặc mặt ao để mở ba ô Cá Rô Đồng. Lúc mới mở, ô 1 đủ lứa, ô 2 đang chờ và ô 3 chưa thả. Thử thu sớm ở ô 2, sau đó thu ô 1 để xem lượng cá vào kho và bùn ao. Nút **Tới mốc cá đủ lứa** chỉ dịch đồng hồ của hồ sơ thử.
 - Bấm **Chuồng** hoặc công trình để mở hai ô Gà Ri. Dùng **Về nông trại** để quay lại map vuông. Vào lại một khu sẽ đọc kho, lịch lứa và bùn ao từ hồ sơ trong phiên launcher.
 - Bấm **HTX** hoặc quầy trên map. Phiếu đọc hàng đã thu từ Vườn, Ao và Chuồng. Để thử phiếu lúa, thu cả hai ô Vườn rồi quay lại HTX giao. Giao thành công trừ đúng số hàng, trả thưởng và thay phiếu.
-- Bấm **Kho** trên map để xem lúa, cá, trứng và vàng sau khi thu hoạch hoặc giao. Mỗi lần mở sẽ đọc số dư mới từ dispatcher.
+- Bấm **Kho** trên map để xem lúa, cá, trứng, Cơm Trắng và vàng sau khi thu hoạch, giao hoặc nấu. Mỗi lần mở sẽ đọc số dư mới từ dispatcher.
+- Bấm **Bếp Củi** hoặc công trình Bếp trên map. Thu lúa ở Vườn rồi chọn **Nấu Cơm Trắng**. **Tới mốc nấu xong (thử)** đưa đồng hồ hồ sơ đến đúng mốc engine trả về. Bấm **Nhận cơm** để đưa món vào Kho. Bếp đã được sửa trong hồ sơ thử.
 
-Để kiểm toàn tuyến ở hai cỡ cửa sổ, chạy lệnh trên với `--script res://farm/integration/check_farm_inventory.gd` cho Kho, `--script res://farm/integration/check_farm_htx.gd` cho HTX, `--script res://farm/integration/check_farm_garden.gd` cho Vườn, `--script res://farm/integration/check_farm_pond.gd` cho Ao hoặc `--script res://farm/integration/check_farm_coop.gd` cho Chuồng và đổi `--resolution` giữa `1280x720` và `844x390`. Đặt `VAC_P2_EGGS_SHOTS` bằng thư mục có sẵn để lưu ảnh.
+Để kiểm toàn tuyến ở hai cỡ cửa sổ, chạy lệnh trên với `--script res://farm/integration/check_farm_kitchen.gd` cho Bếp, `--script res://farm/integration/check_farm_inventory.gd` cho Kho, `--script res://farm/integration/check_farm_htx.gd` cho HTX, `--script res://farm/integration/check_farm_garden.gd` cho Vườn, `--script res://farm/integration/check_farm_pond.gd` cho Ao hoặc `--script res://farm/integration/check_farm_coop.gd` cho Chuồng và đổi `--resolution` giữa `1280x720` và `844x390`. Đặt `VAC_P2_EGGS_SHOTS` bằng thư mục có sẵn để lưu ảnh.
 
 | Cỡ | Map vuông | Trong khu Chuồng | Trong khu Ao | Trong khu Vườn | Bảng HTX |
 |---|---|---|---|---|---|
 | 1280×720 | [Toàn cảnh](../../docs/screenshots/p2-vac-map-vuong-1280x720.png) | [Thu ô 1](../../docs/screenshots/p2-vac-chuong-1280x720.png) | [Thu cá ô 1](../../docs/screenshots/p2-vac-ao-ca-ro-dong-1280x720.png) | [Thu lúa ô 1](../../docs/screenshots/p2-vac-vuon-lua-1280x720.png) | [Đã giao phiếu](../../docs/screenshots/p2-vac-htx-1280x720.png) |
 | 844×390 | [Toàn cảnh](../../docs/screenshots/p2-vac-map-vuong-844x390.png) | [Thu ô 1](../../docs/screenshots/p2-vac-chuong-844x390.png) | [Thu cá ô 1](../../docs/screenshots/p2-vac-ao-ca-ro-dong-844x390.png) | [Thu lúa ô 1](../../docs/screenshots/p2-vac-vuon-lua-844x390.png) | [Đã giao phiếu](../../docs/screenshots/p2-vac-htx-844x390.png) |
 
-[Phiếu nghiệm thu Kho](../../docs/qa/P2-KHO-MAP-2026-11-30.md) · [Map có quầy HTX](../../docs/screenshots/p2-vac-htx-map-1280x720.png) · [Phiếu nghiệm thu HTX](../../docs/qa/P2-HTX-MAP-2026-11-30.md)
+[Phiếu nghiệm thu Bếp Củi](../../docs/qa/P2-BEP-CUI-2026-11-30.md) · [Phiếu nghiệm thu Kho](../../docs/qa/P2-KHO-MAP-2026-11-30.md) · [Map có quầy HTX](../../docs/screenshots/p2-vac-htx-map-1280x720.png) · [Phiếu nghiệm thu HTX](../../docs/qa/P2-HTX-MAP-2026-11-30.md)
 
 ## Mở cảnh bản đồ riêng
 

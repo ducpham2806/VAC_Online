@@ -7,6 +7,7 @@ const INVENTORY := preload("./Inventory.tscn")
 @export var pond_scene: PackedScene
 @export var garden_scene: PackedScene
 @export var htx_scene: PackedScene
+@export var kitchen_scene: PackedScene
 var inventory_view: CanvasLayer
 var farm_view: Node3D
 var room_view: Node2D
@@ -41,7 +42,7 @@ func _show_room(index: int) -> void:
 	farm_view = null
 	get_window().content_scale_size = room_canvas_size
 	room_index = index
-	var scene: PackedScene = [garden_scene, pond_scene, coop_scene, htx_scene][index]
+	var scene: PackedScene = [garden_scene, pond_scene, coop_scene, htx_scene, kitchen_scene][index]
 	var view = scene.instantiate()
 	view.show_farm_return = true
 	view.farm_requested.connect(_show_farm, CONNECT_DEFERRED)

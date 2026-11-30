@@ -2,6 +2,13 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Bếp Củi nấu Cơm Trắng trên map P2
+- Mở Bếp từ dock hoặc công trình trên bản đồ.
+- Dùng lúa đã thu từ Vườn, trừ nguyên liệu theo công thức hiện có.
+- Quay về map rồi vào lại giữ nguyên mẻ nấu và mốc nhận.
+- Nhận đúng mốc đưa Cơm Trắng vào Kho chung.
+- [Phiếu nghiệm thu](qa/P2-BEP-CUI-2026-11-30.md).
+
 ## 30/11/2026 · Bảng Kho trên map P2
 - Bấm Kho trên map để xem lúa, cá, trứng và vàng.
 - Số dư đọc từ cùng hồ sơ với Vườn–Ao–Chuồng và HTX.

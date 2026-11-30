@@ -22,7 +22,7 @@ func _run() -> void:
 				var point: Vector2 = farm.camera.unproject_position(Vector3(x, y, z))
 				if not window.grow(-SCREEN_MARGIN).has_point(point) or point.y > window.end.y - 71.0:
 					errors.append("Square map viewport cut at " + str(point))
-	for index in [1, 2, 3, 0]:
+	for index in [1, 2, 3, 4, 0]:
 		var button: Button = farm.tabs[index]
 		var bounds := button.get_global_rect()
 		if bounds.size.y < 44.0 or not window.encloses(bounds):

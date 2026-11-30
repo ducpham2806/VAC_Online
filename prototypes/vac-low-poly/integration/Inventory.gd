@@ -4,7 +4,7 @@ signal dismissed
 
 const INK := Color("#513321")
 const PAPER := Color("#fff0d1")
-const GOODS := {"rice": "Lúa", "fish": "Cá Rô Đồng", "eggs": "Trứng Gà Ri", "wallet": "Vàng"}
+const GOODS := {"rice": "Lúa", "fish": "Cá Rô Đồng", "eggs": "Trứng Gà Ri", "cookedRice": "Cơm Trắng", "wallet": "Vàng"}
 var request := HTTPRequest.new()
 var values: Dictionary[String, Label] = {}
 var close_button: Button

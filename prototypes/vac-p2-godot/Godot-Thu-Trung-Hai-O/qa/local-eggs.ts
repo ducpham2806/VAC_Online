@@ -1,5 +1,6 @@
 import { createServer, type ServerResponse } from 'node:http';
-import { ANIMAL_SLOTS, SLOT_SPECIES, sliceUnlockLevel } from '../../../../src/data/sliceContent';
+import { ANIMAL_SLOTS, SLICE_KITCHEN_ID, SLOT_SPECIES, sliceUnlockLevel } from '../../../../src/data/sliceContent';
+import { STARTER_RECIPE_ID } from '../../../../src/domain/cooking';
 import { plotId, REPAIRS } from '../../../../src/domain/estate';
 import { findItem, growMs, isMature, MAX_POND_MUD } from '../../../../src/domain/farm';
 import { boardOf, makeOrder } from '../../../../src/domain/orders';
@@ -20,15 +21,27 @@ const regions = {
 const hen = findItem(regions.coop.species);
 const fish = findItem(regions.pond.species);
 const rice = findItem(regions.garden.species);
-if (!hen || !fish || !rice || regions.coop.ids.length !== 2 || regions.pond.ids.length !== 3 || regions.garden.ids.length !== 2) {
+const dish = findItem(STARTER_RECIPE_ID);
+const riceIngredient = dish?.recipe?.find((line) => line.itemId === regions.garden.species);
+if (!hen || !fish || !rice || !dish || !riceIngredient || regions.coop.ids.length !== 2 || regions.pond.ids.length !== 3 || regions.garden.ids.length !== 2) {
   throw new Error('Thiếu dữ liệu mẫu của Vườn, Ao hoặc Chuồng.');
 }
+const riceCost = riceIngredient.qty;
+const buildingRepairs = ['COOP', 'KITCHEN'] as const;
+const repairInventory = { ...initial.inventory };
+for (const building of buildingRepairs) {
+  for (const [id, amount] of Object.entries(REPAIRS[building].mats)) {
+    repairInventory[id] = (repairInventory[id] ?? 0) + amount;
+  }
+}
 const repaired = serverApply({
-  ...initial, level: Math.max(sliceUnlockLevel(hen), sliceUnlockLevel(fish), sliceUnlockLevel(rice)),
-  gold: REPAIRS.COOP.gold + 2 * hen.buyCostGold + 2 * fish.buyCostGold + 2 * rice.buyCostGold,
-  inventory: { ...initial.inventory, ...REPAIRS.COOP.mats },
-}, [{ type: 'REPAIR', structureId: 'COOP' }], start, random);
-if (!repaired.results[0].ok) throw new Error(repaired.results[0].message);
+  ...initial, level: Math.max(sliceUnlockLevel(hen), sliceUnlockLevel(fish), sliceUnlockLevel(rice), sliceUnlockLevel(dish), REPAIRS.KITCHEN.minLevel ?? 1),
+  gold: buildingRepairs.reduce((sum, building) => sum + REPAIRS[building].gold, 0)
+    + 2 * (hen.buyCostGold + fish.buyCostGold + rice.buyCostGold),
+  inventory: repairInventory,
+}, buildingRepairs.map((structureId) => ({ type: 'REPAIR', structureId })), start, random);
+const failedRepair = repaired.results.find((result) => !result.ok);
+if (failedRepair) throw new Error(failedRepair.message);
 
 let save = repaired.save;
 const tileFor = (id: string) => save.tiles.find((tile) => tile.id === id);
@@ -66,7 +79,20 @@ function inventorySnapshot() {
     rice: save.inventory[regions.garden.species] ?? 0,
     fish: save.inventory[regions.pond.species] ?? 0,
     eggs: save.inventory[regions.coop.species] ?? 0,
+    cookedRice: save.inventory[STARTER_RECIPE_ID] ?? 0,
     wallet: save.gold,
+  };
+}
+
+function kitchenSnapshot() {
+  const machine = save.machines?.[SLICE_KITCHEN_ID];
+  const readyAt = machine?.readyAt ?? null;
+  return {
+    ...inventorySnapshot(),
+    riceCost,
+    at: now,
+    readyAt,
+    state: !machine?.craftItemId || readyAt === null ? 'idle' : now < readyAt ? 'cooking' : 'ready',
   };
 }
 
@@ -113,6 +139,21 @@ createServer(async (request, response) => {
   const path = request.url ?? '';
   if (request.method === 'GET' && path === '/inventory') return reply(response, 200, inventorySnapshot());
   if (request.method === 'GET' && path === '/htx/board') return reply(response, 200, htxSnapshot());
+  if (request.method === 'GET' && path === '/kitchen') return reply(response, 200, kitchenSnapshot());
+  if (request.method === 'POST') {
+    if (path === '/kitchen/advance') {
+      const readyAt = save.machines?.[SLICE_KITCHEN_ID]?.readyAt;
+      if (readyAt != null) now = Math.max(now, readyAt);
+      return reply(response, 200, kitchenSnapshot());
+    }
+    if (path === '/kitchen/cook' || path === '/kitchen/collect') {
+      const out = serverApply(save, [path === '/kitchen/cook'
+        ? { type: 'COOK', productId: STARTER_RECIPE_ID }
+        : { type: 'COLLECT_DISH' }], now, random);
+      save = out.save;
+      return reply(response, 200, { ...kitchenSnapshot(), ...out.results[0] });
+    }
+  }
   const delivery = path === '/htx/deliver';
   const area = path.split('/')[1];
   const region: Region = area === 'garden' || area === 'pond' ? area : 'coop';
