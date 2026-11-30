@@ -4,10 +4,11 @@
 **Không chứa:** danh sách thực thể (dữ liệu), số lượng asset từng pha (`07`), bố cục màn hình (`06`).
 Kiểm tự động: `/vac-asset-audit`, `npm run test:art`, `src/data/palette.test.ts`.
 
-### AR-01 · Phong cách
-- Pixel art ấm áp kiểu nông trại cổ điển, đặt trong làng quê Việt: tre, rơm, ngói, gỗ lim, ao sen.
-- Góc nhìn 3/4 top-down. Nhân vật chibi khoảng 2 đầu thân.
-- Cảm giác "chiều quê": nắng vàng, bóng ấm, không dùng màu neon. Chỉ tham khảo thể loại (TQ-02); không sao chép hình của game khác.
+### AR-01 · Phong cách (QD-98)
+- Đích hình ảnh của VAC là **low-poly 3D dạng tiểu cảnh làng quê Việt**. Camera trực giao, góc isometric hơi chéo, thấy hai mặt khối đất và mái. Giữ thành phần tương tác nhìn rõ ở màn ngang. Dùng ánh sáng ấm, bóng mềm, mặt khối mờ và cạnh vát nhẹ. [Concept Vườn–Ao–Chuồng](art/vac-low-poly-concept.png).
+- Gỗ, tre, rơm, mái ngói đất nung, ao sen. Nhân vật dáng chibi, nhìn rõ nón lá và công cụ. Dùng hình dáng khác nhau cho vật nuôi và từng giai đoạn lớn của cây.
+- Giữ giấy dó, gỗ và tre trong HUD. Nền sáng chữ tối, tương phản đủ để đọc trên cả vùng nước và đất. Trạng thái chọn có cả dấu trên cảnh lẫn nhãn, bố cục và thao tác theo UI-20.
+- AR-10 đến AR-31 và AR-50 mô tả chuẩn asset pixel art của bản phát hành hiện hành. Chuẩn triển khai đồ họa mới ở AR-60. Âm thanh theo AR-40.
 
 ### AR-10 · Palette (QD-07)
 - **Nguồn duy nhất:** `art/palette/vac_base.gpl`, 64 màu.
@@ -84,3 +85,15 @@ Hậu kỳ bắt buộc: `tools/art/recolor_outline.py --check` phải ra 0 pixe
 3. **Đóng gói:** `tools/art/pack_atlas.py` → `public/assets/atlas/<lô>.png/.json`. Phaser đặt tên khung `<ID>_<giai đoạn>`.
 4. **Kiểm:** `/vac-asset-audit`. Mẫu hướng hình theo chuẩn này: `tools/art/codeart_p0_samples.py` → `art/source/p0_samples/` (lúa 4 giai đoạn 32×48, gà 48×48, cá 32×32, nhân vật đi 4 hướng × 4 khung, ô đất/cỏ 2 mùa); prompt cho ảnh thật: `art/prompts/p0_samples.md`, nhà/giếng/chuồng/NPC P1: `art/prompts/p1_estate_npc.md` (đã nhập: `import_sheet.py --p1` → `art/source/p1_ai/` → atlas `estate`, chân dung `public/assets/portraits/`); cây đa/tre/đá/cỏ dại/rào: `art/prompts/p1_nature.md` (đã nhập cùng `--p1`); 4 cây, vịt, Bếp Củi, 2 món: `art/prompts/p1_species.md` (cây/vịt nhập cùng `--p0` → atlas `slice`, Bếp/món cùng `--p1`) ( rào AI vẽ xéo được nắn thẳng bằng `shear`); ảnh thật đã nhập: `art/source/p0_ai/` (`preview_x4.png`, cảnh ghép `scene_x3.png`). Thiếu khung thì game dùng hình vẽ bằng code (`codeart_*.py`).
 5. **Chỉ làm art cho miền đang mở** (QD-15). 30% đặc sản của miền khác làm khi mở miền đó.
+
+### AR-60 · Chuyển hệ đồ họa low-poly theo từng lớp
+| Lớp | Phạm vi thay thế | Kiểm khi tích hợp |
+|---|---|---|
+| Thế giới | Địa hình, đất trồng, đường, mặt nước, cây cảnh, kiến trúc, đạo cụ và vật liệu các mùa | Camera trực giao, các vùng hoạt động dễ phân biệt. Khớp tọa độ và vùng chọn của ô hiện có, đủ tầm nhìn trên điện thoại ngang. |
+| Mô hình có trạng thái | Điền chủ, NPC, toàn bộ loài và công trình thuộc Đợt đang mở. Giai đoạn cây, trạng thái vật nuôi, khai hoang và sửa chữa | Giữ ID, điểm neo và trạng thái từ engine. Kiểm vật che người chơi, dễ nhận diện giai đoạn và mẫu ngoại hình theo mùa. |
+| Hoạt ảnh và VFX | Di chuyển, công cụ, cử chỉ, sóng nước, gió mùa, gieo/tưới/gặt, Hoàng Kim, phiếu HTX và thu trứng | Bám đúng ô và phản hồi engine, chống phát lặp sau mở lại, có chế độ chuyển động giảm. |
+| Giao diện và ấn phẩm | HUD, bảng thao tác, kho, cửa hàng, nhiệm vụ, chân dung, icon vật phẩm, màn tải, icon PWA và hình quảng bá | Hai ngón, safe area, kích thước nút và dấu tiếng Việt theo UI-20. Kiểm icon PWA sau khi nâng phiên bản. |
+
+Nguồn mô hình có thể chỉnh sửa, nhập Godot qua glTF/GLB. Dùng vật liệu mờ dùng chung, gom đối tượng lặp để giảm lượt vẽ, ưu tiên bóng từ một nguồn sáng. Icon kho có thể render từ cùng mô hình để giữ hình dáng nhất quán. Chuẩn pixel của asset cũ tiếp tục được kiểm bằng pipeline hiện hành.
+
+Thứ tự tích hợp: cảnh chuẩn và HUD → mô hình Đợt 1 và hoạt ảnh → từng màn và gói asset phát hành. Dùng cảnh riêng để nghiệm thu hướng nhìn và hình dáng, sau đó kiểm lớp hiển thị mới với dữ liệu thật của client ở staging. Chỉ chốt cấu hình dựng hình và thay giao diện tuyến chính sau khi đạt ở 1280×720, 844×390 và Web/PWA trên iPhone, Android thật.

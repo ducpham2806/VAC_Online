@@ -2,6 +2,14 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+
+## 30/11/2026 · Mẫu đồ họa low-poly
+- Chốt hướng theo QD-98 và AR-01, ghi phạm vi chuyển đổi theo AR-60.
+- Dựng concept Vườn–Ao–Chuồng và cảnh 3D chạy cục bộ với góc isometric trực giao hơi chéo.
+- HUD đổi nhãn và dấu trên cảnh. Kiểm và chụp 1280×720, 844×390.
+- [Cách chạy và ảnh](../prototypes/vac-low-poly/README.md).
+- Chờ nghiệm thu hình ảnh. Việc chuyển asset và kết nối client vẫn ở AR-60.
+
 ## 30/11/2026 · Giao phiếu HTX P2 cục bộ
 - Nút giao gọi engine dùng chung trên hồ sơ thử.
 - Phiếu thành công có một dấu, từ chối không có dấu.
@@ -120,9 +128,3 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Chạm ô xa: nhân vật đi tới rồi làm; kéo trên ruộng: làm cả loạt ≤ 12 ô (KT-16); nút hành động dùng công cụ tự chọn (GP-02).
 - HUD theo wireframe P0-5, mọi nút ≥ 44 px ở 1280×720 và 844×390. Ảnh: `docs/screenshots/p1-4-*`, `p1-5-*`.
 - Chưa: lưu, server, chuồng/ao/khai hoang (thẻ sau).
-
-## P1-1…3 · Nền bản thử đi bộ · 10/11/2026 — DONE (chưa có người chơi thử)
-- Atlas `slice` từ ảnh PO tạo (QD-80, QD-82), audit đạt.
-- Engine luật dùng chung ở `src/engine/applyActions.ts` (ADR-001).
-- `?p1`: scene điền trang Bắc Bộ, nhân vật đi 4 hướng bằng joystick nổi hoặc chạm-đi-tới (A*), kéo xem bản đồ (UI-20). Ảnh `docs/screenshots/p1-3-*.png`.
-- Chưa: thao tác ô, HUD, lưu, server (P1-4…8).

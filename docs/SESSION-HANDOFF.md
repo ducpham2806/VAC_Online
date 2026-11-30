@@ -1,6 +1,7 @@
 # Bàn giao · 30/11/2026 · P2 Đợt 1
 
 ## Tiếp theo
+- Đồ họa mới theo QD-98 và AR-60. Đã dựng mẫu Godot Vườn–Ao–Chuồng có camera isometric hơi chéo và HUD chọn vùng. [Cách mở và QA](../prototypes/vac-low-poly/README.md). Tiếp theo là nối lớp hiển thị vào một lát cắt P2 có dữ liệu engine, rồi thay asset theo AR-60.
 - Theo quyết định PO ngày 30/11, dừng vòng hourly của VAC. [Bàn giao P2 và cách kiểm](archive/VAC-P2-BAN-GIAO-2026-11-30.md); [nhật ký từng lượt](archive/WORKLOG-2026-11-30-P2-BAN-GIAO.md). Các mẫu rời không được tuyến P1 import, không phải điều kiện phát hành.
 - [Cảnh Godot P2 tách rời](../prototypes/vac-p2-godot/README.md) và QA dispatcher cục bộ đã được gom để nối việc; [bàn giao đầy đủ các lượt](archive/SESSION-HANDOFF-2026-11-29-P2-LOOP.md). Mốc mới: dấu phiếu HTX, hoạt ảnh quà hàng xóm, hơi Bếp Củi; những hiệu ứng này chưa tích hợp vào tuyến chơi chính.
 - Luồng giao phiếu HTX đã chạy qua nút thật trên nhánh `codex/p2-htx-local-flow-20261130`. [Cách chạy P2 cục bộ](../prototypes/vac-p2-godot/README.md#giao-phiếu-htx-trên-p2-cục-bộ). PO đã nghiệm thu và duyệt đưa vào main.
