@@ -73,3 +73,9 @@
 - Người chơi đăng nhập ẩn danh; thao tác hiện ngay, gửi lô, server thắng khi lệch; mất mạng giữ hàng chờ.
 - Đo: xử lý trên server p95 11 ms (function chạy cùng vùng DB `ap-southeast-1`).
 - Kiểm: test SQL, chạy cục bộ Postgres + Deno, kịch bản online thật `tools/qa/p1-8-online-smoke.cjs`.
+
+## Rà soát dự án và bộ công cụ agent · 11/11/2026 · c58623e
+- Rà thiết kế, hai luồng MVP và P1, dữ liệu, migration, pipeline ảnh, kiểm thử và cấu hình agent.
+- Đọc các định nghĩa VAC; lập bản đồ 10 nhóm skill và 3 tầng vai trò của Game Studio theo chỉ mục ghim.
+- Đối chiếu kiến trúc bằng Graphify và mã nguồn. Build và check:docs qua tại checkout cục bộ.
+- Kiểm thử đầy đủ còn vướng thành phần môi trường, chi tiết trong WORKLOG. P1-12 tiếp tục theo LT-13.

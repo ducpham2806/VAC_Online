@@ -61,19 +61,25 @@ save = {
   },
 };
 
+function inventorySnapshot() {
+  return {
+    rice: save.inventory[regions.garden.species] ?? 0,
+    fish: save.inventory[regions.pond.species] ?? 0,
+    eggs: save.inventory[regions.coop.species] ?? 0,
+    wallet: save.gold,
+  };
+}
+
 function htxSnapshot() {
   return {
+    ...inventorySnapshot(),
     board: boardOf(save).slots.map((order) => order && ({
       id: order.id, reward: order.gold, xp: order.xp,
       lines: order.lines.map(({ itemId, qty }) => ({
         itemId, qty, name: findItem(itemId)?.name ?? itemId, have: save.inventory[itemId] ?? 0,
       })),
     })),
-    rice: save.inventory[regions.garden.species] ?? 0,
-    fish: save.inventory[regions.pond.species] ?? 0,
-    eggs: save.inventory[regions.coop.species] ?? 0,
     greens: save.inventory.CROP_02 ?? 0,
-    wallet: save.gold,
     level: save.level,
     xp: save.xp,
   };
@@ -105,6 +111,7 @@ function reply(response: ServerResponse, status: number, payload: unknown) {
 const port = Number(process.env.VAC_P2_EGGS_PORT || 8800);
 createServer(async (request, response) => {
   const path = request.url ?? '';
+  if (request.method === 'GET' && path === '/inventory') return reply(response, 200, inventorySnapshot());
   if (request.method === 'GET' && path === '/htx/board') return reply(response, 200, htxSnapshot());
   const delivery = path === '/htx/deliver';
   const area = path.split('/')[1];

@@ -2,6 +2,13 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Bảng Kho trên map P2
+- Bấm Kho trên map để xem lúa, cá, trứng và vàng.
+- Số dư đọc từ cùng hồ sơ với Vườn–Ao–Chuồng và HTX.
+- Mở lại thấy lượng hàng đã tăng khi thu hoặc đã trừ khi giao.
+- Mất kết nối hiện trạng thái lỗi và nút thử lại.
+- [Phiếu nghiệm thu](qa/P2-KHO-MAP-2026-11-30.md).
+
 ## 30/11/2026 · HTX dùng chung kho trên map P2
 - Mở bảng qua nút HTX hoặc bấm quầy trên map.
 - Phiếu đọc lúa, cá và trứng từ kho của ba khu thu hoạch.
@@ -138,9 +145,3 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Đã kiểm đúng ô, kết thúc tự dọn, không phát lại khi chạm ô đã tưới.
 - Typecheck, 303 test, build, check:docs và Chrome 2 cỡ PASS.
 - Chờ PO xem mẫu trên nhánh riêng. Bước tiếp của playtest vẫn ở LT-13.
-
-## Rà soát dự án và bộ công cụ agent · 11/11/2026 · c58623e
-- Rà thiết kế, hai luồng MVP và P1, dữ liệu, migration, pipeline ảnh, kiểm thử và cấu hình agent.
-- Đọc các định nghĩa VAC; lập bản đồ 10 nhóm skill và 3 tầng vai trò của Game Studio theo chỉ mục ghim.
-- Đối chiếu kiến trúc bằng Graphify và mã nguồn. Build và check:docs qua tại checkout cục bộ.
-- Kiểm thử đầy đủ còn vướng thành phần môi trường, chi tiết trong WORKLOG. P1-12 tiếp tục theo LT-13.

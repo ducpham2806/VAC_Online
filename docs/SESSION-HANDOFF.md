@@ -1,6 +1,7 @@
 # Bàn giao · 30/11/2026 · P2 Đợt 1
 
 ## Tiếp theo
+- Kho chỉ xem trên map P2 đọc số dư từ cùng phiên với Vườn–Ao–Chuồng–HTX, nhánh `codex/p2-square-farm-inventory-20261130`. [Cách mở và kiểm](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu Kho và HTX trên map.
 - PO nghiệm thu Vườn theo QD-38. Đã nối bảng HTX dùng chung kho với Vườn–Ao–Chuồng trên nhánh `codex/p2-square-farm-htx-20261130`. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu HTX trên map.
 - PO duyệt mức chi tiết Gà Ri theo QD-34. Đã áp vào cảnh mẫu Vườn–Ao–Chuồng, nhánh `codex/p2-vac-mesh-detail-20261130`. [Cách mở, QA và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu cảnh P2.
 - Đồ họa low-poly ấm đã nối vào luồng thu trứng Gà Ri hai ô P2 cục bộ theo QD-99, nhánh `codex/p2-egg-low-poly-20261130`. [Cách chạy và QA](../prototypes/vac-p2-godot/README.md#thu-trứng-gà-ri-trên-p2-cục-bộ). Chờ PO nghiệm thu. Mẫu Vườn–Ao–Chuồng vẫn ở [cảnh riêng](../prototypes/vac-low-poly/README.md).

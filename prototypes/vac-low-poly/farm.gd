@@ -2,6 +2,10 @@ extends Node3D
 ## Farm overview. Geometry uses local art units.
 
 signal room_requested(index: int)
+signal inventory_requested
+
+var show_inventory := false
+var inventory_button: Button
 
 const MAP_SIDE := 12.8
 const COOP_ORIGIN := Vector3(3.15, 0.14, -2.97)
@@ -329,22 +333,16 @@ func _make_hud() -> void:
 	bar.offset_bottom = -12
 	var group := ButtonGroup.new()
 	for index in TITLES.size():
-		var tab := Button.new()
-		tab.text = TITLES[index]
-		tab.custom_minimum_size = Vector2(88, 48)
+		var tab := _dock_button(TITLES[index])
 		tab.toggle_mode = true
 		tab.button_group = group
-		tab.add_theme_font_size_override("font_size", 17)
-		tab.add_theme_color_override("font_color", Color("#3f3425"))
-		tab.add_theme_color_override("font_hover_color", Color("#3f3425"))
-		tab.add_theme_color_override("font_pressed_color", Color("#fff2cd"))
-		tab.add_theme_color_override("font_focus_color", Color("#3f3425"))
-		tab.add_theme_stylebox_override("normal", _rounded(Color("#f4e5c2")))
-		tab.add_theme_stylebox_override("hover", _rounded(Color("#fff0d0")))
-		tab.add_theme_stylebox_override("pressed", _rounded(Color("#486544")))
 		tab.pressed.connect(_pick_region.bind(index))
 		bar.add_child(tab)
 		tabs.append(tab)
+	if show_inventory:
+		inventory_button = _dock_button("Kho")
+		inventory_button.pressed.connect(func() -> void: inventory_requested.emit())
+		bar.add_child(inventory_button)
 	var badge := PanelContainer.new()
 	badge.name = "RegionLabel"
 	badge.add_theme_stylebox_override("panel", _rounded(Color("#f4e5c2")))
@@ -354,6 +352,20 @@ func _make_hud() -> void:
 	region_label.add_theme_color_override("font_color", Color("#3f3425"))
 	region_label.add_theme_font_size_override("font_size", 17)
 	badge.add_child(region_label)
+
+func _dock_button(text: String) -> Button:
+	var control := Button.new()
+	control.text = text
+	control.custom_minimum_size = Vector2(88, 48)
+	control.add_theme_font_size_override("font_size", 17)
+	control.add_theme_color_override("font_color", Color("#3f3425"))
+	control.add_theme_color_override("font_hover_color", Color("#3f3425"))
+	control.add_theme_color_override("font_pressed_color", Color("#fff2cd"))
+	control.add_theme_color_override("font_focus_color", Color("#3f3425"))
+	control.add_theme_stylebox_override("normal", _rounded(Color("#f4e5c2")))
+	control.add_theme_stylebox_override("hover", _rounded(Color("#fff0d0")))
+	control.add_theme_stylebox_override("pressed", _rounded(Color("#486544")))
+	return control
 
 func _rounded(color: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -387,7 +399,8 @@ func _pick_region(index: int) -> void:
 	room_requested.emit(index)
 
 func _select_region(index: int) -> void:
-	tabs[index].set_pressed_no_signal(true)
+	for slot in tabs.size():
+		tabs[slot].set_pressed_no_signal(slot == index)
 	region_label.text = DESCRIPTIONS[index]
 	marker.position = REGIONS[index] + Vector3(0, 0.32, 0)
 	var region_scale := [Vector3(4.85, 1.0, 3.84), Vector3(4.45, 1.0, 3.4), Vector3(4.1, 1.0, 3.35), Vector3(1.85, 1.0, 1.65)]
