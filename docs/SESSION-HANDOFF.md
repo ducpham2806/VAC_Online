@@ -1,7 +1,7 @@
 # Bàn giao · 30/11/2026 · P2 Đợt 1
 
 ## Tiếp theo
-- PO nghiệm thu ăn cơm theo QD-41. Gói P2 cục bộ trên nhánh `codex/p2-square-farm-bundle-20261130` mở thêm bảng Việc trên map. [Một phiếu nghiệm thu toàn gói](qa/P2-GOI-MAP-2026-11-30.md). PO đã nghiệm thu và duyệt merge theo QD-42. [PR #12](https://github.com/ducpham2806/VAC_Online/pull/12).
+- Gói P2 đã merge vào main ở `2af7f20`. Vercel Preview riêng đã lên theo QD-43. [Link và phiếu](qa/P2-GOI-MAP-2026-11-30.md#vercel-preview-cho-điện-thoại). PO đã duyệt đưa phần đóng gói Web vào main theo QD-44. Chờ thử trên iPhone và Android.
 - PO nghiệm thu Vườn theo QD-38. Đã nối bảng HTX dùng chung kho với Vườn–Ao–Chuồng trên nhánh `codex/p2-square-farm-htx-20261130`. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu HTX trên map.
 - PO duyệt mức chi tiết Gà Ri theo QD-34. Đã áp vào cảnh mẫu Vườn–Ao–Chuồng, nhánh `codex/p2-vac-mesh-detail-20261130`. [Cách mở, QA và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu cảnh P2.
 - Đồ họa low-poly ấm đã nối vào luồng thu trứng Gà Ri hai ô P2 cục bộ theo QD-99, nhánh `codex/p2-egg-low-poly-20261130`. [Cách chạy và QA](../prototypes/vac-p2-godot/README.md#thu-trứng-gà-ri-trên-p2-cục-bộ). Chờ PO nghiệm thu. Mẫu Vườn–Ao–Chuồng vẫn ở [cảnh riêng](../prototypes/vac-low-poly/README.md).

@@ -4,7 +4,7 @@ signal dismissed
 
 const PAPER := Color("#fff0d1")
 const INK := Color("#513321")
-var request := HTTPRequest.new()
+var request: Node
 var summary: Label
 var feedback: Label
 var group_select: OptionButton
@@ -66,6 +66,8 @@ func _ready() -> void:
 		actions.add_child(control)
 	retry.hide()
 	close.grab_focus()
+	var web := get_node_or_null("/root/P2Web")
+	request = web.create_request() if web != null else HTTPRequest.new()
 	request.timeout = 4.0
 	request.request_completed.connect(_receive)
 	add_child(request)
@@ -123,7 +125,7 @@ func _send(payload: Dictionary) -> void:
 	_controls()
 	var port := OS.get_environment("VAC_P2_EGGS_PORT")
 	var url := "http://127.0.0.1:%s/work" % (port if not port.is_empty() else "8800")
-	var error := request.request(url) if payload.is_empty() else request.request(
+	var error: Error = request.request(url) if payload.is_empty() else request.request(
 		url + "/run", ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(payload))
 	if error != OK:
 		_failed()

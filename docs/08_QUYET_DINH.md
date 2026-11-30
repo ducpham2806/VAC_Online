@@ -72,3 +72,5 @@ Quy tắc: mỗi quyết định có mã `QD-nn`, không xóa, không sửa ngh�
 | QD-40 | 30/11 | PO nghiệm thu Bếp Củi. Nối ăn Cơm Trắng từ Kho chung để hồi thể lực trong P2 cục bộ. Giữ P1 và luật hồi thể lực, chưa merge main. | GP-30, KT-20, LT-05 |
 | QD-41 | 30/11 | PO nghiệm thu ăn Cơm Trắng. Gom các luồng đã có luật trên P2 cục bộ vào một lượt nghiệm thu. Giữ P1 và chưa merge main. | GP-11, GP-14, GP-30, GP-40, GP-50, LT-05 |
 | QD-42 | 30/11 | PO nghiệm thu gói P2 ở `9e99de1` và duyệt merge nhánh `codex/p2-square-farm-bundle-20261130` vào main, sau đó đồng bộ main trên máy. Giữ P1. | LT-05, [PR #12](https://github.com/ducpham2806/VAC_Online/pull/12) |
+| QD-43 | 30/11 | Đưa gói P2 đã merge lên Vercel Preview riêng để PO thử trên iPhone và Android. Giữ P1 và URL chính. | QD-42, LT-05 |
+| QD-44 | 30/11 | PO duyệt merge nhánh đóng gói Web P2 vào main và đồng bộ main trên máy. Giữ P1 và URL chính. | QD-43, LT-05 |

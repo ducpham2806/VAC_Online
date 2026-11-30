@@ -91,3 +91,15 @@
 - Dùng lại sprite P1. Gà, vịt, cá lệch nhịp và mặt ao có gợn.
 - Kiểm build, 303 test, Chrome 2 cỡ, P1-9 và hướng dẫn tới Chương 1.
 - Chờ PO duyệt nhánh. P1-12 tiếp tục theo LT-13.
+
+## Kế hoạch chuyển P1 sang Godot · 11/11/2026 · codex/ke-hoach-chuyen-godot
+- Quyết định chọn engine ở QD-90, lộ trình và nghiệm thu ở LT-14.
+- Mốc đầu thử Web/PWA trên Chrome Android và Safari iPhone trước khi chuyển toàn P1.
+- Đã đối chiếu hợp đồng lưu hiện có và chạy check:docs.
+- Chờ PO duyệt kế hoạch và bước kiểm chứng đầu tiên.
+
+## Đối chiếu engine cho web/PWA · 11/11/2026 · codex/doi-chieu-engine-web-pwa
+- Rà đường phát hành web/PWA và khả năng đóng gói Android/iOS.
+- Đề xuất giữ Phaser 3. Kết quả và căn cứ ở WORKLOG.
+- Ghi nhận cần kiểm điểm vào PWA khi phát hành P1 theo LT-13.
+- Chờ PO chọn bước triển khai. Đây là tư vấn kỹ thuật cho lộ trình hiện tại.

@@ -2,6 +2,13 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Vercel Preview P2
+- Đã triển khai bản Web riêng từ gói `2af7f20` theo QD-43. PO duyệt merge theo QD-44.
+- Dùng hồ sơ điền trang, lưu tiến trình riêng theo trình duyệt.
+- Đã kiểm vào Vườn, thu lúa đúng ô và tải lại mở Kho ở hai cỡ màn.
+- P1 và URL chính giữ nguyên.
+- Chờ PO chơi thử trên iPhone và Android. [Link và phiếu](qa/P2-GOI-MAP-2026-11-30.md#vercel-preview-cho-điện-thoại).
+
 ## 30/11/2026 · Gói nghiệm thu map P2
 - QD-41. Bảng Việc ở map gọi các luật hiện có trong cùng hồ sơ.
 - Nối gieo, tưới, thả giống, vét/bón bùn, dọn, sửa và khai hoang.
@@ -142,15 +149,3 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Kiểm bằng `tools/qa/godot-p1-9-flow.sh` (41 bước) và Chrome hai cỡ. Ảnh `docs/screenshots/godot-p1-9-*`.
 - Bản ghim Game Studio lên `fa7b1db`, 125 skill. Cách cập nhật ở docs/studio/INSTALLATION.md.
 - PO duyệt, đã merge `main` tại `225f9b5`. Chưa thử Supabase thật và điện thoại.
-
-## Kế hoạch chuyển P1 sang Godot · 11/11/2026 · codex/ke-hoach-chuyen-godot
-- Quyết định chọn engine ở QD-90, lộ trình và nghiệm thu ở LT-14.
-- Mốc đầu thử Web/PWA trên Chrome Android và Safari iPhone trước khi chuyển toàn P1.
-- Đã đối chiếu hợp đồng lưu hiện có và chạy check:docs.
-- Chờ PO duyệt kế hoạch và bước kiểm chứng đầu tiên.
-
-## Đối chiếu engine cho web/PWA · 11/11/2026 · codex/doi-chieu-engine-web-pwa
-- Rà đường phát hành web/PWA và khả năng đóng gói Android/iOS.
-- Đề xuất giữ Phaser 3. Kết quả và căn cứ ở WORKLOG.
-- Ghi nhận cần kiểm điểm vào PWA khi phát hành P1 theo LT-13.
-- Chờ PO chọn bước triển khai. Đây là tư vấn kỹ thuật cho lộ trình hiện tại.
