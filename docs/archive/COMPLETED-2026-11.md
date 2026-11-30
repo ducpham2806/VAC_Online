@@ -85,3 +85,9 @@
 - Đã kiểm đúng ô, kết thúc tự dọn, không phát lại khi chạm ô đã tưới.
 - Typecheck, 303 test, build, check:docs và Chrome 2 cỡ PASS.
 - Chờ PO xem mẫu trên nhánh riêng. Bước tiếp của playtest vẫn ở LT-13.
+
+## Hoạt ảnh nông trại P1 · 11/11/2026 · codex/p1-hoat-anh-nong-trai
+- Gieo, tưới, gặt có tư thế công cụ và hiệu ứng theo AR-30, AR-31.
+- Dùng lại sprite P1. Gà, vịt, cá lệch nhịp và mặt ao có gợn.
+- Kiểm build, 303 test, Chrome 2 cỡ, P1-9 và hướng dẫn tới Chương 1.
+- Chờ PO duyệt nhánh. P1-12 tiếp tục theo LT-13.

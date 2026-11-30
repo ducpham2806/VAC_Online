@@ -12,6 +12,7 @@ var cook_button: Button
 var collect_button: Button
 var clock_button: Button
 var reload_button: Button
+var dish_title: Label
 var stock: Label
 var stage: Label
 var feedback: Label
@@ -39,7 +40,8 @@ func _ready() -> void:
 	var sheet := VBoxContainer.new()
 	sheet.add_theme_constant_override("separation", 9)
 	panel.add_child(sheet)
-	sheet.add_child(_label("Cơm Trắng", 22))
+	dish_title = _label("Cơm Trắng", 22)
+	sheet.add_child(dish_title)
 	stock = _label("", 16)
 	sheet.add_child(stock)
 	stage = _label("", 17)
@@ -140,6 +142,8 @@ func _render() -> void:
 	feedback.visible = not feedback.text.is_empty()
 	var state := str(snapshot.get("state", ""))
 	art.show_state(state)
+	var active_dish: Variant = snapshot.get("dishName")
+	dish_title.text = str(active_dish) if active_dish != null else "Cơm Trắng"
 	if farm_return_button != null:
 		farm_return_button.disabled = busy
 	cook_button.visible = board_open and state == "idle"

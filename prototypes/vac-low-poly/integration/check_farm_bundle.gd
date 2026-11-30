@@ -1,0 +1,173 @@
+extends "./check_farm_inventory.gd"
+
+func _wait_work(view: CanvasLayer) -> void:
+	var deadline := Time.get_ticks_msec() + 5500
+	while view.busy and Time.get_ticks_msec() < deadline:
+		await process_frame
+	_check(not view.busy, "Work dispatcher responds")
+
+func _open_work(host: Node) -> bool:
+	_press(host.farm_view.work_button)
+	await process_frame
+	var opened: bool = host.work_view != null
+	_check(opened, "Opens farm work from the map")
+	if opened:
+		await _wait_work(host.work_view)
+	return opened
+
+func _select(view: CanvasLayer, id: String, prefix := false) -> bool:
+	for group in view.snapshot.groups.size():
+		var jobs: Array = view.snapshot.groups[group].jobs
+		for index in jobs.size():
+			var key: String = jobs[index].id
+			if key != id and not (prefix and key.begins_with(id)):
+				continue
+			view.group_select.select(group)
+			view.group_select.item_selected.emit(group)
+			view.job_select.select(index)
+			view.job_select.item_selected.emit(index)
+			return true
+	return false
+
+func _perform(view: CanvasLayer) -> bool:
+	await process_frame
+	_press(view.run)
+	if not view.pending_confirm.is_empty():
+		_check(not view.busy and view.run.text == "Xác nhận", "Gold-spending work asks for confirmation")
+		_press(view.run)
+	await _wait_work(view)
+	return view.last_ok
+
+func _job(view: CanvasLayer, id: String, succeed := true, prefix := false) -> void:
+	var found := _select(view, id, prefix)
+	_check(found, "Offers work " + id)
+	if found:
+		var accepted := await _perform(view)
+		_check(accepted == succeed, "Expected result for " + id + " · " + view.feedback.text)
+
+func _stock(view: CanvasLayer, id: String) -> int:
+	for ingredient in view.snapshot.ingredients:
+		if ingredient.id == id:
+			return int(ingredient.have)
+	return 0
+
+func _cook_inputs(view: CanvasLayer) -> void:
+	for index in 18:
+		if _stock(view, "CROP_04") > 0 and _stock(view, "CROP_05") >= 2:
+			return
+		for tile in ["P7_7", "P8_7"]:
+			if _select(view, "harvest:" + tile):
+				await _perform(view)
+		if _select(view, "clock"):
+			await _perform(view)
+	_check(false, "Cannot collect vegetables before advancing through the available work")
+
+func _run() -> void:
+	var host = INTEGRATION.instantiate()
+	root.add_child(host)
+	await process_frame
+	var key := "%dx%d" % [root.size.x, root.size.y]
+	if not await _open_work(host):
+		_finish(key, "FARM_BUNDLE")
+		return
+	var view = host.work_view
+	var initial_fields := int(view.snapshot.fields)
+	var bounds: Rect2 = view.run.get_global_rect()
+	_check(bounds.size.y >= 44.0 and root.get_visible_rect().encloses(bounds), "Farm work fits in the window")
+	var stone := int(view.snapshot.stone)
+	await _job(view, "clear:R_", true, true)
+	_check(view.snapshot.stone > stone, "Clearing produces stone")
+	for id in ["WELL", "HOUSE", "COOP", "KITCHEN"]:
+		await _job(view, "repair:" + id)
+	await _job(view, "reclaim:0")
+	await _job(view, "reclaim:1")
+	_check(view.snapshot.fields > initial_fields and view.snapshot.reclaimed == 2,
+		"Ordered reclaim exposes the new land")
+	await _capture(key + "-viec-dien-trang.png")
+
+	await _job(view, "plant:P20_13")
+	await _job(view, "plant:P27_8")
+	await _job(view, "harvest:P25_8")
+	await _job(view, "water:P6_7")
+	_check(not _select(view, "water:P6_7"), "Watering the same crop is no longer offered")
+	await _job(view, "dredge")
+	_check(view.snapshot.mud > 0, "Dredging puts mud in the inventory")
+	await _job(view, "mud:P6_7")
+	_check("HOÀNG KIM" in view.feedback.text, "The deterministic test draw produces Golden Rice")
+	await _job(view, "harvest:P6_7")
+	_check(_stock(view, "CROP_01") > 2, "Golden harvest adds the engine-scaled rice yield")
+	await _job(view, "plant:P6_7:CROP_01")
+	await _job(view, "plant:P7_7:CROP_04")
+	await _job(view, "plant:P8_7:CROP_05")
+	await _job(view, "water-all")
+	var gold := int(view.snapshot.gold)
+	await _job(view, "sell:CROP_01")
+	_check(view.snapshot.gold > gold, "HTX sale credits gold")
+	await _job(view, "skip:0:", true, true)
+	await _job(view, "refresh", false)
+	var refreshed := false
+	for index in 18:
+		if not _select(view, "clock"):
+			break
+		await _perform(view)
+		if _select(view, "refresh") and await _perform(view):
+			refreshed = true
+			break
+	_check(refreshed and _select(view, "skip:0:", true), "HTX issues a replacement after cooldown")
+	await _cook_inputs(view)
+	_check(_stock(view, "CROP_04") > 0 and _stock(view, "CROP_05") >= 2 and _stock(view, "AQUA_01") > 0,
+		"Vegetable and fish ingredients were harvested from the same farm")
+
+	var pot_exists := _select(view, "pot")
+	_check(pot_exists, "Pot allows selecting actual ingredients")
+	if not pot_exists:
+		_finish(key, "FARM_BUNDLE")
+		return
+	var ingredients := ["AQUA_01", "CROP_05", "CROP_05", "CROP_04"]
+	for index in ingredients.size():
+		var choice: OptionButton = view.choices[index]
+		for option in choice.item_count:
+			if choice.get_item_metadata(option) == ingredients[index]:
+				choice.select(option)
+				break
+	var before: Array = view.snapshot.ingredients.duplicate(true)
+	var gems := int(view.snapshot.gems)
+	var discovered := await _perform(view)
+	_check(discovered and view.snapshot.potKnown and view.snapshot.ingredients == before
+		and view.snapshot.gems > gems, "Discovery earns its reward and preserves ingredients · " + view.feedback.text)
+	await _capture(key + "-viec-noi-dat.png")
+	await _job(view, "talk:BAC_BAY")
+	var points := int(view.snapshot.npcPoints.BAC_BAY)
+	await _job(view, "talk:BAC_BAY")
+	_check(points > 0 and view.snapshot.npcPoints.BAC_BAY == points, "Talking twice only gives points once a day")
+	var gift_stock := _stock(view, "CROP_01")
+	await _job(view, "gift:BAC_BAY:CROP_01")
+	await _job(view, "gift:BAC_BAY:CROP_01", false)
+	_check(_stock(view, "CROP_01") == gift_stock - 1 and view.snapshot.npcPoints.BAC_BAY > points,
+		"NPC gift consumes one item and a repeat changes nothing")
+	await _job(view, "chapter:1", false)
+	await _job(view, "path:EMP")
+	await _job(view, "chapter:1")
+	var claimed: Array = view.snapshot.claimed
+	_check(claimed.any(func(number: Variant) -> bool: return int(number) == 1) and not _select(view, "chapter:1"),
+		"Chapter 1 is claimed once")
+	await _job(view, "soup")
+	_press(view.close)
+	await process_frame
+	_check(host.work_view == null, "Closing work restores map")
+	if not await _enter(host, 4):
+		_finish(key, "FARM_BUNDLE")
+		return
+	var kitchen = host.room_view
+	_check("Canh Cải" in kitchen.dish_title.text and kitchen.snapshot.state == "cooking", "Bếp restores the soup started in the work board")
+	_press(kitchen.clock_button)
+	await _settle(kitchen)
+	_press(kitchen.collect_button)
+	await _settle(kitchen)
+	_check(kitchen.snapshot.soup == 1, "Soup goes to the shared inventory")
+	if not await _return(host) or not await _open_inventory(host):
+		_finish(key, "FARM_BUNDLE")
+		return
+	_check(host.inventory_view.snapshot.soup == 1 and host.inventory_view.values.soup.text == "1", "Inventory displays the soup")
+	await _capture(key + "-viec-kho-canh.png")
+	_finish(key, "FARM_BUNDLE")

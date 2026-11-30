@@ -1,12 +1,13 @@
 import { createServer, type ServerResponse } from 'node:http';
-import { ANIMAL_SLOTS, SLICE_KITCHEN_ID, SLOT_SPECIES, sliceUnlockLevel } from '../../../../src/data/sliceContent';
-import { STARTER_RECIPE_ID } from '../../../../src/domain/cooking';
-import { OBSTACLES, plotId, REPAIRS } from '../../../../src/domain/estate';
-import { findItem, growMs, isMature, MAX_POND_MUD, withRegen } from '../../../../src/domain/farm';
+import { ANIMAL_SLOTS, SLICE_CROPS, SLICE_KITCHEN_ID, SLOT_SPECIES, sliceUnlockLevel } from '../../../../src/data/sliceContent';
+import { POT_MAX_INGREDIENTS, STARTER_RECIPE_ID } from '../../../../src/domain/cooking';
+import { OBSTACLES, plotId, reclaimCost, RECLAIM_REGIONS, REPAIRS, STRUCTURE_IDS } from '../../../../src/domain/estate';
+import { findItem, growMs, isMature, MAX_POND_MUD, MUD_ITEM_ID, withRegen } from '../../../../src/domain/farm';
 import { boardOf, makeOrder } from '../../../../src/domain/orders';
 import { SEASON_EPOCH_MS } from '../../../../src/domain/season';
 import { serverApply } from '../../../../src/engine/sliceServer';
 import { newSliceSave } from '../../../../src/game/slice/sliceSave';
+import { performWork, SOUP_ID, workGroups, workIngredients, workState } from './farm-jobs';
 
 const start = SEASON_EPOCH_MS + 86_400_000;
 const random = () => 0.5;
@@ -28,18 +29,23 @@ if (!hen || !fish || !rice || !dish || !riceIngredient || regions.coop.ids.lengt
 }
 const riceCost = riceIngredient.qty;
 const buildingRepairs = ['COOP', 'KITCHEN'] as const;
+const workFixture = process.env.VAC_P2_WORK_FIXTURE === 'estate';
+const fundedBuildings = workFixture ? STRUCTURE_IDS : buildingRepairs;
+const soup = findItem(SOUP_ID);
 const repairInventory = { ...initial.inventory };
-for (const building of buildingRepairs) {
+for (const building of fundedBuildings) {
   for (const [id, amount] of Object.entries(REPAIRS[building].mats)) {
     repairInventory[id] = (repairInventory[id] ?? 0) + amount;
   }
 }
 const repaired = serverApply({
-  ...initial, level: Math.max(sliceUnlockLevel(hen), sliceUnlockLevel(fish), sliceUnlockLevel(rice), sliceUnlockLevel(dish), REPAIRS.KITCHEN.minLevel ?? 1),
-  gold: buildingRepairs.reduce((sum, building) => sum + REPAIRS[building].gold, 0)
-    + 2 * (hen.buyCostGold + fish.buyCostGold + rice.buyCostGold),
+  ...initial, level: Math.max(sliceUnlockLevel(hen), sliceUnlockLevel(fish), sliceUnlockLevel(rice), sliceUnlockLevel(dish), REPAIRS.KITCHEN.minLevel ?? 1, workFixture && soup ? sliceUnlockLevel(soup) : 1),
+  gold: fundedBuildings.reduce((sum, building) => sum + REPAIRS[building].gold, 0)
+    + 2 * (hen.buyCostGold + fish.buyCostGold + rice.buyCostGold)
+    + (workFixture ? RECLAIM_REGIONS.reduce((sum, _, index) => sum + reclaimCost(index), 0)
+      + SLICE_CROPS.reduce((sum, id) => sum + (findItem(id)?.buyCostGold ?? 0), 0) + fish.buyCostGold : 0),
   inventory: repairInventory,
-}, buildingRepairs.map((structureId) => ({ type: 'REPAIR', structureId })), start, random);
+}, (workFixture ? [] : buildingRepairs).map((structureId) => ({ type: 'REPAIR', structureId })), start, random);
 const failedRepair = repaired.results.find((result) => !result.ok);
 if (failedRepair) throw new Error(failedRepair.message);
 
@@ -47,7 +53,7 @@ let save = repaired.save;
 const tileFor = (id: string) => save.tiles.find((tile) => tile.id === id);
 // The first slot of each area starts ready. The second matures a minute later.
 const fixtureItems = [
-  { item: hen, ids: regions.coop.ids },
+  { item: hen, ids: workFixture ? [] : regions.coop.ids },
   { item: fish, ids: regions.pond.ids.slice(0, 2) },
   { item: rice, ids: regions.garden.ids },
 ];
@@ -89,6 +95,10 @@ function inventorySnapshot() {
     fish: save.inventory[regions.pond.species] ?? 0,
     eggs: save.inventory[regions.coop.species] ?? 0,
     cookedRice: save.inventory[STARTER_RECIPE_ID] ?? 0,
+    soup: save.inventory[SOUP_ID] ?? 0,
+    mudBuckets: save.inventory[MUD_ITEM_ID] ?? 0,
+    wood: save.inventory.MAT_GO ?? 0,
+    stone: save.inventory.MAT_DA ?? 0,
     wallet: save.gold,
     stamina: withRegen(save, now).stamina,
     maxStamina: save.maxStamina,
@@ -101,6 +111,7 @@ function kitchenSnapshot() {
   return {
     ...inventorySnapshot(),
     riceCost,
+    dishName: machine?.craftItemId ? findItem(machine.craftItemId)?.name : null,
     at: now,
     readyAt,
     state: !machine?.craftItemId || readyAt === null ? 'idle' : now < readyAt ? 'cooking' : 'ready',
@@ -148,6 +159,7 @@ function reply(response: ServerResponse, status: number, payload: unknown) {
 const port = Number(process.env.VAC_P2_EGGS_PORT || 8800);
 createServer(async (request, response) => {
   const path = request.url ?? '';
+  if (request.method === 'GET' && path === '/work') return reply(response, 200, workState(save, now, regions.garden.ids));
   if (request.method === 'GET' && path === '/inventory') return reply(response, 200, inventorySnapshot());
   if (request.method === 'GET' && path === '/htx/board') return reply(response, 200, htxSnapshot());
   if (request.method === 'GET' && path === '/kitchen') return reply(response, 200, kitchenSnapshot());
@@ -174,6 +186,7 @@ createServer(async (request, response) => {
     }
   }
   const delivery = path === '/htx/deliver';
+  const work = path === '/work/run';
   const area = path.split('/')[1];
   const region: Region = area === 'garden' || area === 'pond' ? area : 'coop';
   const { species, ids } = regions[region];
@@ -183,10 +196,10 @@ createServer(async (request, response) => {
     now = Math.max(now, ...ids.map((id) => tileFor(id)?.matureAt ?? now));
     return reply(response, 200, snapshot(region));
   }
-  if (request.method !== 'POST' || (!delivery && path !== prefix + '/harvest')) {
+  if (request.method !== 'POST' || (!delivery && !work && path !== prefix + '/harvest')) {
     return reply(response, 404, { message: 'Không tìm thấy thao tác.' });
   }
-  const invalid = { message: delivery ? 'Phiếu không hợp lệ.' : 'Ô thu không hợp lệ.' };
+  const invalid = { message: 'Thao tác không hợp lệ.' };
   let raw = '';
   for await (const chunk of request) {
     raw += String(chunk);
@@ -197,6 +210,26 @@ createServer(async (request, response) => {
     payload = JSON.parse(raw);
   } catch {
     return reply(response, 400, invalid);
+  }
+  if (work) {
+    if (!payload || typeof payload !== 'object' || !('id' in payload) || typeof payload.id !== 'string') {
+      return reply(response, 400, invalid);
+    }
+    const { id } = payload;
+    const ingredients = 'ingredients' in payload ? payload.ingredients : [];
+    if (!Array.isArray(ingredients) || ingredients.length > POT_MAX_INGREDIENTS ||
+        !ingredients.every((item): item is string => typeof item === 'string' && workIngredients.includes(item))) {
+      return reply(response, 400, invalid);
+    }
+    const job = workGroups(save, now, regions.garden.ids).flatMap(({ jobs }) => jobs).find((candidate) => candidate.id === id);
+    if (!job) return reply(response, 200, { ...workState(save, now, regions.garden.ids), ok: false, message: 'Việc đã đổi. Chọn lại từ bảng.' });
+    if (job.confirm && (!('confirmed' in payload) || payload.confirmed !== true)) {
+      return reply(response, 200, { ...workState(save, now, regions.garden.ids), ok: false, message: 'Hãy xác nhận trước khi thực hiện.' });
+    }
+    const out = performWork(save, now, job, ingredients, workFixture ? () => 0 : Math.random);
+    save = out.save;
+    now = out.now;
+    return reply(response, 200, { ...workState(save, now, regions.garden.ids), ok: out.ok, message: out.message });
   }
   if (delivery) {
     if (!payload || typeof payload !== 'object' || !('slot' in payload) || !('id' in payload) ||

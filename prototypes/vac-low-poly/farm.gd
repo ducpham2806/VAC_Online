@@ -3,9 +3,11 @@ extends Node3D
 
 signal room_requested(index: int)
 signal inventory_requested
+signal work_requested
 
 var show_inventory := false
 var inventory_button: Button
+var work_button: Button
 
 const MAP_SIDE := 12.8
 const COOP_ORIGIN := Vector3(3.15, 0.14, -2.97)
@@ -359,6 +361,9 @@ func _make_hud() -> void:
 		inventory_button = _dock_button("Kho")
 		inventory_button.pressed.connect(func() -> void: inventory_requested.emit())
 		bar.add_child(inventory_button)
+		work_button = _dock_button("Việc")
+		work_button.pressed.connect(func() -> void: work_requested.emit())
+		bar.add_child(work_button)
 	var badge := PanelContainer.new()
 	badge.name = "RegionLabel"
 	badge.add_theme_stylebox_override("panel", _rounded(Color("#f4e5c2")))

@@ -4,9 +4,10 @@ signal dismissed
 
 const INK := Color("#513321")
 const PAPER := Color("#fff0d1")
-const GOODS := {"rice": "Lúa", "fish": "Cá Rô Đồng", "eggs": "Trứng Gà Ri", "cookedRice": "Cơm Trắng", "wallet": "Vàng"}
+const GOODS := {"rice": "Lúa", "fish": "Cá Rô Đồng", "eggs": "Trứng Gà Ri", "cookedRice": "Cơm Trắng", "soup": "Canh Cải Cá Rô", "wallet": "Vàng"}
 var request := HTTPRequest.new()
 var values: Dictionary[String, Label] = {}
+var soup_row: HBoxContainer
 var close_button: Button
 var eat_button: Button
 var stamina_label: Label
@@ -31,7 +32,7 @@ func _ready() -> void:
 	panel.add_theme_stylebox_override("panel", _fill(PAPER, 16, 18))
 	center.add_child(panel)
 	var sheet := VBoxContainer.new()
-	sheet.add_theme_constant_override("separation", 8)
+	sheet.add_theme_constant_override("separation", 5)
 	panel.add_child(sheet)
 	sheet.add_child(_label("Kho nông trại", 23))
 	stamina_label = _label("Thể lực: —", 16)
@@ -39,6 +40,8 @@ func _ready() -> void:
 	for key in GOODS:
 		var row := HBoxContainer.new()
 		sheet.add_child(row)
+		if key == "soup":
+			soup_row = row
 		var name_label := _label(GOODS[key], 17)
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(name_label)
@@ -146,6 +149,7 @@ func _receive(result: int, http_status: int, _headers: PackedStringArray, body: 
 func _update_controls() -> void:
 	eat_button.disabled = busy or int(snapshot.get("cookedRice", 0)) < 1
 	close_button.disabled = eating
+	soup_row.visible = int(snapshot.get("soup", 0)) > 0
 	for key in GOODS:
 		values[key].text = str(snapshot.get(key, "—"))
 	stamina_label.text = "Thể lực: —" if snapshot.is_empty() else "Thể lực: %d/%d" % [snapshot.stamina, snapshot.maxStamina]

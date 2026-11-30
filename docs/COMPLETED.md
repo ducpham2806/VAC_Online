@@ -2,6 +2,13 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Gói nghiệm thu map P2
+- QD-41. Bảng Việc ở map gọi các luật hiện có trong cùng hồ sơ.
+- Nối gieo, tưới, thả giống, vét/bón bùn, dọn, sửa và khai hoang.
+- Nối bán, bỏ và xin phiếu HTX. Nồi Đất mở công thức Canh.
+- Nối chào, tặng quà và nhận Gia Phả chương 1.
+- [Phiếu nghiệm thu tổng hợp](qa/P2-GOI-MAP-2026-11-30.md).
+
 ## 30/11/2026 · Ăn Cơm Trắng từ Kho P2
 - Nấu và nhận cơm từ Bếp, mở Kho để ăn.
 - Engine giới hạn mức hồi và chỉ trừ một phần khi thành công.
@@ -147,9 +154,3 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Đề xuất giữ Phaser 3. Kết quả và căn cứ ở WORKLOG.
 - Ghi nhận cần kiểm điểm vào PWA khi phát hành P1 theo LT-13.
 - Chờ PO chọn bước triển khai. Đây là tư vấn kỹ thuật cho lộ trình hiện tại.
-
-## Hoạt ảnh nông trại P1 · 11/11/2026 · codex/p1-hoat-anh-nong-trai
-- Gieo, tưới, gặt có tư thế công cụ và hiệu ứng theo AR-30, AR-31.
-- Dùng lại sprite P1. Gà, vịt, cá lệch nhịp và mặt ao có gợn.
-- Kiểm build, 303 test, Chrome 2 cỡ, P1-9 và hướng dẫn tới Chương 1.
-- Chờ PO duyệt nhánh. P1-12 tiếp tục theo LT-13.

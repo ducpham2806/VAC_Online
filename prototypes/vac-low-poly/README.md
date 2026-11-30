@@ -1,6 +1,6 @@
 # Mẫu Godot low-poly của VAC
 
-## Chạy P2 có thu hoạch, giao phiếu, nấu và ăn cơm
+## Chạy P2 cục bộ
 
 Chạy `npm ci` một lần trong repo, rồi mở từ thư mục gốc bằng Godot 4.7.2. Dùng biến `GODOT_BIN` nếu Godot chưa có trong PATH.
 
@@ -15,6 +15,16 @@ bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm --resolut
 - Bấm **Kho** trên map để xem lúa, cá, trứng, Cơm Trắng và vàng sau khi thu hoạch, giao hoặc nấu. Mỗi lần mở sẽ đọc số dư mới từ dispatcher.
 - Bấm **Bếp Củi** hoặc công trình Bếp trên map. Thu lúa ở Vườn rồi chọn **Nấu Cơm Trắng**. **Tới mốc nấu xong (thử)** đưa đồng hồ hồ sơ đến đúng mốc engine trả về. Bấm **Nhận cơm** để đưa món vào Kho. Bếp đã được sửa trong hồ sơ thử.
 - Mở **Kho**, chọn **Ăn Cơm Trắng** và đọc lượng hồi. Hồ sơ mặc định bắt đầu sau một lượt dọn gốc cây qua engine. Khởi động với `VAC_P2_EAT_FIXTURE=full` để thử giữ món khi thể lực đầy.
+
+Mở **Việc** trên map, chọn nhóm rồi chọn thao tác. Bảng có Vườn, Ao và Chuồng, Điền trang, HTX, Bếp, Dân làng, Gia Phả và Đồng hồ thử. Với sửa và khai hoang, đọc chi phí rồi bấm xác nhận.
+
+Để thử hết trong một phiên, dùng lệnh dưới đây từ thư mục gốc. Hồ sơ này bắt đầu với các hạng mục chưa sửa, cấp mở Canh và đủ nguồn lực để kiểm các nhánh chi phí. Lượt bón bùn trong hồ sơ này dùng kết quả ngẫu nhiên cố định để có ca Hoàng Kim. Luật xử lý vẫn là luật của engine.
+
+```sh
+VAC_P2_WORK_FIXTURE=estate bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm --resolution 1280x720
+```
+
+Thêm `--script res://farm/integration/check_farm_bundle.gd` vào lệnh trên để chạy ca xuyên suốt, có ảnh và kết quả trong [phiếu nghiệm thu gói](../../docs/qa/P2-GOI-MAP-2026-11-30.md).
 
 Để kiểm toàn tuyến ở hai cỡ cửa sổ, chạy lệnh trên với `--script res://farm/integration/check_farm_eat.gd` cho ăn cơm, `--script res://farm/integration/check_farm_kitchen.gd` cho Bếp, `--script res://farm/integration/check_farm_inventory.gd` cho Kho, `--script res://farm/integration/check_farm_htx.gd` cho HTX, `--script res://farm/integration/check_farm_garden.gd` cho Vườn, `--script res://farm/integration/check_farm_pond.gd` cho Ao hoặc `--script res://farm/integration/check_farm_coop.gd` cho Chuồng và đổi `--resolution` giữa `1280x720` và `844x390`. Đặt `VAC_P2_EGGS_SHOTS` bằng thư mục có sẵn để lưu ảnh.
 
