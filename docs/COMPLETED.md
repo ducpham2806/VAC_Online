@@ -2,6 +2,13 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · P2 · Quà bị ghét (GP-50)
+- [Bài kiểm dispatcher](../prototypes/p2-disliked-gift-reopen.test.ts) chạy hai hồ sơ mẫu của Cô Hương.
+- Đá từ thao tác dọn tảng đá; mỗi lần tặng thành công tiêu một viên.
+- Tặng khi có điểm trừ đúng mức; điểm thấp nhất là 0.
+- Mở lại cùng ngày và đúng nửa đêm giờ Việt Nam giữ đúng hạn tặng, danh sách thích/ghét và hồ sơ Bác Bảy.
+- Kiểm thử cục bộ trên nhánh `codex/p2-disliked-gift-reopen`, chờ duyệt.
+
 ## 29/11/2026 · Bản thử P2 Đợt 1
 - Rà riêng vòng lõi: cảnh ruộng, ao, chuồng, NPC, HTX, bếp và lưu cục bộ. Mẫu Godot/VFX chỉ là cảnh rời; không đổi gameplay P1, máy chủ hay dữ liệu phát hành.
 - [Tổng hợp đầy đủ từng lượt](archive/COMPLETED-2026-11-29-P2-LOOP.md) · [Danh sách cảnh thử](../prototypes/vac-p2-godot/README.md).

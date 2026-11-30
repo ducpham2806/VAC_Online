@@ -368,3 +368,7 @@
 - Làm phần độc lập trong lúc PO xử lý quyền Supabase. Có mẫu bảng theo dõi, lọc nhật ký theo mã và mẫu báo cáo riêng. [Mẫu và truy vấn](GODOT-ONLINE.md#xuất-theo-mã-và-chốt-báo-cáo).
 - PostgreSQL tạm loại mã ngoài nhóm, xử lý mã lặp/trùng/thiếu. Báo cáo đọc 3/3 nhật ký giả và cho D1 1/2 theo giờ Việt Nam. Kiểm tài liệu qua.
 - Chờ PO vào đúng dự án để xuất QA thật, sau đó báo PO trước khi mời. Chưa mời, chưa merge.
+
+## 29/11/2026 · lượt làm ngay 16:23 ICT · Hơi bếp theo giờ nấu · 67edb074
+- LT-02/LT-05/LT-14, QD-87: hơi chỉ hiện khi mẻ nấu hợp lệ đang chạy; tắt đúng mốc đủ giờ, giữ nguyên sprite Bếp Củi.
+- 3/3 dispatcher, Godot 35/35; hai đối chứng đỏ. Cảnh thử, không đổi luật, sản lượng gốc, P1 hay bản đang chạy. [Lưu mục cũ](archive/WORKLOG-2026-1129-1521-AR30-GIOT-NUOC-THU-CA-RO.md).

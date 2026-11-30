@@ -58,5 +58,8 @@ Danh sách việc duy nhất. Xong thì `[x]` + gạch + ghi ngày, không xóa 
 - [x] ~~P1-12: PO gửi lời mời và mẫu phản hồi LT-13~~ (23/11, PO xác nhận đã gửi lời mời).
 - [ ] P1-12: thu mã, đối chiếu nhật ký, tính D1 và tổng hợp phản hồi ([phiếu P1-12](docs/GODOT-ONLINE.md#xuất-theo-mã-và-chốt-báo-cáo)).
 
+## P2 · Kiểm thử Đợt 1
+- [x] ~~Kiểm quà bị ghét khi mở lại qua nửa đêm (GP-50)~~ · 30/11/2026
+
 ## F. Nhật ký
 Nhật ký chính: [docs/WORKLOG.md](docs/WORKLOG.md) (≤ 3 mục). Việc đã xong: [docs/COMPLETED.md](docs/COMPLETED.md).
