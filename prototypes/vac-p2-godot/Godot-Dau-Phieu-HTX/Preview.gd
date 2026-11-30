@@ -119,8 +119,11 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	for i in current.board.size():
 		var x:float = 30.0+237.0*float(i)
-		var row:Dictionary = current.board[i]
+		var row:Variant = current.board[i]
 		draw_rect(Rect2(x,85,221,238),Color("#4a2c17"))
+		if row == null:
+			draw_string(font,Vector2(x+14,115),"Ô %d · Chưa có phiếu" % (i+1),HORIZONTAL_ALIGNMENT_LEFT,-1,19,Color("#fff8eb"))
+			continue
 		draw_string(font,Vector2(x+14,115),"Ô %d · Phiếu #%d" % [i+1,row.id],HORIZONTAL_ALIGNMENT_LEFT,-1,19,Color("#fff8eb"))
 		draw_texture_rect(RICE if row.item=="CROP_01" else GREENS,Rect2(x+74,134,72,72),false)
 		draw_string(font,Vector2(x+15,232),"%d %s" % [row.qty,("Lúa" if row.item=="CROP_01" else "Rau Muống")],HORIZONTAL_ALIGNMENT_LEFT,-1,18,Color("#f3e3c3"))

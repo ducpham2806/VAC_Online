@@ -52,5 +52,17 @@ Các cảnh rời này giữ nguyên P1, luật, economy và server. Chúng khô
 | [Godot-Thu-Trung-Hai-O](Godot-Thu-Trung-Hai-O/project.godot) | Fixture P2 tách rời |
 | [Godot-Xo-Bun-Cuoi](Godot-Xo-Bun-Cuoi/project.godot) | Fixture P2 tách rời |
 
+## Giao phiếu HTX trên P2 cục bộ
+
+Từ thư mục gốc, chạy `npm ci` và lệnh dưới đây. Nếu Godot chưa có trong PATH, đặt `GODOT_BIN` thành đường dẫn tới Godot 4.7.2.
+
+```bash
+bash prototypes/vac-p2-godot/Godot-Dau-Phieu-HTX/run-local.sh
+```
+
+Hồ sơ mẫu đủ lúa giao ô 1 và thiếu rau muống ở ô 2. Bấm **Giao phiếu** ở ô 2 để thấy từ chối, sau đó giao ô 1. Dấu thuộc phiếu vừa giao, còn bảng hiển thị phiếu thay thế. **Đóng bảng** rồi **Mở bảng HTX** để đọc lại từ máy chủ thử. Trạng thái tồn tại trong phiên chạy launcher. Hai ca thử dùng cùng dispatcher TypeScript và dữ liệu giả trong bộ nhớ.
+
+Để chạy kịch bản và lưu ảnh render, đặt `VAC_P2_HTX_SHOTS` thành thư mục ảnh có sẵn, rồi thêm `--resolution 1280x720 --script res://qa/check_live.gd` vào lệnh trên. Lặp lại với `844x390`. `Preview.tscn` vẫn mở được riêng để phát lại fixture trước đây.
+
 ## Chạy kiểm tra Godot cục bộ
 Dùng bản sao của dự án con để cache QA không vào Git. Chạy `godot --headless --path <bản-sao> --editor --import` rồi dùng `--script res://qa/check.gd` hoặc `check_scene.gd` theo tên tệp có sẵn. Với bài kiểm đường dựng ảnh SVG, đặt `VAC_ART_QA_DIR` thành một thư mục tạm ghi được. Với Khung Chuyển Vụ, đặt `VAC_STAGE_JSON` thành đường dẫn tuyệt đối đến `fixtures/ruong-moc-khung.json` trong dự án con. Đây là fixture dispatcher, không phải dữ liệu máy chủ.
