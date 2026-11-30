@@ -2,6 +2,11 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Bàn giao P2 tách rời
+- Bổ sung cảnh thử và ca hồi quy cho HTX, Ao, Chuồng, Bếp và hàng xóm; bốn chỉnh sửa chỉ trong cảnh rời.
+- Lưu bản nháp Cải Cúc/Su Hào và bài đối chiếu vị trí tại ruộng; chưa nghiệm thu ảnh trên thiết bị.
+- [Danh sách và cách chạy lại](archive/VAC-P2-BAN-GIAO-2026-11-30.md).
+
 ## 29/11/2026 · Bản thử P2 Đợt 1
 - Rà riêng vòng lõi: cảnh ruộng, ao, chuồng, NPC, HTX, bếp và lưu cục bộ. Mẫu Godot/VFX chỉ là cảnh rời; không đổi gameplay P1, máy chủ hay dữ liệu phát hành.
 - [Tổng hợp đầy đủ từng lượt](archive/COMPLETED-2026-11-29-P2-LOOP.md) · [Danh sách cảnh thử](../prototypes/vac-p2-godot/README.md).

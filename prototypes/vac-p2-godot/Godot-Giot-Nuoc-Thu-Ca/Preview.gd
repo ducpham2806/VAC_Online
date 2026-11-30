@@ -5,6 +5,7 @@ const FISH := preload("res://fixtures/AQUA_01_1.png")
 const GRASS := preload("res://fixtures/tile_grass_xuan.png")
 const STEP := 1.0/14.0
 const FRAMES := 8
+const STATIC_FRAME := 3
 const CENTERS := [Vector2(228,186),Vector2(513,186)]
 var fixture: Dictionary
 var active := [-1.0,-1.0]
@@ -13,6 +14,7 @@ var seen := {}
 var index := 0
 var headline := "Chưa thu cá. Bấm bước tiếp theo để chạy biên nhận."
 var automatic := true
+var reduced_motion := false
 
 func _ready() -> void:
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
@@ -22,6 +24,12 @@ func _ready() -> void:
 	title.text="VAC ONLINE   /   GIỌT NƯỚC KHI THU CÁ"
 	title.add_theme_font_size_override("font_size",23)
 	add_child(title)
+	var motion := CheckButton.new()
+	motion.text="Giảm chuyển động"
+	motion.position=Vector2(32,78)
+	motion.custom_minimum_size=Vector2(216,38)
+	motion.toggled.connect(_set_reduced_motion)
+	add_child(motion)
 	var controls := ["Bước tiếp theo","Nạp lại ảnh chụp","Đổi hai vị trí"]
 	for i in range(3):
 		var b := Button.new()
@@ -66,8 +74,12 @@ func accept(r: Dictionary) -> bool:
 	active[slot]=0.0
 	queue_redraw()
 	return true
+func _set_reduced_motion(enabled: bool) -> void:
+	reduced_motion=enabled
+	queue_redraw()
 func frame(slot:int) -> int:
 	if active[slot]<0: return -1
+	if reduced_motion: return STATIC_FRAME
 	return mini(FRAMES-1,int(floor(active[slot]/STEP)))
 func tick(delta:float) -> void:
 	for i in range(active.size()):

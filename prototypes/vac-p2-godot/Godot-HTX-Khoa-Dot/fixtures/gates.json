@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "region": "Bắc Bộ",
+  "wave": 1,
+  "states": [
+    {
+      "level": 5,
+      "rows": [
+        {
+          "id": "CROP_N01",
+          "reason": "Chưa đủ cấp",
+          "canPick": false,
+          "canSow": false,
+          "p1": false,
+          "quantity": 0
+        },
+        {
+          "id": "CROP_C01",
+          "reason": "Ngoài miền Bắc Bộ",
+          "canPick": false,
+          "canSow": false,
+          "p1": false,
+          "quantity": 0
+        },
+        {
+          "id": "CROP_13",
+          "reason": "Đợt chưa mở",
+          "canPick": false,
+          "canSow": true,
+          "p1": false,
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "rows": [
+        {
+          "id": "CROP_N01",
+          "reason": "Còn từ mùa Đông",
+          "canPick": true,
+          "canSow": false,
+          "p1": false,
+          "quantity": 0
+        },
+        {
+          "id": "CROP_C01",
+          "reason": "Ngoài miền Bắc Bộ",
+          "canPick": false,
+          "canSow": false,
+          "p1": false,
+          "quantity": 0
+        },
+        {
+          "id": "CROP_13",
+          "reason": "Đợt chưa mở",
+          "canPick": false,
+          "canSow": true,
+          "p1": false,
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "rows": [
+        {
+          "id": "CROP_N01",
+          "reason": "Còn từ mùa Đông",
+          "canPick": true,
+          "canSow": false,
+          "p1": false,
+          "quantity": 99
+        },
+        {
+          "id": "CROP_C01",
+          "reason": "Ngoài miền Bắc Bộ",
+          "canPick": false,
+          "canSow": false,
+          "p1": false,
+          "quantity": 99
+        },
+        {
+          "id": "CROP_13",
+          "reason": "Đợt chưa mở",
+          "canPick": false,
+          "canSow": true,
+          "p1": false,
+          "quantity": 99
+        }
+      ]
+    }
+  ]
+}

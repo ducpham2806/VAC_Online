@@ -1,0 +1,344 @@
+[
+  {
+    "first": 0,
+    "rows": [
+      {
+        "key": "opening",
+        "at": 900000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5,
+            "due": 900000
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5,
+            "due": 900001
+          }
+        ],
+        "before": 0,
+        "after": 0,
+        "targetIds": [],
+        "results": []
+      },
+      {
+        "key": "mixed",
+        "at": 900000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4,
+            "due": 1800000
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5,
+            "due": 900001
+          }
+        ],
+        "before": 0,
+        "after": 1,
+        "targetIds": [
+          "P20_13",
+          "P21_13",
+          "P20_13"
+        ],
+        "results": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "key": "mixed_reload",
+        "at": 900000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4,
+            "due": 1800000
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5,
+            "due": 900001
+          }
+        ],
+        "before": 1,
+        "after": 1,
+        "targetIds": [],
+        "results": []
+      },
+      {
+        "key": "dual",
+        "at": 1800000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 3,
+            "due": 2700000
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4,
+            "due": 2700000
+          }
+        ],
+        "before": 1,
+        "after": 3,
+        "targetIds": [
+          "P21_13",
+          "P20_13",
+          "P21_13"
+        ],
+        "results": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "key": "dual_reload",
+        "at": 1800000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 3,
+            "due": 2700000
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4,
+            "due": 2700000
+          }
+        ],
+        "before": 3,
+        "after": 3,
+        "targetIds": [],
+        "results": []
+      },
+      {
+        "key": "retry",
+        "at": 1800000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 3,
+            "due": 2700000
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4,
+            "due": 2700000
+          }
+        ],
+        "before": 3,
+        "after": 3,
+        "targetIds": [
+          "P20_13",
+          "P21_13"
+        ],
+        "results": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "first": 1,
+    "rows": [
+      {
+        "key": "opening",
+        "at": 900000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5,
+            "due": 900001
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": true,
+            "cycles": 5,
+            "due": 900000
+          }
+        ],
+        "before": 0,
+        "after": 0,
+        "targetIds": [],
+        "results": []
+      },
+      {
+        "key": "mixed",
+        "at": 900000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5,
+            "due": 900001
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4,
+            "due": 1800000
+          }
+        ],
+        "before": 0,
+        "after": 1,
+        "targetIds": [
+          "P21_13",
+          "P20_13",
+          "P21_13"
+        ],
+        "results": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "key": "mixed_reload",
+        "at": 900000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 5,
+            "due": 900001
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4,
+            "due": 1800000
+          }
+        ],
+        "before": 1,
+        "after": 1,
+        "targetIds": [],
+        "results": []
+      },
+      {
+        "key": "dual",
+        "at": 1800000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4,
+            "due": 2700000
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 3,
+            "due": 2700000
+          }
+        ],
+        "before": 1,
+        "after": 3,
+        "targetIds": [
+          "P20_13",
+          "P21_13",
+          "P20_13"
+        ],
+        "results": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "key": "dual_reload",
+        "at": 1800000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4,
+            "due": 2700000
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 3,
+            "due": 2700000
+          }
+        ],
+        "before": 3,
+        "after": 3,
+        "targetIds": [],
+        "results": []
+      },
+      {
+        "key": "retry",
+        "at": 1800000,
+        "board": [
+          {
+            "id": "P20_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 4,
+            "due": 2700000
+          },
+          {
+            "id": "P21_13",
+            "stocked": true,
+            "mature": false,
+            "cycles": 3,
+            "due": 2700000
+          }
+        ],
+        "before": 3,
+        "after": 3,
+        "targetIds": [
+          "P21_13",
+          "P20_13"
+        ],
+        "results": [
+          false,
+          false
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "name": "Mía Tím / Mía Lau",
+  "snapshots": [
+    {
+      "season": "THU",
+      "fresh": true,
+      "replacement": true,
+      "sowSeason": false,
+      "p1": false
+    },
+    {
+      "season": "DONG",
+      "fresh": false,
+      "replacement": false,
+      "sowSeason": false,
+      "p1": false
+    },
+    {
+      "season": "XUAN",
+      "fresh": true,
+      "replacement": true,
+      "sowSeason": true,
+      "p1": false
+    }
+  ],
+  "receipt": {
+    "qty": 3,
+    "before": 2500,
+    "added": 86,
+    "after": 2586
+  }
+}

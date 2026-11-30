@@ -27,5 +27,30 @@ Các cảnh rời này giữ nguyên P1, luật, economy và server. Chúng khô
 | [Godot-Qua-Hang-Xom](Godot-Qua-Hang-Xom/project.godot) | owrm1656 |
 | [Godot-Dau-Phieu-HTX](Godot-Dau-Phieu-HTX/project.godot) | owrm1723 |
 
+## Bổ sung bàn giao 30/11
+
+| Cảnh thử rời | Phạm vi |
+|---|---|
+| [Godot-Ao-Day-Khong-Phai-Da-Vet](Godot-Ao-Day-Khong-Phai-Da-Vet/project.godot) | Fixture P2 tách rời |
+| [Godot-Bep-Nhan-Tiep](Godot-Bep-Nhan-Tiep/project.godot) | Fixture P2 tách rời |
+| [Godot-Bien-Nhan-Ban-Nhanh](Godot-Bien-Nhan-Ban-Nhanh/project.godot) | Fixture P2 tách rời |
+| [Godot-CROP-N01](Godot-CROP-N01/project.godot) | Bản nháp cây, không nhập vào atlas đang dùng |
+| [Godot-Chuyen-Hai-Tim](Godot-Chuyen-Hai-Tim/project.godot) | Fixture P2 tách rời |
+| [Godot-Com-Trang-Hoi-Luc](Godot-Com-Trang-Hoi-Luc/project.godot) | Fixture P2 tách rời |
+| [Godot-Giong-Het-Mua](Godot-Giong-Het-Mua/project.godot) | Fixture P2 tách rời |
+| [Godot-Giot-Tuoi-Mot-Lo](Godot-Giot-Tuoi-Mot-Lo/project.godot) | Fixture P2 tách rời |
+| [Godot-HTX-Cho-Sang-Dong](Godot-HTX-Cho-Sang-Dong/project.godot) | Fixture P2 tách rời |
+| [Godot-HTX-Hai-Moc](Godot-HTX-Hai-Moc/project.godot) | Fixture P2 tách rời |
+| [Godot-HTX-Hai-O-Cung-Han](Godot-HTX-Hai-O-Cung-Han/project.godot) | Fixture P2 tách rời |
+| [Godot-HTX-Khoa-Dot](Godot-HTX-Khoa-Dot/project.godot) | Fixture P2 tách rời |
+| [Godot-HTX-Mia-Het-Mua](Godot-HTX-Mia-Het-Mua/project.godot) | Fixture P2 tách rời |
+| [Godot-HTX-Qua-Mua](Godot-HTX-Qua-Mua/project.godot) | Fixture P2 tách rời |
+| [Godot-HTX-Sau-Bien-Nhan](Godot-HTX-Sau-Bien-Nhan/project.godot) | Fixture P2 tách rời |
+| [Godot-HTX-Tao-Don-Qua-Mua](Godot-HTX-Tao-Don-Qua-Mua/project.godot) | Fixture P2 tách rời |
+| [Godot-Hen-Don-HTX](Godot-Hen-Don-HTX/project.godot) | Fixture P2 tách rời |
+| [Godot-Thu-Trung-Dung-O](Godot-Thu-Trung-Dung-O/project.godot) | Fixture P2 tách rời |
+| [Godot-Thu-Trung-Hai-O](Godot-Thu-Trung-Hai-O/project.godot) | Fixture P2 tách rời |
+| [Godot-Xo-Bun-Cuoi](Godot-Xo-Bun-Cuoi/project.godot) | Fixture P2 tách rời |
+
 ## Chạy kiểm tra Godot cục bộ
 Dùng bản sao của dự án con để cache QA không vào Git. Chạy `godot --headless --path <bản-sao> --editor --import` rồi dùng `--script res://qa/check.gd` hoặc `check_scene.gd` theo tên tệp có sẵn. Với bài kiểm đường dựng ảnh SVG, đặt `VAC_ART_QA_DIR` thành một thư mục tạm ghi được. Với Khung Chuyển Vụ, đặt `VAC_STAGE_JSON` thành đường dẫn tuyệt đối đến `fixtures/ruong-moc-khung.json` trong dự án con. Đây là fixture dispatcher, không phải dữ liệu máy chủ.

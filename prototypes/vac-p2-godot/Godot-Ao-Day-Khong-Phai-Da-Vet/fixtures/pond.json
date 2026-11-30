@@ -1,0 +1,110 @@
+[
+  {
+    "tileId": "P25_8",
+    "capacity": 10,
+    "actions": [
+      {
+        "id": "nearly",
+        "accepted": null,
+        "mud": 9,
+        "buckets": 0,
+        "energy": 50,
+        "dredges": 0
+      },
+      {
+        "id": "filled",
+        "accepted": true,
+        "mud": 10,
+        "buckets": 0,
+        "energy": 50,
+        "dredges": 0
+      },
+      {
+        "id": "denied",
+        "accepted": false,
+        "mud": 10,
+        "buckets": 0,
+        "energy": 2,
+        "dredges": 0
+      },
+      {
+        "id": "dredged",
+        "accepted": true,
+        "mud": 0,
+        "buckets": 3,
+        "energy": 0,
+        "dredges": 1
+      },
+      {
+        "id": "duplicate",
+        "accepted": false,
+        "mud": 0,
+        "buckets": 3,
+        "energy": 0,
+        "dredges": 1
+      },
+      {
+        "id": "reloaded",
+        "accepted": null,
+        "mud": 0,
+        "buckets": 3,
+        "energy": 0,
+        "dredges": 1
+      }
+    ]
+  },
+  {
+    "tileId": "P27_8",
+    "capacity": 10,
+    "actions": [
+      {
+        "id": "nearly",
+        "accepted": null,
+        "mud": 9,
+        "buckets": 0,
+        "energy": 50,
+        "dredges": 0
+      },
+      {
+        "id": "filled",
+        "accepted": true,
+        "mud": 10,
+        "buckets": 0,
+        "energy": 50,
+        "dredges": 0
+      },
+      {
+        "id": "denied",
+        "accepted": false,
+        "mud": 10,
+        "buckets": 0,
+        "energy": 2,
+        "dredges": 0
+      },
+      {
+        "id": "dredged",
+        "accepted": true,
+        "mud": 0,
+        "buckets": 3,
+        "energy": 0,
+        "dredges": 1
+      },
+      {
+        "id": "duplicate",
+        "accepted": false,
+        "mud": 0,
+        "buckets": 3,
+        "energy": 0,
+        "dredges": 1
+      },
+      {
+        "id": "reloaded",
+        "accepted": null,
+        "mud": 0,
+        "buckets": 3,
+        "energy": 0,
+        "dredges": 1
+      }
+    ]
+  }
+]

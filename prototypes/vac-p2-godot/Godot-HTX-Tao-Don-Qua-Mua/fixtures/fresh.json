@@ -1,0 +1,46 @@
+[
+  {
+    "id": "CROP_03",
+    "name": "Ngô (Bắp) Nếp",
+    "steps": [
+      {
+        "label": "Làm mới chỗ trống",
+        "stock": 0,
+        "sowable": false,
+        "p1": false,
+        "needed": 3,
+        "eligible": true
+      },
+      {
+        "label": "So đơn thay sau giao",
+        "stock": 0,
+        "sowable": false,
+        "p1": false,
+        "needed": 3,
+        "eligible": true
+      }
+    ]
+  },
+  {
+    "id": "CROP_04",
+    "name": "Hành Lá & Rau Mùi",
+    "steps": [
+      {
+        "label": "Làm mới chỗ trống",
+        "stock": 0,
+        "sowable": false,
+        "p1": false,
+        "needed": 3,
+        "eligible": true
+      },
+      {
+        "label": "So đơn thay sau giao",
+        "stock": 0,
+        "sowable": false,
+        "p1": false,
+        "needed": 3,
+        "eligible": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,520 @@
+[
+  {
+    "first": 0,
+    "second": 2,
+    "rows": [
+      {
+        "label": "open",
+        "at": 0,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 3,
+            "item": "CROP_01",
+            "due": 0
+          }
+        ]
+      },
+      {
+        "label": "skip_first",
+        "at": 0,
+        "action": "SKIP_ORDER",
+        "ok": true,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 600000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 3,
+            "item": "CROP_01",
+            "due": 0
+          }
+        ]
+      },
+      {
+        "label": "skip_second",
+        "at": 73000,
+        "action": "SKIP_ORDER",
+        "ok": true,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 600000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          }
+        ]
+      },
+      {
+        "label": "load_early",
+        "at": 599999,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 600000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          }
+        ]
+      },
+      {
+        "label": "try_early",
+        "at": 599999,
+        "action": "REFRESH_ORDERS",
+        "ok": false,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 600000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          }
+        ]
+      },
+      {
+        "label": "only_clock_due_1",
+        "at": 600000,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 600000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          }
+        ]
+      },
+      {
+        "label": "fill_first",
+        "at": 600000,
+        "action": "REFRESH_ORDERS",
+        "ok": true,
+        "board": [
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          }
+        ]
+      },
+      {
+        "label": "wait_second",
+        "at": 672999,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          }
+        ]
+      },
+      {
+        "label": "only_clock_due_2",
+        "at": 673000,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          }
+        ]
+      },
+      {
+        "label": "fill_second",
+        "at": 673000,
+        "action": "REFRESH_ORDERS",
+        "ok": true,
+        "board": [
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 5,
+            "item": "CROP_01",
+            "due": 0
+          }
+        ]
+      },
+      {
+        "label": "load_final",
+        "at": 673001,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 5,
+            "item": "CROP_01",
+            "due": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "first": 2,
+    "second": 0,
+    "rows": [
+      {
+        "label": "open",
+        "at": 0,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 3,
+            "item": "CROP_01",
+            "due": 0
+          }
+        ]
+      },
+      {
+        "label": "skip_first",
+        "at": 0,
+        "action": "SKIP_ORDER",
+        "ok": true,
+        "board": [
+          {
+            "id": 1,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 600000
+          }
+        ]
+      },
+      {
+        "label": "skip_second",
+        "at": 73000,
+        "action": "SKIP_ORDER",
+        "ok": true,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 600000
+          }
+        ]
+      },
+      {
+        "label": "load_early",
+        "at": 599999,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 600000
+          }
+        ]
+      },
+      {
+        "label": "try_early",
+        "at": 599999,
+        "action": "REFRESH_ORDERS",
+        "ok": false,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 600000
+          }
+        ]
+      },
+      {
+        "label": "only_clock_due_1",
+        "at": 600000,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": null,
+            "item": null,
+            "due": 600000
+          }
+        ]
+      },
+      {
+        "label": "fill_first",
+        "at": 600000,
+        "action": "REFRESH_ORDERS",
+        "ok": true,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "due": 0
+          }
+        ]
+      },
+      {
+        "label": "wait_second",
+        "at": 672999,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "due": 0
+          }
+        ]
+      },
+      {
+        "label": "only_clock_due_2",
+        "at": 673000,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": null,
+            "item": null,
+            "due": 673000
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "due": 0
+          }
+        ]
+      },
+      {
+        "label": "fill_second",
+        "at": 673000,
+        "action": "REFRESH_ORDERS",
+        "ok": true,
+        "board": [
+          {
+            "id": 5,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "due": 0
+          }
+        ]
+      },
+      {
+        "label": "load_final",
+        "at": 673001,
+        "action": "CLOCK",
+        "ok": null,
+        "board": [
+          {
+            "id": 5,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 2,
+            "item": "CROP_01",
+            "due": 0
+          },
+          {
+            "id": 4,
+            "item": "CROP_01",
+            "due": 0
+          }
+        ]
+      }
+    ]
+  }
+]
