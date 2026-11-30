@@ -1,5 +1,10 @@
-extends "res://Preview.gd"
+extends "./Preview.gd"
 
+var board_path := "/board"
+var deliver_path := "/deliver"
+var port_setting := "VAC_P2_HTX_PORT"
+var default_port := "8799"
+var board_snapshot: Dictionary = {}
 var delivery_buttons: Array[Button] = []
 var board_button: Button
 var request := HTTPRequest.new()
@@ -45,19 +50,19 @@ func _toggle_board() -> void:
 		_open_board()
 
 func _open_board() -> void:
-	_send("/board")
+	_send(board_path)
 
 func _deliver(slot: int) -> void:
 	if busy or not board_open or current.board[slot] == null:
 		return
-	_send("/deliver", {"slot": slot, "id": current.board[slot].id})
+	_send(deliver_path, {"slot": slot, "id": current.board[slot].id})
 
 func _send(path: String, payload: Dictionary = {}) -> void:
 	busy = true
 	_update_buttons()
 	caption.text = "Đang đọc bảng HTX…" if payload.is_empty() else "Đang giao phiếu…"
-	var port := OS.get_environment("VAC_P2_HTX_PORT")
-	var url := "http://127.0.0.1:%s%s" % [port if not port.is_empty() else "8799", path]
+	var port := OS.get_environment(port_setting)
+	var url := "http://127.0.0.1:%s%s" % [port if not port.is_empty() else default_port, path]
 	var error := request.request(url) if payload.is_empty() else request.request(
 		url, ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(payload))
 	if error != OK:
@@ -79,6 +84,7 @@ func _received(result: int, status: int, _headers: PackedStringArray, body: Pack
 	if not rows is Array or rows.size() != delivery_buttons.size():
 		_failed()
 		return
+	board_snapshot = snapshot
 	var accepted: bool = snapshot.get("ok", false)
 	var slot := int(snapshot.get("slot", -1))
 	var old_order: Variant = snapshot.get("from")
@@ -97,14 +103,17 @@ func _received(result: int, status: int, _headers: PackedStringArray, body: Pack
 		receipt_line.text = ""
 	wallet = int(snapshot.wallet)
 	rice_stock = int(snapshot.rice)
-	var stock := "Kho: %d lúa · %d rau muống · %d vàng" % [rice_stock, snapshot.greens, wallet]
-	caption.text = stock if accepted or not snapshot.has("message") else str(snapshot.message).strip_edges()
-	if not accepted and snapshot.has("message"):
-		receipt_line.text = stock
+	_show_status(snapshot, accepted)
 	busy = false
 	board_open = true
 	_update_buttons()
 	queue_redraw()
+
+func _show_status(snapshot: Dictionary, accepted: bool) -> void:
+	var stock := "Kho: %d lúa · %d rau muống · %d vàng" % [rice_stock, snapshot.greens, wallet]
+	caption.text = stock if accepted or not snapshot.has("message") else str(snapshot.message).strip_edges()
+	if not accepted and snapshot.has("message"):
+		receipt_line.text = stock
 
 func _update_buttons() -> void:
 	board_button.disabled = busy

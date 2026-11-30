@@ -1,0 +1,214 @@
+extends CanvasLayer
+
+signal dismissed
+
+const PAPER := Color("#fff0d1")
+const INK := Color("#513321")
+var request := HTTPRequest.new()
+var summary: Label
+var feedback: Label
+var group_select: OptionButton
+var job_select: OptionButton
+var mixes: HBoxContainer
+var choices: Array[OptionButton] = []
+var detail: Label
+var run: Button
+var close: Button
+var retry: Button
+var pending_confirm := ""
+var snapshot: Dictionary = {}
+var last_ok := false
+var busy := false
+
+func _ready() -> void:
+	var shade := ColorRect.new()
+	shade.color = Color(0.20, 0.13, 0.08, 0.60)
+	add_child(shade)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var center := CenterContainer.new()
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size.x = 648
+	panel.add_theme_stylebox_override("panel", _fill(PAPER, 14, 15))
+	center.add_child(panel)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 6)
+	panel.add_child(body)
+	body.add_child(_label("Việc nông trại", 22))
+	summary = _label("", 15)
+	body.add_child(summary)
+	group_select = OptionButton.new()
+	_style(group_select, false)
+	group_select.item_selected.connect(func(_index: int) -> void: _update_jobs())
+	body.add_child(group_select)
+	job_select = OptionButton.new()
+	_style(job_select, false)
+	job_select.fit_to_longest_item = false
+	job_select.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	job_select.item_selected.connect(func(_index: int) -> void: _show_job())
+	body.add_child(job_select)
+	mixes = HBoxContainer.new()
+	body.add_child(mixes)
+	detail = _label("", 14)
+	body.add_child(detail)
+	feedback = _label("", 14)
+	body.add_child(feedback)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_END
+	actions.add_theme_constant_override("separation", 7)
+	body.add_child(actions)
+	retry = _button("Thử lại", func() -> void: _send({}), false)
+	run = _button("Thực hiện", _execute)
+	close = _button("Đóng", func() -> void: dismissed.emit(), false)
+	for control in [retry, run, close]:
+		actions.add_child(control)
+	retry.hide()
+	close.grab_focus()
+	request.timeout = 4.0
+	request.request_completed.connect(_receive)
+	add_child(request)
+	_send({})
+
+func _build_mix_slots(count: int) -> void:
+	for _position in count:
+		var choice := OptionButton.new()
+		_style(choice, false)
+		choice.fit_to_longest_item = false
+		choice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		choices.append(choice)
+		mixes.add_child(choice)
+
+func _label(caption: String, points: int) -> Label:
+	var control := Label.new()
+	control.text = caption
+	control.add_theme_color_override("font_color", INK)
+	control.add_theme_font_size_override("font_size", points)
+	control.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return control
+
+func _fill(tint: Color, radius: int, padding: float) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = tint
+	style.set_corner_radius_all(radius)
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		style.set_content_margin(side, padding)
+	return style
+
+func _style(control: BaseButton, primary: bool) -> void:
+	var tint := Color("#794a32") if primary else Color("#e9d3ae")
+	for key in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+		control.add_theme_color_override(key, PAPER if primary else INK)
+	control.add_theme_stylebox_override("normal", _fill(tint, 8, 8))
+	control.add_theme_stylebox_override("hover", _fill(tint.lightened(0.08), 8, 8))
+	control.add_theme_stylebox_override("pressed", _fill(tint.darkened(0.08), 8, 8))
+	control.custom_minimum_size.y = 44
+
+func _button(title: String, action: Callable, primary := true) -> Button:
+	var control := Button.new()
+	control.text = title
+	control.pressed.connect(action)
+	_style(control, primary)
+	return control
+
+func _send(payload: Dictionary) -> void:
+	if busy:
+		return
+	busy = true
+	last_ok = false
+	retry.hide()
+	feedback.text = "Đang gửi thao tác…"
+	_controls()
+	var port := OS.get_environment("VAC_P2_EGGS_PORT")
+	var url := "http://127.0.0.1:%s/work" % (port if not port.is_empty() else "8800")
+	var error := request.request(url) if payload.is_empty() else request.request(
+		url + "/run", ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(payload))
+	if error != OK:
+		_failed()
+
+func _receive(result: int, code: int, _headers: PackedStringArray, content: PackedByteArray) -> void:
+	var decoded := JSON.new()
+	if result != HTTPRequest.RESULT_SUCCESS or code != 200 or decoded.parse(content.get_string_from_utf8()) != OK or not decoded.data is Dictionary:
+		_failed()
+		return
+	var previous := maxi(0, group_select.selected)
+	snapshot = decoded.data
+	if choices.is_empty():
+		_build_mix_slots(int(snapshot.potMax))
+	busy = false
+	last_ok = snapshot.get("ok", false)
+	feedback.text = snapshot.get("message", "")
+	feedback.visible = not feedback.text.is_empty()
+	summary.text = "%d ô ruộng · %d vàng · %d thể lực · Gỗ %d · Đá %d · Bùn %d" % [
+		snapshot.fields, snapshot.gold, snapshot.stamina, snapshot.wood, snapshot.stone, snapshot.mud,
+	]
+	group_select.clear()
+	for group in snapshot.groups:
+		group_select.add_item(group.name)
+	group_select.select(previous)
+	_update_jobs()
+
+func _failed() -> void:
+	busy = false
+	snapshot.clear()
+	retry.show()
+	feedback.show()
+	feedback.text = "Chưa đọc được việc nông trại."
+	_controls()
+
+func _update_jobs() -> void:
+	job_select.clear()
+	for job in snapshot.groups[group_select.selected].jobs:
+		job_select.add_item(job.label)
+		job_select.set_item_metadata(job_select.item_count - 1, job)
+	if job_select.item_count > 0:
+		job_select.select(0)
+	_show_job()
+
+func _show_job() -> void:
+	var job := selected_job()
+	pending_confirm = ""
+	run.text = "Thực hiện"
+	detail.text = str(job.get("confirm", ""))
+	mixes.visible = job.get("pot", false)
+	if mixes.visible:
+		detail.text = "Canh Cải đã có trong sổ tay." if snapshot.potKnown else "Chọn các nguyên liệu đang có để thử."
+		for choice in choices:
+			choice.clear()
+			choice.add_item("Để trống")
+			for ingredient in snapshot.ingredients:
+				choice.add_item("%s (%d)" % [ingredient.name, int(ingredient.have)])
+				choice.set_item_metadata(choice.item_count - 1, ingredient.id)
+			choice.select(0)
+	detail.visible = not detail.text.is_empty()
+	_controls()
+
+func _controls() -> void:
+	var inactive := snapshot.is_empty() or busy
+	group_select.disabled = inactive
+	job_select.disabled = inactive or job_select.item_count == 0
+	run.disabled = job_select.disabled
+	close.disabled = busy
+	for choice in choices:
+		choice.disabled = inactive
+
+func selected_job() -> Dictionary:
+	return {} if job_select.selected < 0 else job_select.get_selected_metadata()
+
+func _execute() -> void:
+	var job := selected_job()
+	if busy or job.is_empty():
+		return
+	if job.get("confirm") != null and pending_confirm != job.id:
+		pending_confirm = job.id
+		run.text = "Xác nhận"
+		return
+	var selected: Array[String] = []
+	if job.get("pot", false):
+		for choice in choices:
+			if choice.selected > 0:
+				selected.append(str(choice.get_selected_metadata()))
+	feedback.show()
+	_send({"id": job.id, "ingredients": selected, "confirmed": pending_confirm == job.id})

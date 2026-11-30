@@ -29,3 +29,65 @@
 - CSV `04` → `data/catalog.csv`; key art → `art/key_art/`. `VIEC_CAN_LAM.md` rút gọn (bản cũ ở `docs/archive/`). Cập nhật agent/skill/rule `vac-*`, AGENTS, README, chú thích code.
 - Bằng chứng: typecheck, 178 test, build, check:docs PASS. Không đổi luật code, DB hay số kinh tế.
 - Giới hạn: các mục "(đề xuất)" và các câu chờ PO (PO duyệt hết ngày 10/11, nay là QD-18…33); code vẫn theo thiết kế cũ (KY-90).
+
+## P1-1…3 · Nền bản thử đi bộ · 10/11/2026 — DONE (chưa có người chơi thử)
+- Atlas `slice` từ ảnh PO tạo (QD-80, QD-82), audit đạt.
+- Engine luật dùng chung ở `src/engine/applyActions.ts` (ADR-001).
+- `?p1`: scene điền trang Bắc Bộ, nhân vật đi 4 hướng bằng joystick nổi hoặc chạm-đi-tới (A*), kéo xem bản đồ (UI-20). Ảnh `docs/screenshots/p1-3-*.png`.
+- Chưa: thao tác ô, HUD, lưu, server (P1-4…8).
+
+## P1-4…5 · Chạm ô, làm cả loạt, HUD lai · 10/11/2026 — DONE (chưa có người chơi thử)
+- Vòng gieo → tưới → gặt → bán HTX chạy được trong `?p1`, mọi thay đổi qua engine dùng chung.
+- Chạm ô xa: nhân vật đi tới rồi làm; kéo trên ruộng: làm cả loạt ≤ 12 ô (KT-16); nút hành động dùng công cụ tự chọn (GP-02).
+- HUD theo wireframe P0-5, mọi nút ≥ 44 px ở 1280×720 và 844×390. Ảnh: `docs/screenshots/p1-4-*`, `p1-5-*`.
+- Chưa: lưu, server, chuồng/ao/khai hoang (thẻ sau).
+
+## P1-6…7 · Mùa trên bản đồ, lưu cục bộ · 10/11/2026 — DONE (chưa có người chơi thử)
+- 4 mùa trên bản đồ (cỏ, ao, tán cây) theo AR-11, công tắc đổi mùa trong ⚙️ cho người chơi thử.
+- Tiến trình bản thử lưu trên máy, có phiên bản và kiểm bản hỏng; tải lại trang không mất.
+- Ảnh: `docs/screenshots/p1-6-*`.
+
+## P1-10 · Điền trang: dọn, sửa, khai hoang · 10/11/2026 — DONE (chưa có người chơi thử)
+- Dọn đá / gốc cây (tốn ⚡) lấy Gỗ, Đá; sửa Giếng, Chuồng gà, Nhà (vàng + vật liệu, hỏi lại trước khi trừ) theo QD-83, KT-18.
+- Giếng chưa sửa thì mỗi lượt kéo chỉ tưới 1 ô; sửa xong tưới cả loạt. Khai hoang theo vùng `500 × 1,25^k` (KT-15), vùng 1 +8 ô, vùng 2 +14 ô.
+- Bản đồ đổi hình theo trạng thái; hình đổ nát vẫn là hình tạm. Ảnh: `docs/screenshots/p1-10-*`.
+- Chưa: SQL/server (P1-8), mốc thưởng Phong Thủy, art thật.
+
+## P1-11 · NPC có tim, Chương 1, hướng dẫn · 10/11/2026 — DONE (chưa có người chơi thử)
+- Cảnh mở đầu (TG-40): Bác Bảy trao tráp, Bá Kiến ép bán đất, người chơi chọn tình nghĩa / thực dụng.
+- 2 NPC có tim (Bác Bảy, Cô Giáo Hương): nói chuyện, tặng quà mỗi ngày, mốc 2 tim có cảnh ngắn (KT-19).
+- Sổ Gia Phả Chương 1: tưới + gặt lúa + sửa Nhà → nhận 600🪙 + 15💎 + 100 XP + thưởng nhánh.
+- Hướng dẫn 8 bước của Bác Bảy có mũi tên trên bản đồ; kiểm tự động: người mới đi hết không kẹt ở 2 cỡ màn.
+- Chưa: art NPC thật (Cô Hương mượn hình nông dân nữ), cảnh tim 4–10, server. Ảnh: `docs/screenshots/p1-11-*`.
+
+## P1-9 · Bộ 8 loài, chỗ nuôi, Bếp Củi, đơn HTX · 11/11/2026 — DONE (chưa có người chơi thử)
+- 8 loài Đợt 1 hai mùa Xuân + Thu (QD-86): 5 cây, gà, vịt, cá rô; cấp mở riêng bản thử (KT-21).
+- 9 chỗ nuôi trên bản đồ: 4 gà (mở khi sửa Chuồng), 2 vịt mép ao, 3 cá; thả/thu bằng chạm, chưa có cho ăn.
+- Bếp Củi là hạng mục thứ 4: nấu Cơm Trắng, tìm Canh Cải Cá Rô ở Nồi Đất, ăn món hồi ⚡ (QD-87).
+- Bảng đơn HTX 3 đơn, thưởng vàng + XP ×1,2–1,5, bỏ đơn chờ 10 phút (KT-14).
+- Ảnh thật của PO cho 4 cây, vịt, Bếp, 2 món. Kiểm: `tools/qa/p1-9-smoke.cjs` 2 cỡ. Ảnh: `docs/screenshots/p1-9-*`.
+
+## P1-8 · Lưu online bản thử · 11/11/2026 — DONE (đã áp DB thật, đã triển khai; chưa có người chơi thử)
+- DB VAC: `farm_states` + `ledger` + `_commit_farm_state` (ADR-002) và `playtest_events` (migration `0016`, chỉ thêm).
+- Edge Function `apply-actions` chạy đúng luật `src/engine` (ADR-001); giờ, số ngẫu nhiên, kết quả do server quyết.
+- Người chơi đăng nhập ẩn danh; thao tác hiện ngay, gửi lô, server thắng khi lệch; mất mạng giữ hàng chờ.
+- Đo: xử lý trên server p95 11 ms (function chạy cùng vùng DB `ap-southeast-1`).
+- Kiểm: test SQL, chạy cục bộ Postgres + Deno, kịch bản online thật `tools/qa/p1-8-online-smoke.cjs`.
+
+## Rà soát dự án và bộ công cụ agent · 11/11/2026 · c58623e
+- Rà thiết kế, hai luồng MVP và P1, dữ liệu, migration, pipeline ảnh, kiểm thử và cấu hình agent.
+- Đọc các định nghĩa VAC; lập bản đồ 10 nhóm skill và 3 tầng vai trò của Game Studio theo chỉ mục ghim.
+- Đối chiếu kiến trúc bằng Graphify và mã nguồn. Build và check:docs qua tại checkout cục bộ.
+- Kiểm thử đầy đủ còn vướng thành phần môi trường, chi tiết trong WORKLOG. P1-12 tiếp tục theo LT-13.
+
+## Mẫu VFX tưới P1 · 11/11/2026 · codex/p1-vfx-tuoi
+- Giọt nước theo AR-31 chạy từ sự kiện đã tưới thành công trên `?p1`.
+- Đã kiểm đúng ô, kết thúc tự dọn, không phát lại khi chạm ô đã tưới.
+- Typecheck, 303 test, build, check:docs và Chrome 2 cỡ PASS.
+- Chờ PO xem mẫu trên nhánh riêng. Bước tiếp của playtest vẫn ở LT-13.
+
+## Hoạt ảnh nông trại P1 · 11/11/2026 · codex/p1-hoat-anh-nong-trai
+- Gieo, tưới, gặt có tư thế công cụ và hiệu ứng theo AR-30, AR-31.
+- Dùng lại sprite P1. Gà, vịt, cá lệch nhịp và mặt ao có gợn.
+- Kiểm build, 303 test, Chrome 2 cỡ, P1-9 và hướng dẫn tới Chương 1.
+- Chờ PO duyệt nhánh. P1-12 tiếp tục theo LT-13.

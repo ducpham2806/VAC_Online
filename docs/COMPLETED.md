@@ -2,6 +2,96 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Gói nghiệm thu map P2
+- QD-41. Bảng Việc ở map gọi các luật hiện có trong cùng hồ sơ.
+- Nối gieo, tưới, thả giống, vét/bón bùn, dọn, sửa và khai hoang.
+- Nối bán, bỏ và xin phiếu HTX. Nồi Đất mở công thức Canh.
+- Nối chào, tặng quà và nhận Gia Phả chương 1.
+- PO nghiệm thu và duyệt merge (QD-42). [Phiếu nghiệm thu tổng hợp](qa/P2-GOI-MAP-2026-11-30.md).
+
+## 30/11/2026 · Ăn Cơm Trắng từ Kho P2
+- Nấu và nhận cơm từ Bếp, mở Kho để ăn.
+- Engine giới hạn mức hồi và chỉ trừ một phần khi thành công.
+- Đầy thể lực giữ nguyên phần cơm, Kho hiện phản hồi của engine.
+- Đóng rồi mở Kho đọc lại số dư và mức thể lực, không phát lại biên nhận.
+- [Phiếu nghiệm thu](qa/P2-AN-COM-2026-11-30.md).
+
+## 30/11/2026 · Bếp Củi nấu Cơm Trắng trên map P2
+- Mở Bếp từ dock hoặc công trình trên bản đồ.
+- Dùng lúa đã thu từ Vườn, trừ nguyên liệu theo công thức hiện có.
+- Quay về map rồi vào lại giữ nguyên mẻ nấu và mốc nhận.
+- Nhận đúng mốc đưa Cơm Trắng vào Kho chung.
+- [Phiếu nghiệm thu](qa/P2-BEP-CUI-2026-11-30.md).
+
+## 30/11/2026 · Bảng Kho trên map P2
+- Bấm Kho trên map để xem lúa, cá, trứng và vàng.
+- Số dư đọc từ cùng hồ sơ với Vườn–Ao–Chuồng và HTX.
+- Mở lại thấy lượng hàng đã tăng khi thu hoặc đã trừ khi giao.
+- Mất kết nối hiện trạng thái lỗi và nút thử lại.
+- [Phiếu nghiệm thu](qa/P2-KHO-MAP-2026-11-30.md).
+
+## 30/11/2026 · HTX dùng chung kho trên map P2
+- Mở bảng qua nút HTX hoặc bấm quầy trên map.
+- Phiếu đọc lúa, cá và trứng từ kho của ba khu thu hoạch.
+- Engine xử lý thiếu hàng, trừ kho, trả vàng và XP, cấp phiếu thay.
+- Về map rồi vào lại đọc đúng bảng và số dư, không lặp dấu.
+- [Phiếu nghiệm thu](qa/P2-HTX-MAP-2026-11-30.md).
+
+## 30/11/2026 · Nối thu hoạch lúa vào khu Vườn P2
+- Mở Vườn từ nút HUD hoặc bấm ruộng trên map vuông.
+- Hai ô ruộng gọi engine qua dispatcher dùng chung với Ao và Chuồng.
+- Thu sớm không có dấu. Thu đúng ô hiện lượng lúa và chuyển ô thành đất trống.
+- Về map rồi vào lại giữ kho và trạng thái hai ô trong cùng phiên chạy.
+- Godot đạt 25/25 mỗi cỡ 1280×720 và 844×390. [Phiếu nghiệm thu](qa/P2-THU-LUA-2026-11-30.md).
+
+## 30/11/2026 · Nối luồng thu Cá Rô Đồng vào khu Ao P2
+- Mở khu Ao qua nút hoặc bấm mặt ao trên map vuông.
+- Nối đúng mã ô tới engine qua dispatcher dùng chung với Chuồng.
+- Thu sớm yên lặng. Thu đúng ô hiện lượng cá vào kho và cập nhật bùn, lệch lứa theo từng ô.
+- Về map rồi vào lại giữ lịch, kho và bùn trong phiên chạy.
+- Godot 26/26 ở 1280×720 và 844×390. PO nghiệm thu Ao theo QD-37. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md).
+
+## 30/11/2026 · Map vuông nối Chuồng P2
+- QD-35. Map vuông, tông ấm, camera trực giao hơi chéo.
+- Vào chuồng qua nút hoặc bấm công trình. Nút về khôi phục bản đồ.
+- Thu đúng ô, mở lại giữ kho và lịch từ dispatcher cục bộ.
+- Godot kiểm 24/24 ở 1280×720 và 844×390, ảnh ở phiếu.
+- PO nghiệm thu map vuông và Chuồng theo QD-36. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md).
+
+## 30/11/2026 · Vườn–Ao–Chuồng P2 tăng chi tiết
+- Áp mức chi tiết được duyệt theo QD-34 sang cảnh mẫu P2.
+- Tạo chi tiết bông lúa, sen, bờ ao, Gà Ri và mái ngói.
+- Đếm 28.332 tam giác, gấp 2,98 lần bản đối chiếu.
+- Godot kiểm vùng Vườn, Ao, Chuồng và chụp ở hai cỡ.
+- Chờ nghiệm thu cảnh riêng. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md).
+
+## 30/11/2026 · Mẫu chuồng Gà Ri tăng chi tiết
+- Thử tăng đa giác trên nhánh riêng theo yêu cầu PO.
+- Thêm hình cánh, đuôi, vành tổ và chi tiết tán cây, mép nền.
+- Đếm 14.292 tam giác, gấp 3,07 lần bản đối chiếu.
+- Godot 49/49 mỗi cỡ 1280×720 và 844×390.
+- Chờ PO chọn mức chi tiết. [Ảnh so sánh](../prototypes/vac-p2-godot/README.md#thu-trứng-gà-ri-trên-p2-cục-bộ).
+
+## 30/11/2026 · Low-poly cho chuồng Gà Ri P2
+- Nối cảnh 3D vào luồng thu trứng hai ô trên dispatcher cục bộ.
+- Dùng bảng màu ấm và camera isometric hơi chéo theo QD-99.
+- Gà và trứng trong tổ bám trạng thái từng ô. Dấu thu bám tổ theo biên nhận.
+- [Cách chạy và kiểm](../prototypes/vac-p2-godot/README.md#thu-trứng-gà-ri-trên-p2-cục-bộ).
+- Godot đạt 49/49 ở mỗi cỡ 1280×720 và 844×390. Chờ PO nghiệm thu.
+
+## 30/11/2026 · Mẫu đồ họa low-poly
+- Chốt hướng theo QD-98 và AR-01, ghi phạm vi chuyển đổi theo AR-60.
+- Dựng concept Vườn–Ao–Chuồng và cảnh 3D chạy cục bộ với góc isometric trực giao hơi chéo.
+- HUD đổi nhãn và dấu trên cảnh. Kiểm và chụp 1280×720, 844×390.
+- [Cách chạy và ảnh](../prototypes/vac-low-poly/README.md).
+- Chờ nghiệm thu hình ảnh. Việc chuyển asset và kết nối client vẫn ở AR-60.
+
+## 30/11/2026 · Thu trứng hai ô P2 cục bộ
+- Nút Thu trứng gọi engine dùng chung.
+- Thu sớm không có dấu. Thu đúng ô cộng một trứng.
+- Mở lại giữ kho và lịch từng ô. Godot đạt 39/39 mỗi cỡ.
+- [Cách chạy và kiểm](../prototypes/vac-p2-godot/README.md#thu-trứng-gà-ri-trên-p2-cục-bộ). Chưa merge.
+
 ## 30/11/2026 · Giao phiếu HTX P2 cục bộ
 - Nút giao gọi engine dùng chung trên hồ sơ thử.
 - Phiếu thành công có một dấu, từ chối không có dấu.
@@ -64,65 +154,3 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Đề xuất giữ Phaser 3. Kết quả và căn cứ ở WORKLOG.
 - Ghi nhận cần kiểm điểm vào PWA khi phát hành P1 theo LT-13.
 - Chờ PO chọn bước triển khai. Đây là tư vấn kỹ thuật cho lộ trình hiện tại.
-
-## Hoạt ảnh nông trại P1 · 11/11/2026 · codex/p1-hoat-anh-nong-trai
-- Gieo, tưới, gặt có tư thế công cụ và hiệu ứng theo AR-30, AR-31.
-- Dùng lại sprite P1. Gà, vịt, cá lệch nhịp và mặt ao có gợn.
-- Kiểm build, 303 test, Chrome 2 cỡ, P1-9 và hướng dẫn tới Chương 1.
-- Chờ PO duyệt nhánh. P1-12 tiếp tục theo LT-13.
-
-## Mẫu VFX tưới P1 · 11/11/2026 · codex/p1-vfx-tuoi
-- Giọt nước theo AR-31 chạy từ sự kiện đã tưới thành công trên `?p1`.
-- Đã kiểm đúng ô, kết thúc tự dọn, không phát lại khi chạm ô đã tưới.
-- Typecheck, 303 test, build, check:docs và Chrome 2 cỡ PASS.
-- Chờ PO xem mẫu trên nhánh riêng. Bước tiếp của playtest vẫn ở LT-13.
-
-## Rà soát dự án và bộ công cụ agent · 11/11/2026 · c58623e
-- Rà thiết kế, hai luồng MVP và P1, dữ liệu, migration, pipeline ảnh, kiểm thử và cấu hình agent.
-- Đọc các định nghĩa VAC; lập bản đồ 10 nhóm skill và 3 tầng vai trò của Game Studio theo chỉ mục ghim.
-- Đối chiếu kiến trúc bằng Graphify và mã nguồn. Build và check:docs qua tại checkout cục bộ.
-- Kiểm thử đầy đủ còn vướng thành phần môi trường, chi tiết trong WORKLOG. P1-12 tiếp tục theo LT-13.
-
-## P1-8 · Lưu online bản thử · 11/11/2026 — DONE (đã áp DB thật, đã triển khai; chưa có người chơi thử)
-- DB VAC: `farm_states` + `ledger` + `_commit_farm_state` (ADR-002) và `playtest_events` (migration `0016`, chỉ thêm).
-- Edge Function `apply-actions` chạy đúng luật `src/engine` (ADR-001); giờ, số ngẫu nhiên, kết quả do server quyết.
-- Người chơi đăng nhập ẩn danh; thao tác hiện ngay, gửi lô, server thắng khi lệch; mất mạng giữ hàng chờ.
-- Đo: xử lý trên server p95 11 ms (function chạy cùng vùng DB `ap-southeast-1`).
-- Kiểm: test SQL, chạy cục bộ Postgres + Deno, kịch bản online thật `tools/qa/p1-8-online-smoke.cjs`.
-
-## P1-9 · Bộ 8 loài, chỗ nuôi, Bếp Củi, đơn HTX · 11/11/2026 — DONE (chưa có người chơi thử)
-- 8 loài Đợt 1 hai mùa Xuân + Thu (QD-86): 5 cây, gà, vịt, cá rô; cấp mở riêng bản thử (KT-21).
-- 9 chỗ nuôi trên bản đồ: 4 gà (mở khi sửa Chuồng), 2 vịt mép ao, 3 cá; thả/thu bằng chạm, chưa có cho ăn.
-- Bếp Củi là hạng mục thứ 4: nấu Cơm Trắng, tìm Canh Cải Cá Rô ở Nồi Đất, ăn món hồi ⚡ (QD-87).
-- Bảng đơn HTX 3 đơn, thưởng vàng + XP ×1,2–1,5, bỏ đơn chờ 10 phút (KT-14).
-- Ảnh thật của PO cho 4 cây, vịt, Bếp, 2 món. Kiểm: `tools/qa/p1-9-smoke.cjs` 2 cỡ. Ảnh: `docs/screenshots/p1-9-*`.
-
-## P1-11 · NPC có tim, Chương 1, hướng dẫn · 10/11/2026 — DONE (chưa có người chơi thử)
-- Cảnh mở đầu (TG-40): Bác Bảy trao tráp, Bá Kiến ép bán đất, người chơi chọn tình nghĩa / thực dụng.
-- 2 NPC có tim (Bác Bảy, Cô Giáo Hương): nói chuyện, tặng quà mỗi ngày, mốc 2 tim có cảnh ngắn (KT-19).
-- Sổ Gia Phả Chương 1: tưới + gặt lúa + sửa Nhà → nhận 600🪙 + 15💎 + 100 XP + thưởng nhánh.
-- Hướng dẫn 8 bước của Bác Bảy có mũi tên trên bản đồ; kiểm tự động: người mới đi hết không kẹt ở 2 cỡ màn.
-- Chưa: art NPC thật (Cô Hương mượn hình nông dân nữ), cảnh tim 4–10, server. Ảnh: `docs/screenshots/p1-11-*`.
-
-## P1-10 · Điền trang: dọn, sửa, khai hoang · 10/11/2026 — DONE (chưa có người chơi thử)
-- Dọn đá / gốc cây (tốn ⚡) lấy Gỗ, Đá; sửa Giếng, Chuồng gà, Nhà (vàng + vật liệu, hỏi lại trước khi trừ) theo QD-83, KT-18.
-- Giếng chưa sửa thì mỗi lượt kéo chỉ tưới 1 ô; sửa xong tưới cả loạt. Khai hoang theo vùng `500 × 1,25^k` (KT-15), vùng 1 +8 ô, vùng 2 +14 ô.
-- Bản đồ đổi hình theo trạng thái; hình đổ nát vẫn là hình tạm. Ảnh: `docs/screenshots/p1-10-*`.
-- Chưa: SQL/server (P1-8), mốc thưởng Phong Thủy, art thật.
-
-## P1-6…7 · Mùa trên bản đồ, lưu cục bộ · 10/11/2026 — DONE (chưa có người chơi thử)
-- 4 mùa trên bản đồ (cỏ, ao, tán cây) theo AR-11, công tắc đổi mùa trong ⚙️ cho người chơi thử.
-- Tiến trình bản thử lưu trên máy, có phiên bản và kiểm bản hỏng; tải lại trang không mất.
-- Ảnh: `docs/screenshots/p1-6-*`.
-
-## P1-4…5 · Chạm ô, làm cả loạt, HUD lai · 10/11/2026 — DONE (chưa có người chơi thử)
-- Vòng gieo → tưới → gặt → bán HTX chạy được trong `?p1`, mọi thay đổi qua engine dùng chung.
-- Chạm ô xa: nhân vật đi tới rồi làm; kéo trên ruộng: làm cả loạt ≤ 12 ô (KT-16); nút hành động dùng công cụ tự chọn (GP-02).
-- HUD theo wireframe P0-5, mọi nút ≥ 44 px ở 1280×720 và 844×390. Ảnh: `docs/screenshots/p1-4-*`, `p1-5-*`.
-- Chưa: lưu, server, chuồng/ao/khai hoang (thẻ sau).
-
-## P1-1…3 · Nền bản thử đi bộ · 10/11/2026 — DONE (chưa có người chơi thử)
-- Atlas `slice` từ ảnh PO tạo (QD-80, QD-82), audit đạt.
-- Engine luật dùng chung ở `src/engine/applyActions.ts` (ADR-001).
-- `?p1`: scene điền trang Bắc Bộ, nhân vật đi 4 hướng bằng joystick nổi hoặc chạm-đi-tới (A*), kéo xem bản đồ (UI-20). Ảnh `docs/screenshots/p1-3-*.png`.
-- Chưa: thao tác ô, HUD, lưu, server (P1-4…8).

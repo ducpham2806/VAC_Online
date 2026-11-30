@@ -2,14 +2,14 @@
 
 Nhật ký chính duy nhất, giữ ≤ 3 mục mới nhất. Mục cũ nguyên văn ở `docs/archive/` ([trước 10/11](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md)); tóm tắt bền vững ở [COMPLETED](COMPLETED.md); quy trình ở [WORKFLOW](WORKFLOW.md).
 
-## 30/11/2026 · Giao phiếu HTX P2 cục bộ · codex/p2-htx-local-flow-20261130 · nền 6c0b780
-- PO duyệt. Nút giao phiếu nối dispatcher TypeScript cục bộ; dấu theo biên nhận, từ chối giữ bảng/kho/vàng, đóng mở vẫn đúng phiếu thay.
-- Godot render 31/31 ở 1280×720 và 844×390. Hồi quy cảnh rời 39/39 và 55/55 mỗi cỡ. Typecheck, 510 test, build và check:docs qua. Chỉ sửa cảnh P2, giữ luật thưởng, P1 và DB. [Cách chạy](../prototypes/vac-p2-godot/README.md#giao-phiếu-htx-trên-p2-cục-bộ). PO nghiệm thu đạt và duyệt merge vào main. [Mục cũ nguyên văn](archive/WORKLOG-2026-11-30-HTX-LOCAL-PREVIOUS.md).
+## 30/11/2026 · Gói nghiệm thu map P2 · codex/p2-square-farm-bundle-20261130 · nền ff87596
+- QD-41: PO nghiệm thu ăn Cơm Trắng và yêu cầu gom lượt. Bảng Việc nối trồng, tưới, bùn, điền trang, HTX, Nồi Đất, NPC và Gia Phả vào cùng phiên thử.
+- Godot đạt 137/137 ở mỗi cỡ 1280×720 và 844×390, hồi quy bảy luồng qua. Typecheck, 510 test, build và check:docs qua. [Phiếu nghiệm thu](qa/P2-GOI-MAP-2026-11-30.md) ghi phạm vi còn chờ chốt. Giữ P1 và luật. PO nghiệm thu gói ở `9e99de1` và duyệt đưa vào main theo QD-42. [PR #12](https://github.com/ducpham2806/VAC_Online/pull/12). [Mục trước nguyên văn](archive/WORKLOG-2026-11-30-P2-BUNDLE-PREVIOUS.md).
 
-## 30/11/2026 · Bàn giao P2 và dừng vòng hourly · nền 0677cb5b
-- Gộp các cảnh rời, fixture, bài kiểm và nhật ký đã xác minh sau PR #9. Hình Cải Cúc/Su Hào là bản nháp tham chiếu; không thay nguồn đồ họa đã duyệt hay tuyến P1.
-- [Chi tiết tích hợp](archive/VAC-P2-BAN-GIAO-2026-11-30.md) · [Nhật ký các lượt](archive/WORKLOG-2026-11-30-P2-BAN-GIAO.md) · [Mục cũ nguyên văn](archive/WORKLOG-2026-11-30-BAN-GIAO-LUOT-TRUOC.md). Không xác nhận triển khai, thiết bị, migration hay người chơi.
+## 30/11/2026 · Ăn Cơm Trắng từ Kho P2 · codex/p2-square-farm-eat-20261130 · nền fb3dd02
+- QD-40: PO nghiệm thu Bếp. Kho hiển thị thể lực theo dispatcher và gọi EAT, dùng món nấu ở Bếp trong cùng phiên thử.
+- Godot 32/32 cho từng ca thiếu và đầy ở cả 1280×720, 844×390. Kho, Bếp, HTX qua hồi quy. Typecheck, 510 test, build và check:docs qua. [Phiếu nghiệm thu](qa/P2-AN-COM-2026-11-30.md). Giữ P1 và luật hồi thể lực. Chờ nghiệm thu, chưa merge. [Mục trước nguyên văn](archive/WORKLOG-2026-11-30-EAT-RICE-PREVIOUS.md).
 
-## 29/11/2026 · lượt làm ngay 17:23 ICT · Dấu đã giao phiếu HTX · 67edb074
-- LT-02/LT-05/LT-14, GP-40/QD-87: dấu chỉ hiện trên phiếu vừa giao có biên nhận; giữ nguyên phiếu mới.
-- 3/3 dispatcher, Godot 39/39; ba đối chứng đỏ. Cảnh thử, không đổi luật, sản lượng gốc, P1 hay bản đang chạy. [Lưu mục cũ](archive/WORKLOG-2026-1129-1600-GP14-MANH-GO-DON-GOC.md).
+## 30/11/2026 · Bếp Củi nấu Cơm Trắng trên map P2 · codex/p2-square-farm-kitchen-20261130 · nền 27dc526
+- QD-39: PO nghiệm thu Kho và HTX. Nối Bếp vào map. Sửa sẵn Bếp qua engine trên hồ sơ thử. Nấu dùng lúa ở Kho, nhận cơm vào cùng Kho.
+- Godot đạt Bếp 42/42 ở 1280×720 và 844×390, hồi quy toàn map qua. Typecheck, 510 test, build và check:docs qua. [Phiếu nghiệm thu](qa/P2-BEP-CUI-2026-11-30.md). Giữ P1 và luật nấu. Chờ nghiệm thu Bếp, chưa merge. [Mục trước nguyên văn](archive/WORKLOG-2026-11-30-KITCHEN-MAP-PREVIOUS.md).

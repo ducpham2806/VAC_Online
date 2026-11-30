@@ -4,6 +4,7 @@ const HEN=preload("res://fixtures/ANI_01_0.png")
 const COOP=preload("res://fixtures/coop_1.png")
 const FRAME:=0.09
 const FRAME_COUNT:=8
+var board_size := 2
 var cases:Array=[]
 var lane:=0
 var index:=0
@@ -12,6 +13,7 @@ var seen:Dictionary={}
 var active:Dictionary={}
 var count:=0
 var reduced:=false
+var title:Label
 var status:Label
 var take_button:Button
 var load_button:Button
@@ -21,7 +23,7 @@ var motion_button:CheckButton
 func _ready()->void:
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	cases=JSON.parse_string(FileAccess.get_file_as_string("res://fixtures/eggs.json"))
-	label("VAC ONLINE · MỘT LƯỢT THU, HAI Ô CHUỒNG",Vector2(29,24),24)
+	title=label("VAC ONLINE · MỘT LƯỢT THU, HAI Ô CHUỒNG",Vector2(29,24),24)
 	status=label("",Vector2(29,344),18)
 	take_button=button("Bước tiếp theo",Vector2(29,398),_step)
 	load_button=button("Nạp ảnh mốc này",Vector2(196,398),_load)
@@ -73,14 +75,21 @@ func accepted_slots(r:Dictionary)->Array[int]:
 	var ids:Array=r.targetIds
 	var flags:Array=r.results
 	var board:Array=r.board
-	if ids.size()!=flags.size() or board.size()!=2:return []
+	if ids.size()!=flags.size() or board.size()!=board_size:return []
 	for i in range(flags.size()):
 		if flags[i] is not bool:return []
 		if not flags[i]:continue
-		var slot:int=0 if ids[i]==board[0].id else (1 if ids[i]==board[1].id else -1)
+		var slot := -1
+		for candidate in board.size():
+			if ids[i] == board[candidate].id:
+				slot = candidate
+				break
 		if slot<0 or slots.has(slot):return []
 		slots.append(slot)
-	if slots.size()!=int(r.after)-int(r.before):return []
+	var award := int(r.after) - int(r.before)
+	if r.get("qty") != null:
+		return slots if slots.size() == 1 and award > 0 and award == int(r.qty) else []
+	if slots.size()!=award:return []
 	return slots
 
 func _apply(r:Dictionary,reopened:bool=false)->void:

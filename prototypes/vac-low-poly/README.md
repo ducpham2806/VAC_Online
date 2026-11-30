@@ -1,0 +1,63 @@
+# Mẫu Godot low-poly của VAC
+
+## Chạy P2 cục bộ
+
+Chạy `npm ci` một lần trong repo, rồi mở từ thư mục gốc bằng Godot 4.7.2. Dùng biến `GODOT_BIN` nếu Godot chưa có trong PATH.
+
+```sh
+bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm --resolution 1280x720
+```
+
+- Bấm **Vườn** hoặc bấm ruộng để mở hai ô lúa. Ô 1 đã chín, ô 2 đang lớn. Thu xong, ô hiện đất trống. Nút **Tới mốc lúa chín** chỉ dịch đồng hồ của hồ sơ thử.
+- Bấm **Ao** hoặc mặt ao để mở ba ô Cá Rô Đồng. Lúc mới mở, ô 1 đủ lứa, ô 2 đang chờ và ô 3 chưa thả. Thử thu sớm ở ô 2, sau đó thu ô 1 để xem lượng cá vào kho và bùn ao. Nút **Tới mốc cá đủ lứa** chỉ dịch đồng hồ của hồ sơ thử.
+- Bấm **Chuồng** hoặc công trình để mở hai ô Gà Ri. Dùng **Về nông trại** để quay lại map vuông. Vào lại một khu sẽ đọc kho, lịch lứa và bùn ao từ hồ sơ trong phiên launcher.
+- Bấm **HTX** hoặc quầy trên map. Phiếu đọc hàng đã thu từ Vườn, Ao và Chuồng. Để thử phiếu lúa, thu cả hai ô Vườn rồi quay lại HTX giao. Giao thành công trừ đúng số hàng, trả thưởng và thay phiếu.
+- Bấm **Kho** trên map để xem lúa, cá, trứng, Cơm Trắng và vàng sau khi thu hoạch, giao hoặc nấu. Mỗi lần mở sẽ đọc số dư mới từ dispatcher.
+- Bấm **Bếp Củi** hoặc công trình Bếp trên map. Thu lúa ở Vườn rồi chọn **Nấu Cơm Trắng**. **Tới mốc nấu xong (thử)** đưa đồng hồ hồ sơ đến đúng mốc engine trả về. Bấm **Nhận cơm** để đưa món vào Kho. Bếp đã được sửa trong hồ sơ thử.
+- Mở **Kho**, chọn **Ăn Cơm Trắng** và đọc lượng hồi. Hồ sơ mặc định bắt đầu sau một lượt dọn gốc cây qua engine. Khởi động với `VAC_P2_EAT_FIXTURE=full` để thử giữ món khi thể lực đầy.
+
+Mở **Việc** trên map, chọn nhóm rồi chọn thao tác. Bảng có Vườn, Ao và Chuồng, Điền trang, HTX, Bếp, Dân làng, Gia Phả và Đồng hồ thử. Với sửa và khai hoang, đọc chi phí rồi bấm xác nhận.
+
+Để thử hết trong một phiên, dùng lệnh dưới đây từ thư mục gốc. Hồ sơ này bắt đầu với các hạng mục chưa sửa, cấp mở Canh và đủ nguồn lực để kiểm các nhánh chi phí. Lượt bón bùn trong hồ sơ này dùng kết quả ngẫu nhiên cố định để có ca Hoàng Kim. Luật xử lý vẫn là luật của engine.
+
+```sh
+VAC_P2_WORK_FIXTURE=estate bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm --resolution 1280x720
+```
+
+Thêm `--script res://farm/integration/check_farm_bundle.gd` vào lệnh trên để chạy ca xuyên suốt, có ảnh và kết quả trong [phiếu nghiệm thu gói](../../docs/qa/P2-GOI-MAP-2026-11-30.md).
+
+Để kiểm toàn tuyến ở hai cỡ cửa sổ, chạy lệnh trên với `--script res://farm/integration/check_farm_eat.gd` cho ăn cơm, `--script res://farm/integration/check_farm_kitchen.gd` cho Bếp, `--script res://farm/integration/check_farm_inventory.gd` cho Kho, `--script res://farm/integration/check_farm_htx.gd` cho HTX, `--script res://farm/integration/check_farm_garden.gd` cho Vườn, `--script res://farm/integration/check_farm_pond.gd` cho Ao hoặc `--script res://farm/integration/check_farm_coop.gd` cho Chuồng và đổi `--resolution` giữa `1280x720` và `844x390`. Đặt `VAC_P2_EGGS_SHOTS` bằng thư mục có sẵn để lưu ảnh.
+
+| Cỡ | Map vuông | Trong khu Chuồng | Trong khu Ao | Trong khu Vườn | Bảng HTX |
+|---|---|---|---|---|---|
+| 1280×720 | [Toàn cảnh](../../docs/screenshots/p2-vac-map-vuong-1280x720.png) | [Thu ô 1](../../docs/screenshots/p2-vac-chuong-1280x720.png) | [Thu cá ô 1](../../docs/screenshots/p2-vac-ao-ca-ro-dong-1280x720.png) | [Thu lúa ô 1](../../docs/screenshots/p2-vac-vuon-lua-1280x720.png) | [Đã giao phiếu](../../docs/screenshots/p2-vac-htx-1280x720.png) |
+| 844×390 | [Toàn cảnh](../../docs/screenshots/p2-vac-map-vuong-844x390.png) | [Thu ô 1](../../docs/screenshots/p2-vac-chuong-844x390.png) | [Thu cá ô 1](../../docs/screenshots/p2-vac-ao-ca-ro-dong-844x390.png) | [Thu lúa ô 1](../../docs/screenshots/p2-vac-vuon-lua-844x390.png) | [Đã giao phiếu](../../docs/screenshots/p2-vac-htx-844x390.png) |
+
+[Phiếu nghiệm thu ăn Cơm Trắng](../../docs/qa/P2-AN-COM-2026-11-30.md) · [Phiếu nghiệm thu Bếp Củi](../../docs/qa/P2-BEP-CUI-2026-11-30.md) · [Phiếu nghiệm thu Kho](../../docs/qa/P2-KHO-MAP-2026-11-30.md) · [Map có quầy HTX](../../docs/screenshots/p2-vac-htx-map-1280x720.png) · [Phiếu nghiệm thu HTX](../../docs/qa/P2-HTX-MAP-2026-11-30.md)
+
+## Mở cảnh bản đồ riêng
+
+```sh
+godot --path prototypes/vac-low-poly --resolution 1280x720
+```
+
+Ở cảnh bản đồ riêng, các nút đổi vùng để xem bố cục. [Hướng nghệ thuật và phạm vi chuyển đổi](../../docs/05_ART_AUDIO.md#ar-60--chuyển-hệ-đồ-họa-low-poly-theo-từng-lớp).
+
+Để chạy kiểm tra bố cục và lưu PNG vào một thư mục có sẵn:
+
+```sh
+shots="$(mktemp -d)"
+for size in 1280x720 844x390; do
+    VAC_ART_SHOTS="$shots" godot --log-file "$shots/$size.log" \
+        --path prototypes/vac-low-poly --resolution "$size" --script qa/check_scene.gd
+done
+```
+
+[Mục tiêu hình ảnh](../../docs/art/vac-low-poly-concept.png) được dựng bằng imagegen từ ba ảnh tham chiếu của PO. Prompt lấy bố cục và độ rõ của ô trồng từ ảnh 1, mặt khối và ánh sáng từ ảnh 2, cạnh vát và bóng mềm từ ảnh 3, rồi dựng lại thành một nông trại Việt có ruộng lúa, ao sen, chuồng tre, nhà ngói và người đội nón lá.
+
+Bản đối chiếu trước khi chuyển sang mặt bằng vuông có 28.332 tam giác hình học so với 9.500 ở bản mẫu đầu. Số đếm gồm hình học của các lô `MultiMesh` trong cảnh, chưa tính vòng chọn.
+
+| Cỡ cửa sổ | Bản tăng chi tiết | Bản mẫu trước |
+|---|---|---|
+| 1280×720 | [Vườn](../../docs/screenshots/p2-vac-chi-tiet-1280x720.png) | [Vườn](../../docs/screenshots/vac-low-poly-1280x720.png) |
+| 844×390 | [Ao](../../docs/screenshots/p2-vac-chi-tiet-844x390.png) | [Ao](../../docs/screenshots/vac-low-poly-844x390.png) |

@@ -1,7 +1,7 @@
 extends Node2D
-const RICE = preload("res://fixtures/CROP_01_3.png")
-const GREENS = preload("res://fixtures/CROP_02_3.png")
-const ATLAS = preload("res://asset/stamp-atlas.png")
+const RICE = preload("./fixtures/CROP_01_3.png")
+const GREENS = preload("./fixtures/CROP_02_3.png")
+const ATLAS = preload("./asset/stamp-atlas.png")
 const FRAME_STEP := 0.075
 const FRAME_COUNT := 8
 const TEXT := ["Mở bảng HTX", "Thiếu hàng, chưa giao", "Thu hoạch, đã đủ hàng", "Giao thành công, đã có phiếu thay", "Nạp lại kho và phiếu mới"]
@@ -19,13 +19,15 @@ var next_button: Button
 var load_button: Button
 var switch_button: Button
 var motion_button: CheckButton
+var title: Label
 var caption: Label
 var receipt_line: Label
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	cases = JSON.parse_string(FileAccess.get_file_as_string("res://fixtures/orders.json"))
-	var title := Label.new()
+	var fixtures := RICE.resource_path.get_base_dir()
+	cases = JSON.parse_string(FileAccess.get_file_as_string(fixtures.path_join("orders.json")))
+	title = Label.new()
 	title.text = "VAC ONLINE · DẤU PHIẾU HTX"
 	title.position = Vector2(30,22)
 	title.add_theme_font_size_override("font_size",25)

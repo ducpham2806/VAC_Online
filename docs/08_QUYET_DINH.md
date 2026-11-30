@@ -61,3 +61,14 @@ Quy tắc: mỗi quyết định có mã `QD-nn`, không xóa, không sửa ngh�
 | QD-95 | 21/11 | PO duyệt A và B từ `524ef73` cho `vac-online-preview.vercel.app`. Gán A trước, kiểm giữ phiên và tiến trình bằng tài khoản QA rồi mới gán B. Quay về A nếu B lỗi. Chưa merge `main`. | LT-14, [Phiếu Production](qa/GODOT-PWA-STAGING-2026-11-19.md#chuyển-url-chính-sang-godot--21112026) |
 | QD-96 | 22/11 | PO duyệt bật nhật ký Godot bản B trên URL chính trong đợt P1-12 và thu phản hồi riêng theo mã. Kiểm ghi và xuất nhật ký trên Supabase chính thức, báo PO trước khi mời. Chưa merge `main`. | LT-13, [Phiếu P1-12](GODOT-ONLINE.md#phiếu-duyệt-chơi-thử-p1-12) |
 | QD-97 | 22/11 | PO duyệt merge nhánh `codex/godot-pwa-cutover-preflight` vào `main`. P1-12 tiếp tục theo QD-96. | LT-13, LT-14, [Phiếu P1-12](GODOT-ONLINE.md#kiểm-trên-production) |
+| QD-98 | 30/11 | PO chọn đổi toàn bộ đồ họa VAC sang hướng low-poly tiểu cảnh theo ảnh tham chiếu, giữ góc nhìn isometric hơi chéo như ảnh 1 và 3. | AR-01, AR-60 |
+| QD-99 | 30/11 | PO duyệt hướng low-poly, yêu cầu tông ấm cúng và giữ góc isometric hơi chéo. Nối trước vào luồng thu trứng hai ô P2 cục bộ. Giữ P1 và luật thu, chưa merge main. | AR-01, AR-60 |
+| QD-34 | 30/11 | PO duyệt mức chi tiết của mẫu chuồng Gà Ri và áp sang cảnh Vườn–Ao–Chuồng P2. Giữ tông ấm, góc isometric hơi chéo và P1. Chưa merge main. | AR-01, AR-60 |
+| QD-35 | 30/11 | PO chọn mặt bằng Vườn–Ao–Chuồng P2 hình vuông với góc isometric. Nối khu Chuồng vào luồng thu trứng Gà Ri hai ô cục bộ. Giữ P1 và luật thu, chưa merge main. | AR-01, AR-60 |
+| QD-36 | 30/11 | PO nghiệm thu map vuông và luồng Chuồng P2. Nối khu Ao vào luồng thu Cá Rô Đồng cục bộ. Giữ P1 và luật thu, chưa merge main. | QD-35, LT-05, AR-60 |
+| QD-37 | 30/11 | PO nghiệm thu luồng Ao P2. Nối thu hoạch lúa vào khu Vườn của map vuông P2 cục bộ. Giữ P1 và luật thu, chưa merge main. | GP-11, LT-05, AR-60 |
+| QD-38 | 30/11 | PO nghiệm thu Vườn. Nối giao phiếu HTX vào map P2, dùng chung kho với Vườn–Ao–Chuồng. Giữ P1 và luật thưởng, chưa merge main. | GP-40, KT-14, LT-05 |
+| QD-39 | 30/11 | PO nghiệm thu Kho và HTX trên map. Nối Bếp Củi vào P2 cục bộ để thử nấu Cơm Trắng từ lúa trong Kho chung. Giữ P1 và luật nấu, chưa merge main. | GP-30, LT-05 |
+| QD-40 | 30/11 | PO nghiệm thu Bếp Củi. Nối ăn Cơm Trắng từ Kho chung để hồi thể lực trong P2 cục bộ. Giữ P1 và luật hồi thể lực, chưa merge main. | GP-30, KT-20, LT-05 |
+| QD-41 | 30/11 | PO nghiệm thu ăn Cơm Trắng. Gom các luồng đã có luật trên P2 cục bộ vào một lượt nghiệm thu. Giữ P1 và chưa merge main. | GP-11, GP-14, GP-30, GP-40, GP-50, LT-05 |
+| QD-42 | 30/11 | PO nghiệm thu gói P2 ở `9e99de1` và duyệt merge nhánh `codex/p2-square-farm-bundle-20261130` vào main, sau đó đồng bộ main trên máy. Giữ P1. | LT-05, [PR #12](https://github.com/ducpham2806/VAC_Online/pull/12) |
