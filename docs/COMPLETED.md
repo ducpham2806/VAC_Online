@@ -2,6 +2,13 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Giao phiếu HTX P2 cục bộ
+- Nút giao gọi engine dùng chung trên hồ sơ thử.
+- Phiếu thành công có một dấu, từ chối không có dấu.
+- Đóng mở bảng giữ phiếu thay và số dư.
+- Godot có render đạt 31/31 mỗi cỡ. Chưa merge.
+- [Cách chạy và kiểm](../prototypes/vac-p2-godot/README.md#giao-phiếu-htx-trên-p2-cục-bộ).
+
 ## 30/11/2026 · Bàn giao P2 tách rời
 - Bổ sung cảnh thử và ca hồi quy cho HTX, Ao, Chuồng, Bếp và hàng xóm; bốn chỉnh sửa chỉ trong cảnh rời.
 - Lưu bản nháp Cải Cúc/Su Hào và bài đối chiếu vị trí tại ruộng; chưa nghiệm thu ảnh trên thiết bị.
