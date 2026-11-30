@@ -1,7 +1,7 @@
 extends Node3D
 ## Farm overview. Geometry uses local art units.
 
-signal coop_requested
+signal room_requested(index: int)
 
 const MAP_SIDE := 12.8
 const COOP_ORIGIN := Vector3(3.15, 0.14, -2.97)
@@ -15,6 +15,7 @@ const DARK_WOOD := Color("#694931")
 const RICE := Color("#a8ae53")
 const STONE := Color("#938574")
 const REGIONS := [Vector3(-3.2, 0.21, 2.4), Vector3(2.65, 0.21, 2.3), Vector3(3.2, 0.21, -2.2)]
+const POND_HITBOX := AABB(Vector3(0.48, 0.04, 0.71), Vector3(4.34, 0.48, 3.18))
 const TITLES := ["Vườn", "Ao", "Chuồng"]
 const DESCRIPTIONS := ["Ruộng lúa", "Ao sen", "Chuồng Gà Ri"]
 const CAMERA_OFFSET := Vector3(10.0, 10.0, 13.5)
@@ -348,12 +349,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	var direction := camera.project_ray_normal(event.position)
 	if COOP_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(2)
-		get_viewport().set_input_as_handled()
+	elif POND_HITBOX.intersects_ray(ray_origin, direction) != null:
+		_pick_region(1)
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 func _pick_region(index: int) -> void:
 	_select_region(index)
-	if index == 2:
-		coop_requested.emit()
+	if index > 0:
+		room_requested.emit(index)
 
 func _select_region(index: int) -> void:
 	tabs[index].set_pressed_no_signal(true)

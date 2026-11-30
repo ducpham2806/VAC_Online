@@ -2,12 +2,19 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Nối luồng thu Cá Rô Đồng vào khu Ao P2
+- Mở khu Ao qua nút hoặc bấm mặt ao trên map vuông.
+- Nối đúng mã ô tới engine qua dispatcher dùng chung với Chuồng.
+- Thu sớm yên lặng. Thu đúng ô hiện lượng cá vào kho và cập nhật bùn, lệch lứa theo từng ô.
+- Về map rồi vào lại giữ lịch, kho và bùn trong phiên chạy.
+- Godot 26/26 ở 1280×720 và 844×390. Chờ nghiệm thu Ao. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md).
+
 ## 30/11/2026 · Map vuông nối Chuồng P2
 - QD-35. Map vuông, tông ấm, camera trực giao hơi chéo.
 - Vào chuồng qua nút hoặc bấm công trình. Nút về khôi phục bản đồ.
 - Thu đúng ô, mở lại giữ kho và lịch từ dispatcher cục bộ.
 - Godot kiểm 24/24 ở 1280×720 và 844×390, ảnh ở phiếu.
-- Chờ nghiệm thu. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md).
+- PO nghiệm thu map vuông và Chuồng theo QD-36. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md).
 
 ## 30/11/2026 · Vườn–Ao–Chuồng P2 tăng chi tiết
 - Áp mức chi tiết được duyệt theo QD-34 sang cảnh mẫu P2.
@@ -130,10 +137,3 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Người chơi đăng nhập ẩn danh; thao tác hiện ngay, gửi lô, server thắng khi lệch; mất mạng giữ hàng chờ.
 - Đo: xử lý trên server p95 11 ms (function chạy cùng vùng DB `ap-southeast-1`).
 - Kiểm: test SQL, chạy cục bộ Postgres + Deno, kịch bản online thật `tools/qa/p1-8-online-smoke.cjs`.
-
-## P1-9 · Bộ 8 loài, chỗ nuôi, Bếp Củi, đơn HTX · 11/11/2026 — DONE (chưa có người chơi thử)
-- 8 loài Đợt 1 hai mùa Xuân + Thu (QD-86): 5 cây, gà, vịt, cá rô; cấp mở riêng bản thử (KT-21).
-- 9 chỗ nuôi trên bản đồ: 4 gà (mở khi sửa Chuồng), 2 vịt mép ao, 3 cá; thả/thu bằng chạm, chưa có cho ăn.
-- Bếp Củi là hạng mục thứ 4: nấu Cơm Trắng, tìm Canh Cải Cá Rô ở Nồi Đất, ăn món hồi ⚡ (QD-87).
-- Bảng đơn HTX 3 đơn, thưởng vàng + XP ×1,2–1,5, bỏ đơn chờ 10 phút (KT-14).
-- Ảnh thật của PO cho 4 cây, vịt, Bếp, 2 món. Kiểm: `tools/qa/p1-9-smoke.cjs` 2 cỡ. Ảnh: `docs/screenshots/p1-9-*`.

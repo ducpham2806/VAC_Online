@@ -59,3 +59,10 @@
 - Sổ Gia Phả Chương 1: tưới + gặt lúa + sửa Nhà → nhận 600🪙 + 15💎 + 100 XP + thưởng nhánh.
 - Hướng dẫn 8 bước của Bác Bảy có mũi tên trên bản đồ; kiểm tự động: người mới đi hết không kẹt ở 2 cỡ màn.
 - Chưa: art NPC thật (Cô Hương mượn hình nông dân nữ), cảnh tim 4–10, server. Ảnh: `docs/screenshots/p1-11-*`.
+
+## P1-9 · Bộ 8 loài, chỗ nuôi, Bếp Củi, đơn HTX · 11/11/2026 — DONE (chưa có người chơi thử)
+- 8 loài Đợt 1 hai mùa Xuân + Thu (QD-86): 5 cây, gà, vịt, cá rô; cấp mở riêng bản thử (KT-21).
+- 9 chỗ nuôi trên bản đồ: 4 gà (mở khi sửa Chuồng), 2 vịt mép ao, 3 cá; thả/thu bằng chạm, chưa có cho ăn.
+- Bếp Củi là hạng mục thứ 4: nấu Cơm Trắng, tìm Canh Cải Cá Rô ở Nồi Đất, ăn món hồi ⚡ (QD-87).
+- Bảng đơn HTX 3 đơn, thưởng vàng + XP ×1,2–1,5, bỏ đơn chờ 10 phút (KT-14).
+- Ảnh thật của PO cho 4 cây, vịt, Bếp, 2 món. Kiểm: `tools/qa/p1-9-smoke.cjs` 2 cỡ. Ảnh: `docs/screenshots/p1-9-*`.

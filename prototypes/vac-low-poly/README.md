@@ -1,6 +1,6 @@
 # Mẫu Godot low-poly của VAC
 
-## Chạy P2 có thu trứng
+## Chạy P2 có thu trứng và cá
 
 Chạy `npm ci` một lần trong repo, rồi mở từ thư mục gốc bằng Godot 4.7.2. Dùng biến `GODOT_BIN` nếu Godot chưa có trong PATH.
 
@@ -8,14 +8,15 @@ Chạy `npm ci` một lần trong repo, rồi mở từ thư mục gốc bằng 
 bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm --resolution 1280x720
 ```
 
-Bấm **Chuồng** hoặc bấm công trình trên map. Ô 1 có trứng, ô 2 đang chờ. Dùng **Về nông trại** để quay lại map vuông. Vào Chuồng lần nữa sẽ đọc kho và lịch lứa từ cùng phiên dispatcher. Dữ liệu thử tồn tại trong phiên chạy launcher.
+- Bấm **Ao** hoặc mặt ao để mở ba ô Cá Rô Đồng. Lúc mới mở, ô 1 đủ lứa, ô 2 đang chờ và ô 3 chưa thả. Thử thu sớm ở ô 2, sau đó thu ô 1 để xem lượng cá vào kho và bùn ao. Nút **Tới mốc cá đủ lứa** chỉ dịch đồng hồ của hồ sơ thử.
+- Bấm **Chuồng** hoặc công trình để mở hai ô Gà Ri. Dùng **Về nông trại** để quay lại map vuông. Vào lại một khu sẽ đọc kho, lịch lứa và bùn ao từ hồ sơ trong phiên launcher.
 
-Để kiểm toàn tuyến ở hai cỡ cửa sổ, chạy lệnh trên với `--script res://farm/integration/check_farm_coop.gd` và đổi `--resolution` giữa `1280x720` và `844x390`. Đặt `VAC_P2_EGGS_SHOTS` bằng thư mục có sẵn để lưu ảnh.
+Để kiểm toàn tuyến ở hai cỡ cửa sổ, chạy lệnh trên với `--script res://farm/integration/check_farm_pond.gd` cho Ao hoặc `--script res://farm/integration/check_farm_coop.gd` cho Chuồng và đổi `--resolution` giữa `1280x720` và `844x390`. Đặt `VAC_P2_EGGS_SHOTS` bằng thư mục có sẵn để lưu ảnh.
 
-| Cỡ | Map vuông | Trong khu Chuồng |
-|---|---|---|
-| 1280×720 | [Toàn cảnh](../../docs/screenshots/p2-vac-map-vuong-1280x720.png) | [Thu ô 1](../../docs/screenshots/p2-vac-chuong-1280x720.png) |
-| 844×390 | [Toàn cảnh](../../docs/screenshots/p2-vac-map-vuong-844x390.png) | [Thu ô 1](../../docs/screenshots/p2-vac-chuong-844x390.png) |
+| Cỡ | Map vuông | Trong khu Chuồng | Trong khu Ao |
+|---|---|---|---|
+| 1280×720 | [Toàn cảnh](../../docs/screenshots/p2-vac-map-vuong-1280x720.png) | [Thu ô 1](../../docs/screenshots/p2-vac-chuong-1280x720.png) | [Thu cá ô 1](../../docs/screenshots/p2-vac-ao-ca-ro-dong-1280x720.png) |
+| 844×390 | [Toàn cảnh](../../docs/screenshots/p2-vac-map-vuong-844x390.png) | [Thu ô 1](../../docs/screenshots/p2-vac-chuong-844x390.png) | [Thu cá ô 1](../../docs/screenshots/p2-vac-ao-ca-ro-dong-844x390.png) |
 
 ## Mở cảnh bản đồ riêng
 

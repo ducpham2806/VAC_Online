@@ -1,8 +1,11 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="./IntegratedFarm.gd" id="1"]
 [ext_resource type="PackedScene" path="res://LowPoly.tscn" id="2"]
 
+[ext_resource type="PackedScene" path="res://Pond.tscn" id="3"]
+
 [node name="VuonAoChuongP2CucBo" type="Node"]
 script = ExtResource("1")
 coop_scene = ExtResource("2")
+pond_scene = ExtResource("3")

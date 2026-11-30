@@ -30,9 +30,9 @@ func _press(button: Button) -> void:
 func _opened(host: Node) -> bool:
 	await process_frame
 	var deadline := Time.get_ticks_msec() + 5500
-	while host.coop_view != null and host.coop_view.busy and Time.get_ticks_msec() < deadline:
+	while host.room_view != null and host.room_view.busy and Time.get_ticks_msec() < deadline:
 		await process_frame
-	return host.coop_view != null and host.coop_view.board_open and not host.coop_view.busy
+	return host.room_view != null and host.room_view.board_open and not host.room_view.busy
 
 func _settle(coop: Node) -> void:
 	var deadline := Time.get_ticks_msec() + 5500
@@ -56,7 +56,7 @@ func _run() -> void:
 	await process_frame
 	var key := "%dx%d" % [root.size.x, root.size.y]
 	var farm = host.farm_view
-	_check(farm != null and host.coop_view == null and root.content_scale_size == Vector2i.ZERO,
+	_check(farm != null and host.room_view == null and root.content_scale_size == Vector2i.ZERO,
 		"Launcher opens the farm")
 	if farm == null:
 		_finish(key)
@@ -66,13 +66,12 @@ func _run() -> void:
 	var front: Vector2 = farm.camera.unproject_position(Vector3(farm.MAP_SIDE * 0.5, -1.02, farm.MAP_SIDE * 0.5))
 	_check(front.y < farm.tabs[0].get_global_rect().position.y, "Square map front corner clears the tabs")
 	await _capture(key + "-map-vuong.png")
-	for index in [1, 0]:
-		_press(farm.tabs[index])
-		await process_frame
-		_check(host.farm_view == farm and farm.region_label.text == farm.DESCRIPTIONS[index], "Other tabs stay on the farm")
-	_click(farm.camera.unproject_position(farm.REGIONS[1]))
+	_press(farm.tabs[0])
 	await process_frame
-	_check(host.farm_view == farm and host.coop_view == null, "Clicking the pond does not open the coop")
+	_check(host.farm_view == farm and farm.region_label.text == farm.DESCRIPTIONS[0], "Garden tab stays on the farm")
+	_click(farm.camera.unproject_position(farm.REGIONS[0]))
+	await process_frame
+	_check(host.farm_view == farm and host.room_view == null, "Clicking the garden stays on the farm")
 	_press(farm.tabs[2])
 	var opened := await _opened(host)
 	_check(opened and host.farm_view == null, "Coop tab opens the existing 2-slot board")
@@ -80,7 +79,7 @@ func _run() -> void:
 		_finish(key)
 		return
 
-	var coop = host.coop_view
+	var coop = host.room_view
 	await process_frame
 	var back: Button = coop.farm_return_button
 	var hit_height := (root.get_final_transform() * back.size - root.get_final_transform().origin).y
@@ -108,7 +107,7 @@ func _run() -> void:
 	_press(back)
 	await process_frame
 	farm = host.farm_view
-	_check(farm != null and host.coop_view == null and root.content_scale_size == Vector2i.ZERO,
+	_check(farm != null and host.room_view == null and root.content_scale_size == Vector2i.ZERO,
 		"Return restores the square map and its window sizing")
 	if farm == null:
 		_finish(key)
@@ -120,7 +119,7 @@ func _run() -> void:
 	if not opened:
 		_finish(key)
 		return
-	coop = host.coop_view
+	coop = host.room_view
 	_check(coop.current.after == stock + 1 and coop.current.board == first and coop.active.is_empty(),
 		"Re-entry preserves stock and both schedules without replaying the cue")
 	await _capture(key + "-chuong-mo-lai.png")
@@ -130,6 +129,6 @@ func _run() -> void:
 		"Slot 2 still adds one and preserves slot 1's schedule")
 	_finish(key)
 
-func _finish(key: String) -> void:
-	print("FARM_COOP %s: %d/%d" % [key, checks - failures, checks])
+func _finish(key: String, suite := "FARM_COOP") -> void:
+	print("%s %s: %d/%d" % [suite, key, checks - failures, checks])
 	quit(0 if failures == 0 else 1)

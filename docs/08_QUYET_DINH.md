@@ -65,3 +65,4 @@ Quy tắc: mỗi quyết định có mã `QD-nn`, không xóa, không sửa ngh�
 | QD-99 | 30/11 | PO duyệt hướng low-poly, yêu cầu tông ấm cúng và giữ góc isometric hơi chéo. Nối trước vào luồng thu trứng hai ô P2 cục bộ. Giữ P1 và luật thu, chưa merge main. | AR-01, AR-60 |
 | QD-34 | 30/11 | PO duyệt mức chi tiết của mẫu chuồng Gà Ri và áp sang cảnh Vườn–Ao–Chuồng P2. Giữ tông ấm, góc isometric hơi chéo và P1. Chưa merge main. | AR-01, AR-60 |
 | QD-35 | 30/11 | PO chọn mặt bằng Vườn–Ao–Chuồng P2 hình vuông với góc isometric. Nối khu Chuồng vào luồng thu trứng Gà Ri hai ô cục bộ. Giữ P1 và luật thu, chưa merge main. | AR-01, AR-60 |
+| QD-36 | 30/11 | PO nghiệm thu map vuông và luồng Chuồng P2. Nối khu Ao vào luồng thu Cá Rô Đồng cục bộ. Giữ P1 và luật thu, chưa merge main. | QD-35, LT-05, AR-60 |

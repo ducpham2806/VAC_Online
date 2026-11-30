@@ -8,21 +8,27 @@ const CREAM := Color("#fff0d1")
 const PAPER := Color("#f9e5bf")
 const COCOA := Color("#784932")
 const OCHRE := Color("#bc823e")
-const CARD_SIZE := Vector2(265, 107)
+const CARD_HEIGHT := 107.0
+const CARD_GAP := 16.0
 
 var show_farm_return := false
 var farm_return_button: Button
-var art := CoopArt.new()
+var art: CoopArt
+var board_title := "Chuồng Gà Ri"
+var card_width := 265.0
+var marker_offset := Vector3(-0.55, 0.37, 1.33)
+var cue_offset := Vector3(0.72, 1.12, 0.30)
 var states: Array[Label] = []
 var card_style := _box(PAPER, 12)
 var marker_style := _box(COCOA, 8)
 var cue_style := _box(CREAM, 11)
 
 func _ready() -> void:
+	_configure_view()
 	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	add_child(art)
 	super._ready()
-	title.text = "Chuồng Gà Ri"
+	title.text = board_title
 	_ink(title, 25)
 	_ink(status, 17)
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -32,7 +38,7 @@ func _ready() -> void:
 		_ink(states[slot], 16)
 		_ink(schedules[slot], 14)
 		_button_style(harvest_buttons[slot], COCOA, CREAM)
-		harvest_buttons[slot].custom_minimum_size = Vector2(235, 54)
+		harvest_buttons[slot].custom_minimum_size = Vector2(card_width - 30.0, 54)
 	_button_style(board_button, PAPER, INK)
 	_button_style(clock_button, PAPER, INK)
 	_button_style(motion_button, PAPER, INK)
@@ -46,6 +52,9 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_update_controls()
+
+func _configure_view() -> void:
+	art = CoopArt.new()
 
 func _exit_tree() -> void:
 	get_viewport().size_changed.disconnect(_layout)
@@ -82,7 +91,9 @@ func _button_style(control: BaseButton, base: Color, ink: Color) -> void:
 
 func _card_position(slot: int) -> Vector2:
 	var screen := get_viewport_rect().size
-	return Vector2(screen.x * 0.5 + (-CARD_SIZE.x - 8.0 if slot == 0 else 8.0), screen.y - 170.0)
+	var stride := card_width + CARD_GAP
+	var total := stride * board_size - CARD_GAP
+	return Vector2((screen.x - total) * 0.5 + stride * slot, screen.y - 170.0)
 
 func _layout() -> void:
 	var screen := get_viewport_rect().size
@@ -122,7 +133,7 @@ func _update_controls() -> void:
 func cue_center(slot: int) -> Vector2:
 	var progress := float(active.get(slot, 0.0)) / (FRAME * FRAME_COUNT)
 	var lift := 0.0 if reduced else progress * 24.0
-	return art.project_slot(slot, Vector3(0.72, 1.12, 0.30)) - Vector2(0, lift)
+	return art.project_slot(slot, cue_offset) - Vector2(0, lift)
 
 func _draw() -> void:
 	if not board_open or current.is_empty():
@@ -130,12 +141,14 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	for slot in states.size():
 		var card := _card_position(slot)
-		draw_style_box(card_style, Rect2(card, CARD_SIZE))
-		var marker := art.project_slot(slot, Vector3(-0.55, 0.37, 1.33))
+		draw_style_box(card_style, Rect2(card, Vector2(card_width, CARD_HEIGHT)))
+		var marker := art.project_slot(slot, marker_offset)
 		draw_style_box(marker_style, Rect2(marker - Vector2(22, 11), Vector2(44, 24)))
 		draw_string(font, marker + Vector2(-13, 7), "Ô %d" % (slot + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, CREAM)
 		if frame(slot) < 0:
 			continue
 		var center := cue_center(slot)
-		draw_style_box(cue_style, Rect2(center - Vector2(47, 17), Vector2(94, 34)))
-		draw_string(font, center + Vector2(-32, 7), "+1 trứng", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, INK)
+		var text := "+%d %s" % [int(current.get("qty", 1)), yield_name]
+		var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+		draw_style_box(cue_style, Rect2(center - Vector2(width * 0.5 + 14.0, 17), Vector2(width + 28.0, 34)))
+		draw_string(font, center + Vector2(-width * 0.5, 7), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, INK)

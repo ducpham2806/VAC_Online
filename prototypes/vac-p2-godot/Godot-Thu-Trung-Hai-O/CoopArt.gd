@@ -53,6 +53,9 @@ func _ready() -> void:
 	}
 	_light()
 	_yard()
+	_build_slots()
+
+func _build_slots() -> void:
 	for index in PENS.size():
 		_pen(PENS[index], index)
 
