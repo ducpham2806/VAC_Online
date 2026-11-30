@@ -4,7 +4,7 @@ Nhật ký chính duy nhất, giữ ≤ 3 mục mới nhất. Mục cũ nguyên 
 
 ## 30/11/2026 · Giao phiếu HTX P2 cục bộ · codex/p2-htx-local-flow-20261130 · nền 6c0b780
 - PO duyệt. Nút giao phiếu nối dispatcher TypeScript cục bộ; dấu theo biên nhận, từ chối giữ bảng/kho/vàng, đóng mở vẫn đúng phiếu thay.
-- Godot render 31/31 ở 1280×720 và 844×390. Hồi quy cảnh rời 39/39 và 55/55 mỗi cỡ. Typecheck, 510 test, build và check:docs qua. Chỉ sửa cảnh P2, giữ luật thưởng, P1 và DB. [Cách chạy](../prototypes/vac-p2-godot/README.md#giao-phiếu-htx-trên-p2-cục-bộ). Chờ PO nghiệm thu, chưa merge. [Mục cũ nguyên văn](archive/WORKLOG-2026-11-30-HTX-LOCAL-PREVIOUS.md).
+- Godot render 31/31 ở 1280×720 và 844×390. Hồi quy cảnh rời 39/39 và 55/55 mỗi cỡ. Typecheck, 510 test, build và check:docs qua. Chỉ sửa cảnh P2, giữ luật thưởng, P1 và DB. [Cách chạy](../prototypes/vac-p2-godot/README.md#giao-phiếu-htx-trên-p2-cục-bộ). PO nghiệm thu đạt và duyệt merge vào main. [Mục cũ nguyên văn](archive/WORKLOG-2026-11-30-HTX-LOCAL-PREVIOUS.md).
 
 ## 30/11/2026 · Bàn giao P2 và dừng vòng hourly · nền 0677cb5b
 - Gộp các cảnh rời, fixture, bài kiểm và nhật ký đã xác minh sau PR #9. Hình Cải Cúc/Su Hào là bản nháp tham chiếu; không thay nguồn đồ họa đã duyệt hay tuyến P1.

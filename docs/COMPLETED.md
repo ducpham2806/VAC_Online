@@ -6,7 +6,7 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Nút giao gọi engine dùng chung trên hồ sơ thử.
 - Phiếu thành công có một dấu, từ chối không có dấu.
 - Đóng mở bảng giữ phiếu thay và số dư.
-- Godot có render đạt 31/31 mỗi cỡ. Chưa merge.
+- Godot có render đạt 31/31 mỗi cỡ. PO đã nghiệm thu.
 - [Cách chạy và kiểm](../prototypes/vac-p2-godot/README.md#giao-phiếu-htx-trên-p2-cục-bộ).
 
 ## 30/11/2026 · Bàn giao P2 tách rời
