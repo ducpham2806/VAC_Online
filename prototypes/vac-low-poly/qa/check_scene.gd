@@ -40,10 +40,10 @@ func _run() -> void:
 		if not farm.marker.position.is_equal_approx(farm.REGIONS[index] + Vector3.UP * 0.32):
 			errors.append("Selection marker failed for " + button.text)
 		if DisplayServer.get_name() != "headless":
-			await RenderingServer.frame_post_draw
+			RenderingServer.force_draw(false)
 			var image := root.get_texture().get_image()
 			var file := "%s/%dx%d-%d.png" % [OS.get_environment("VAC_ART_SHOTS"), window.size.x, window.size.y, index]
-			if image == null or image.save_png(file) != OK:
+			if image == null or image.get_size() != Vector2i(window.size) or image.save_png(file) != OK:
 				errors.append("Failed to save " + file)
 	for error in errors:
 		push_error(error)

@@ -52,3 +52,10 @@
 - Giếng chưa sửa thì mỗi lượt kéo chỉ tưới 1 ô; sửa xong tưới cả loạt. Khai hoang theo vùng `500 × 1,25^k` (KT-15), vùng 1 +8 ô, vùng 2 +14 ô.
 - Bản đồ đổi hình theo trạng thái; hình đổ nát vẫn là hình tạm. Ảnh: `docs/screenshots/p1-10-*`.
 - Chưa: SQL/server (P1-8), mốc thưởng Phong Thủy, art thật.
+
+## P1-11 · NPC có tim, Chương 1, hướng dẫn · 10/11/2026 — DONE (chưa có người chơi thử)
+- Cảnh mở đầu (TG-40): Bác Bảy trao tráp, Bá Kiến ép bán đất, người chơi chọn tình nghĩa / thực dụng.
+- 2 NPC có tim (Bác Bảy, Cô Giáo Hương): nói chuyện, tặng quà mỗi ngày, mốc 2 tim có cảnh ngắn (KT-19).
+- Sổ Gia Phả Chương 1: tưới + gặt lúa + sửa Nhà → nhận 600🪙 + 15💎 + 100 XP + thưởng nhánh.
+- Hướng dẫn 8 bước của Bác Bảy có mũi tên trên bản đồ; kiểm tự động: người mới đi hết không kẹt ở 2 cỡ màn.
+- Chưa: art NPC thật (Cô Hương mượn hình nông dân nữ), cảnh tim 4–10, server. Ảnh: `docs/screenshots/p1-11-*`.

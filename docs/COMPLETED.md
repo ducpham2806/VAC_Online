@@ -2,6 +2,13 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Vườn–Ao–Chuồng P2 tăng chi tiết
+- Áp mức chi tiết được duyệt theo QD-34 sang cảnh mẫu P2.
+- Tạo chi tiết bông lúa, sen, bờ ao, Gà Ri và mái ngói.
+- Đếm 28.332 tam giác, gấp 2,98 lần bản đối chiếu.
+- Godot kiểm vùng Vườn, Ao, Chuồng và chụp ở hai cỡ.
+- Chờ nghiệm thu cảnh riêng. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md).
+
 ## 30/11/2026 · Mẫu chuồng Gà Ri tăng chi tiết
 - Thử tăng đa giác trên nhánh riêng theo yêu cầu PO.
 - Thêm hình cánh, đuôi, vành tổ và chi tiết tán cây, mép nền.
@@ -123,10 +130,3 @@ Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-1
 - Bếp Củi là hạng mục thứ 4: nấu Cơm Trắng, tìm Canh Cải Cá Rô ở Nồi Đất, ăn món hồi ⚡ (QD-87).
 - Bảng đơn HTX 3 đơn, thưởng vàng + XP ×1,2–1,5, bỏ đơn chờ 10 phút (KT-14).
 - Ảnh thật của PO cho 4 cây, vịt, Bếp, 2 món. Kiểm: `tools/qa/p1-9-smoke.cjs` 2 cỡ. Ảnh: `docs/screenshots/p1-9-*`.
-
-## P1-11 · NPC có tim, Chương 1, hướng dẫn · 10/11/2026 — DONE (chưa có người chơi thử)
-- Cảnh mở đầu (TG-40): Bác Bảy trao tráp, Bá Kiến ép bán đất, người chơi chọn tình nghĩa / thực dụng.
-- 2 NPC có tim (Bác Bảy, Cô Giáo Hương): nói chuyện, tặng quà mỗi ngày, mốc 2 tim có cảnh ngắn (KT-19).
-- Sổ Gia Phả Chương 1: tưới + gặt lúa + sửa Nhà → nhận 600🪙 + 15💎 + 100 XP + thưởng nhánh.
-- Hướng dẫn 8 bước của Bác Bảy có mũi tên trên bản đồ; kiểm tự động: người mới đi hết không kẹt ở 2 cỡ màn.
-- Chưa: art NPC thật (Cô Hương mượn hình nông dân nữ), cảnh tim 4–10, server. Ảnh: `docs/screenshots/p1-11-*`.

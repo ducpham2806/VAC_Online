@@ -63,3 +63,4 @@ Quy tắc: mỗi quyết định có mã `QD-nn`, không xóa, không sửa ngh�
 | QD-97 | 22/11 | PO duyệt merge nhánh `codex/godot-pwa-cutover-preflight` vào `main`. P1-12 tiếp tục theo QD-96. | LT-13, LT-14, [Phiếu P1-12](GODOT-ONLINE.md#kiểm-trên-production) |
 | QD-98 | 30/11 | PO chọn đổi toàn bộ đồ họa VAC sang hướng low-poly tiểu cảnh theo ảnh tham chiếu, giữ góc nhìn isometric hơi chéo như ảnh 1 và 3. | AR-01, AR-60 |
 | QD-99 | 30/11 | PO duyệt hướng low-poly, yêu cầu tông ấm cúng và giữ góc isometric hơi chéo. Nối trước vào luồng thu trứng hai ô P2 cục bộ. Giữ P1 và luật thu, chưa merge main. | AR-01, AR-60 |
+| QD-34 | 30/11 | PO duyệt mức chi tiết của mẫu chuồng Gà Ri và áp sang cảnh Vườn–Ao–Chuồng P2. Giữ tông ấm, góc isometric hơi chéo và P1. Chưa merge main. | AR-01, AR-60 |
