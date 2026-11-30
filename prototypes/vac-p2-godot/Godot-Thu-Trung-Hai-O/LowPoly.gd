@@ -1,5 +1,7 @@
 extends "res://Live.gd"
 
+signal farm_requested
+
 const CoopArt := preload("res://CoopArt.gd")
 const INK := Color("#513321")
 const CREAM := Color("#fff0d1")
@@ -8,6 +10,8 @@ const COCOA := Color("#784932")
 const OCHRE := Color("#bc823e")
 const CARD_SIZE := Vector2(265, 107)
 
+var show_farm_return := false
+var farm_return_button: Button
 var art := CoopArt.new()
 var states: Array[Label] = []
 var card_style := _box(PAPER, 12)
@@ -32,12 +36,23 @@ func _ready() -> void:
 	_button_style(board_button, PAPER, INK)
 	_button_style(clock_button, PAPER, INK)
 	_button_style(motion_button, PAPER, INK)
+	if show_farm_return:
+		farm_return_button = button("Về nông trại", Vector2(25, 55), _return_to_farm)
+		farm_return_button.custom_minimum_size = Vector2(140, 54)
+		_button_style(farm_return_button, PAPER, INK)
 	motion_button.custom_minimum_size.y = 54
 	board_button.custom_minimum_size.y = 54
 	clock_button.custom_minimum_size.y = 54
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_update_controls()
+
+func _exit_tree() -> void:
+	get_viewport().size_changed.disconnect(_layout)
+
+func _return_to_farm() -> void:
+	if not busy:
+		farm_requested.emit()
 
 func _ink(control: Label, size_px: int) -> void:
 	control.add_theme_color_override("font_color", INK)
@@ -89,6 +104,8 @@ func _layout() -> void:
 
 func _update_controls() -> void:
 	super._update_controls()
+	if farm_return_button != null:
+		farm_return_button.disabled = busy
 	var rows: Array = current.get("board", []) if board_open else []
 	art.show_board(rows)
 	for slot in states.size():

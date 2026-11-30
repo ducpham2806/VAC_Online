@@ -2,6 +2,13 @@
 
 Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 30/11/2026 · Map vuông nối Chuồng P2
+- QD-35. Map vuông, tông ấm, camera trực giao hơi chéo.
+- Vào chuồng qua nút hoặc bấm công trình. Nút về khôi phục bản đồ.
+- Thu đúng ô, mở lại giữ kho và lịch từ dispatcher cục bộ.
+- Godot kiểm 24/24 ở 1280×720 và 844×390, ảnh ở phiếu.
+- Chờ nghiệm thu. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md).
+
 ## 30/11/2026 · Vườn–Ao–Chuồng P2 tăng chi tiết
 - Áp mức chi tiết được duyệt theo QD-34 sang cảnh mẫu P2.
 - Tạo chi tiết bông lúa, sen, bờ ao, Gà Ri và mái ngói.

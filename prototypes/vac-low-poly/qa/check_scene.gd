@@ -15,11 +15,13 @@ func _run() -> void:
 	var errors: PackedStringArray = []
 	if not farm.camera.projection == Camera3D.PROJECTION_ORTHOGONAL:
 		errors.append("Camera must stay orthographic")
-	for x in [-6.3, 6.3]:
-		for z in [-5.4, 5.4]:
-			var point: Vector2 = farm.camera.unproject_position(Vector3(x, -0.7, z))
-			if not window.grow(-SCREEN_MARGIN).has_point(point):
-				errors.append("Island viewport cut at " + str(point))
+	var half_side: float = farm.MAP_SIDE * 0.5
+	for x in [-half_side, half_side]:
+		for z in [-half_side, half_side]:
+			for y in [-1.02, 0.14]:
+				var point: Vector2 = farm.camera.unproject_position(Vector3(x, y, z))
+				if not window.grow(-SCREEN_MARGIN).has_point(point) or point.y > window.end.y - 71.0:
+					errors.append("Square map viewport cut at " + str(point))
 	for index in [1, 2, 0]:
 		var button: Button = farm.tabs[index]
 		var bounds := button.get_global_rect()

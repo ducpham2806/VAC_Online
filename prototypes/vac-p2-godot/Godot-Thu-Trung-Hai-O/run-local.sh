@@ -18,6 +18,16 @@ cleanup() {
 }
 trap cleanup EXIT
 cp -R "$project/" "$stage/"
+if [[ "${1:-}" == "--farm" ]]; then
+  shift
+  overview="$repo/prototypes/vac-low-poly"
+  mkdir -p "$stage/farm"
+  cp "$overview/farm.gd" "$overview/farm.tscn" "$stage/farm/"
+  cp -R "$overview/integration" "$stage/farm/"
+  sed 's|^run/main_scene=.*|run/main_scene="res://farm/integration/IntegratedFarm.tscn"|' \
+    "$stage/project.godot" > "$stage/farm-project.godot"
+  mv "$stage/farm-project.godot" "$stage/project.godot"
+fi
 node --import tsx "$project/qa/local-eggs.ts" &
 server=$!
 for _ in $(seq 1 30); do

@@ -1,5 +1,11 @@
 extends Node3D
-## A visual-only scene. Geometry uses local art units and has no game state.
+## Farm overview. Geometry uses local art units.
+
+signal coop_requested
+
+const MAP_SIDE := 12.8
+const COOP_ORIGIN := Vector3(3.15, 0.14, -2.97)
+const COOP_HITBOX := AABB(COOP_ORIGIN + Vector3(-1.18, 0, -0.87), Vector3(2.36, 1.59, 1.82))
 
 const GRASS := Color("#899154")
 const EARTH := Color("#a15c43")
@@ -29,6 +35,9 @@ func _ready() -> void:
 	_select_region(0)
 	get_viewport().size_changed.connect(_fit_camera)
 	_fit_camera()
+
+func _exit_tree() -> void:
+	get_viewport().size_changed.disconnect(_fit_camera)
 
 func _make_meshes() -> void:
 	var box := BoxMesh.new()
@@ -115,6 +124,8 @@ func _make_lighting() -> void:
 	camera.look_at(Vector3(0.0, 0.3, 0.0))
 	var sky := WorldEnvironment.new()
 	sky.environment = Environment.new()
+	sky.environment.background_mode = Environment.BG_COLOR
+	sky.environment.background_color = Color("#e9d5b4")
 	sky.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	sky.environment.ambient_light_color = Color("#f4e9d7")
 	sky.environment.ambient_light_energy = 0.48
@@ -128,19 +139,23 @@ func _make_lighting() -> void:
 
 func _fit_camera() -> void:
 	var viewport := get_viewport().get_visible_rect().size
-	var aspect := viewport.x / maxf(viewport.y, 1.0)
+	var height := maxf(viewport.y, 1.0)
+	var aspect := maxf(viewport.x / height, 0.01)
 	# A shallow window reserves more vertical room for the unscaled HUD.
-	camera.size = maxf(lerpf(11.2, 12.8, 1.0 - smoothstep(390.0, 540.0, viewport.y)), 16.5 / aspect)
+	camera.size = maxf(lerpf(12.3, 13.8, 1.0 - smoothstep(390.0, 540.0, viewport.y)), 18.8 / aspect)
+	camera.v_offset = 0.0
+	var front := camera.unproject_position(Vector3(MAP_SIDE * 0.5, -1.02, MAP_SIDE * 0.5))
+	# Fit the visible front corner above the tab bar.
+	camera.v_offset = minf(0.0, (viewport.y - 74.0 - front.y) * camera.size / height)
 
 func _make_farm() -> void:
-	var base_turn := Vector3(0, PI / 24, 0)
-	_piece("edge", Vector3(0, -0.94, 0), Vector3(14.7, 0.12, 11.67), EARTH.darkened(0.22), base_turn)
-	_piece("edge", Vector3(0, -0.46, 0), Vector3(15.1, 1.0, 12.0), EARTH, base_turn)
-	_piece("edge", Vector3(0, 0.03, 0), Vector3(15.15, 0.21, 12.05), GRASS, base_turn)
+	_piece("box", Vector3(0, -0.96, 0), Vector3(MAP_SIDE, 0.12, MAP_SIDE), EARTH.darkened(0.22))
+	_piece("box", Vector3(0, -0.43, 0), Vector3(MAP_SIDE, 0.94, MAP_SIDE), EARTH)
+	_piece("box", Vector3(0, 0.088, 0), Vector3(MAP_SIDE, 0.104, MAP_SIDE), GRASS)
 	_piece("box", Vector3(0, 0.145, 0.1), Vector3(1.65, 0.02, 9.7), PATH)
 	_piece("box", Vector3(0, 0.15, -0.82), Vector3(10.65, 0.028, 1.3), PATH)
 	_house(Vector3(-2.65, 0.14, -2.8), false)
-	_house(Vector3(3.15, 0.14, -2.97), true)
+	_house(COOP_ORIGIN, true)
 	_clay_jar(Vector3(-3.94, 0.14, -1.47), 1.0)
 	_clay_jar(Vector3(-4.24, 0.14, -1.25), 0.72)
 	for field_x in [-4.5, -2.32]:
@@ -303,7 +318,7 @@ func _make_hud() -> void:
 		tab.add_theme_stylebox_override("normal", _rounded(Color("#f4e5c2")))
 		tab.add_theme_stylebox_override("hover", _rounded(Color("#fff0d0")))
 		tab.add_theme_stylebox_override("pressed", _rounded(Color("#486544")))
-		tab.pressed.connect(_select_region.bind(index))
+		tab.pressed.connect(_pick_region.bind(index))
 		bar.add_child(tab)
 		tabs.append(tab)
 	var badge := PanelContainer.new()
@@ -325,6 +340,20 @@ func _rounded(color: Color) -> StyleBoxFlat:
 	style.content_margin_top = 8
 	style.content_margin_bottom = 8
 	return style
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT or event.pressed:
+		return
+	var ray_origin := camera.project_ray_origin(event.position)
+	var direction := camera.project_ray_normal(event.position)
+	if COOP_HITBOX.intersects_ray(ray_origin, direction) != null:
+		_pick_region(2)
+		get_viewport().set_input_as_handled()
+
+func _pick_region(index: int) -> void:
+	_select_region(index)
+	if index == 2:
+		coop_requested.emit()
 
 func _select_region(index: int) -> void:
 	tabs[index].set_pressed_no_signal(true)
