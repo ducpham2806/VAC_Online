@@ -29,12 +29,21 @@ func _select(view: CanvasLayer, id: String, prefix := false) -> bool:
 			return true
 	return false
 
-func _perform(view: CanvasLayer) -> bool:
+func _perform(view: CanvasLayer, expected_confirmation := "") -> bool:
 	await process_frame
+	var before: Dictionary = view.snapshot.duplicate(true)
 	_press(view.run)
-	if not view.pending_confirm.is_empty():
-		_check(not view.busy and view.run.text == "Xác nhận", "Gold-spending work asks for confirmation")
+	if not expected_confirmation.is_empty():
+		var waiting: bool = view.pending_confirm == expected_confirmation and not view.busy and view.run.text == "Xác nhận"
+		_check(waiting, "First press previews and waits for " + expected_confirmation)
+		_check(view.snapshot == before, "First press preserves all balances and plots")
+		if not waiting:
+			await _wait_work(view)
+			return false
 		_press(view.run)
+	elif not view.pending_confirm.is_empty():
+		_check(false, "Unexpected confirmation for ordinary work")
+		return false
 	await _wait_work(view)
 	return view.last_ok
 
@@ -42,7 +51,8 @@ func _job(view: CanvasLayer, id: String, succeed := true, prefix := false) -> vo
 	var found := _select(view, id, prefix)
 	_check(found, "Offers work " + id)
 	if found:
-		var accepted := await _perform(view)
+		var required := id if id.begins_with("repair:") or id.begins_with("reclaim:") else ""
+		var accepted := await _perform(view, required)
 		_check(accepted == succeed, "Expected result for " + id + " · " + view.feedback.text)
 
 func _stock(view: CanvasLayer, id: String) -> int:
