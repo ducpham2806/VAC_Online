@@ -1,9 +1,9 @@
-# Bàn giao · 30/11/2026 · P2 Đợt 1
+# Bàn giao · 01/12/2026 · P2 Đợt 1
 
 ## Tiếp theo
+- Ứng viên chơi thử P2 phục hồi từ các bản vá bàn giao, nền `cbe967e`. Đã xuất Web riêng với hồ sơ giả, có năm GLB mới và QA Bếp/Kho, Vườn, Ao, Chuồng, Điền trang, HTX, NPC và Gia Phả. [Cách xuất và kiểm](../prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview).
+- Đối chiếu thêm WebGL2, click và hiển thị ở 1280×720 và 844×390, rồi thử iPhone/Android. Bằng chứng hiện có gồm native headless, HTTP loopback và Node VM. ADR-003 chờ xử lý riêng.
 - Gói P2 đã merge vào main ở `2af7f20`. Vercel Preview riêng đã lên theo QD-43. [Link và phiếu](qa/P2-GOI-MAP-2026-11-30.md#vercel-preview-cho-điện-thoại). PO đã duyệt đưa phần đóng gói Web vào main theo QD-44. Chờ thử trên iPhone và Android.
-- PO nghiệm thu Vườn theo QD-38. Đã nối bảng HTX dùng chung kho với Vườn–Ao–Chuồng trên nhánh `codex/p2-square-farm-htx-20261130`. [Cách mở và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu HTX trên map.
-- PO duyệt mức chi tiết Gà Ri theo QD-34. Đã áp vào cảnh mẫu Vườn–Ao–Chuồng, nhánh `codex/p2-vac-mesh-detail-20261130`. [Cách mở, QA và ảnh](../prototypes/vac-low-poly/README.md). Chờ nghiệm thu cảnh P2.
 - Đồ họa low-poly ấm đã nối vào luồng thu trứng Gà Ri hai ô P2 cục bộ theo QD-99, nhánh `codex/p2-egg-low-poly-20261130`. [Cách chạy và QA](../prototypes/vac-p2-godot/README.md#thu-trứng-gà-ri-trên-p2-cục-bộ). Chờ PO nghiệm thu. Mẫu Vườn–Ao–Chuồng vẫn ở [cảnh riêng](../prototypes/vac-low-poly/README.md).
 - Theo quyết định PO ngày 30/11, dừng vòng hourly của VAC. [Bàn giao P2 và cách kiểm](archive/VAC-P2-BAN-GIAO-2026-11-30.md); [nhật ký từng lượt](archive/WORKLOG-2026-11-30-P2-BAN-GIAO.md). Các mẫu rời không được tuyến P1 import, không phải điều kiện phát hành.
 - [Cảnh Godot P2 tách rời](../prototypes/vac-p2-godot/README.md) và QA dispatcher cục bộ đã được gom để nối việc; [bàn giao đầy đủ các lượt](archive/SESSION-HANDOFF-2026-11-29-P2-LOOP.md). Mốc mới: dấu phiếu HTX, hoạt ảnh quà hàng xóm, hơi Bếp Củi; những hiệu ứng này chưa tích hợp vào tuyến chơi chính.

@@ -35,12 +35,57 @@ Thêm `--script res://farm/integration/check_farm_bundle.gd` vào lệnh trên �
 
 [Phiếu nghiệm thu ăn Cơm Trắng](../../docs/qa/P2-AN-COM-2026-11-30.md) · [Phiếu nghiệm thu Bếp Củi](../../docs/qa/P2-BEP-CUI-2026-11-30.md) · [Phiếu nghiệm thu Kho](../../docs/qa/P2-KHO-MAP-2026-11-30.md) · [Map có quầy HTX](../../docs/screenshots/p2-vac-htx-map-1280x720.png) · [Phiếu nghiệm thu HTX](../../docs/qa/P2-HTX-MAP-2026-11-30.md)
 
-## Xuất Web cho Vercel Preview
+## Mô hình 3D trong Bếp, Vườn và Ao
 
-Cài Web export template của Godot 4.7.2 và chạy từ thư mục gốc với một thư mục đích trống.
+Nồi Đất, Bát Cơm, lúa đang lớn, lúa chín và Cá Rô Đồng dùng GLB theo QD-98/AR-60. Mã nguồn Blender nằm trong thư mục [art](art/). Bát chỉ hiện khi món chín. Gặt ô lúa đưa riêng ô đó về đất trống. Cá dùng chung một mô hình ở ba ô Ao và đổi cỡ ở mốc thu.
+
+Để kiểm nhập GLB, số bề mặt, bounds và điểm neo, chạy từ gốc repo:
 
 ```sh
-bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/build-web.sh /tmp/vac-p2-preview
+project=prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+bash "$project/stage.sh" "$stage" --farm
+"${GODOT_BIN:-godot}" --headless --path "$stage" --editor --import
+"${GODOT_BIN:-godot}" --headless --path "$stage" --script res://qa/check_imported_models.gd
+```
+
+Launcher với `--farm --headless --script` chạy được các ca `res://farm/integration/check_farm_kitchen_reentry.gd`, `check_farm_inventory_lifecycle.gd` và `check_farm_pond_models.gd` cùng thư mục, dùng hồ sơ mặc định. Tín hiệu headless kiểm trạng thái qua dispatcher loopback. Ảnh render và thao tác thật cần kiểm riêng.
+
+## Xuất Web cho Vercel Preview
+
+Từ gốc repo đã cài dependency, kiểm `godot --version` đúng 4.7.2.stable. Tải `Godot_v4.7.2-stable_export_templates.tpz` và `SHA512-SUMS.txt` từ [bản phát hành Godot chính thức](https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable) vào cùng thư mục. Đặt `download_dir` thành đường dẫn tuyệt đối tới thư mục đó. Chạy trong Bash:
+
+```bash
+set -eu -o pipefail
+tpz=Godot_v4.7.2-stable_export_templates.tpz
+(cd "$download_dir" && awk -v f="$tpz" '$2 == f { print; n++ } END { if (n != 1) exit 1 }' SHA512-SUMS.txt | sha512sum --check --strict)
+
+run_dir=$(mktemp -d)
+export XDG_DATA_HOME="$run_dir/data" XDG_CONFIG_HOME="$run_dir/config" XDG_CACHE_HOME="$run_dir/cache"
+templates="$XDG_DATA_HOME/godot/export_templates/4.7.2.stable"
+mkdir -p "$templates" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$run_dir/site"
+unzip -j "$download_dir/$tpz" 'templates/web_nothreads_debug.zip' 'templates/web_nothreads_release.zip' -d "$templates"
+bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/build-web.sh "$run_dir/site"
+for file in index.html index.js index.wasm index.pck p2-engine.js vercel.json; do
+  test -s "$run_dir/site/$file"
+done
+python3 -m http.server 4173 --bind 127.0.0.1 --directory "$run_dir/site"
+```
+
+Lệnh checksum kiểm toàn bộ TPZ theo dòng có tên tệp khớp chính xác trong manifest. Mở `http://127.0.0.1:4173/` bằng Chromium có WebGL2 ở 1280×720 và 844×390. Kiểm tài nguyên JS/Wasm/PCK tải thành công, ghi lỗi console nếu có, thử thu sớm, thu ô chín một lần rồi tải lại và mở Kho để đối chiếu số lúa. Ghi kết quả từng cỡ màn và phân biệt mô phỏng chạm với máy thật.
+
+Kiểm đủ 11 phản hồi HTTP và chạy bridge Bếp/Kho với bộ nhớ giả trong Node VM:
+
+```sh
+node prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/qa/check-web-export.mjs "$run_dir/site"
+```
+
+Thêm `--manifest /đường/dẫn/SHA256SUMS` để đối chiếu toàn bộ tệp với bản xuất đã xác minh. Thu bằng chứng khởi động WebGL2 ở hai cỡ bằng runner Python khi có Playwright và Chromium chạy sandbox:
+
+```sh
+python3 prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/qa/check_web_browser.py \
+  "$run_dir/site" "$run_dir/browser-evidence" --source-ref "$(git rev-parse HEAD)"
 ```
 
 Chỉ triển khai thư mục đích vào môi trường Preview. [Bản đã triển khai và kết quả kiểm](../../docs/qa/P2-GOI-MAP-2026-11-30.md#vercel-preview-cho-điện-thoại).

@@ -3,8 +3,8 @@ extends "res://CoopArt.gd"
 const RICE_PLOTS := [Vector3(-2.13, 0.20, 0.28), Vector3(2.13, 0.20, 0.28)]
 const SOIL := Color("#855039")
 const GRASS := Color("#8d985a")
-const SEEDLING := Color("#698640")
-const RIPE_LEAF := Color("#939a48")
+const GROWING_RICE := preload("res://asset/lua-dang-lon.glb")
+const RIPE_RICE := preload("res://asset/lua-chin.glb")
 var green_stalks: Array[Node3D] = []
 var gold_stalks: Array[Node3D] = []
 
@@ -43,25 +43,15 @@ func _build_slots() -> void:
 			var z := (row - 2) * 0.68
 			_piece(plot, "box", Vector3(0, 0.09, z), Vector3(3.21, 0.024, 0.36),
 				SOIL.lightened(0.16 + (row % 2) * 0.04))
-		var green := _group(plot, Vector3.UP * 0.10)
-		var ripe := _group(plot, Vector3.UP * 0.10)
-		for column in 5:
-			for row in 5:
-				var root := Vector3((column - 2) * 0.61, 0, (row - 2) * 0.68)
-				_stalk(green, root, false)
-				_stalk(ripe, root, true)
-		green_stalks.append(green)
-		gold_stalks.append(ripe)
+		green_stalks.append(_mount_rice(plot, GROWING_RICE))
+		gold_stalks.append(_mount_rice(plot, RIPE_RICE))
 
-func _stalk(group: Node3D, at: Vector3, ripe: bool) -> void:
-	var height := 0.43 if ripe else 0.29
-	var leaf := RIPE_LEAF if ripe else SEEDLING
-	for angle in [-0.44, 0.27]:
-		_piece(group, "cone", at + Vector3(angle * 0.19, height * 0.40, 0), Vector3(0.082, height, 0.075),
-			leaf, Vector3(0.10, 0, angle))
-	if ripe:
-		_piece(group, "round", at + Vector3(0.055, 0.39, 0.018), Vector3(0.105, 0.20, 0.091),
-			Color("#ddad4f"), Vector3(0.14, 0.0, -0.47))
+func _mount_rice(plot: Node3D, model: PackedScene) -> Node3D:
+	var rice := model.instantiate() as Node3D
+	rice.position = Vector3.UP * 0.10
+	rice.visible = false
+	plot.add_child(rice)
+	return rice
 
 func show_board(board: Array) -> void:
 	for slot in RICE_PLOTS.size():

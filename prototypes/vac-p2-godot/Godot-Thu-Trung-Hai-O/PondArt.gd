@@ -4,6 +4,8 @@ const WATER_SLOTS := [Vector3(-2.85, 0.19, 0.9), Vector3(0, 0.19, 0.9), Vector3(
 const WATER := Color("#407d75")
 const BANK := Color("#9a8b59")
 const REED := Color("#718348")
+const PERCH := preload("res://asset/ca-ro-dong.glb")
+const GROWING_SCALE := Vector3.ONE * 0.74
 var fish_models: Array[Node3D] = []
 var ripples: Array[Node3D] = []
 
@@ -48,21 +50,21 @@ func _build_slots() -> void:
 		var ripple := _group(anchor, Vector3.UP * 0.047)
 		_piece(ripple, "braid", Vector3.ZERO, Vector3(1.42, 0.025, 0.90), Color("#aad0ad"))
 		ripples.append(ripple)
-		var fish := _group(anchor, Vector3.UP * 0.135)
+		var fish := PERCH.instantiate() as Node3D
+		fish.position = Vector3.UP * 0.135
 		fish.rotation.y = -0.31
-		var scales := Color("#9c9a52") if slot == 0 else Color("#85924f")
-		_piece(fish, "round", Vector3(0, 0, 0), Vector3(0.83, 0.18, 0.38), scales)
-		_piece(fish, "round", Vector3(-0.48, 0.01, 0.015), Vector3(0.26, 0.052, 0.28),
-			scales.darkened(0.21), Vector3(0, 0, -0.25))
-		_piece(fish, "round", Vector3(-0.045, 0.062, -0.065), Vector3(0.36, 0.16, 0.14),
-			scales.darkened(0.16), Vector3(0.32, 0, 0.1))
-		_piece(fish, "round", Vector3(0.29, 0.055, 0.104), Vector3(0.08, 0.065, 0.065), TIMBER.darkened(0.43))
+		fish.visible = false
+		anchor.add_child(fish)
 		fish_models.append(fish)
+		ripple.visible = false
 
 func show_board(board: Array) -> void:
 	for slot in WATER_SLOTS.size():
-		fish_models[slot].visible = not board.is_empty() and board[slot].stocked
-		ripples[slot].visible = fish_models[slot].visible and board[slot].mature
+		var stocked: bool = not board.is_empty() and board[slot].stocked
+		var mature: bool = stocked and board[slot].mature
+		fish_models[slot].visible = stocked
+		fish_models[slot].scale = Vector3.ONE if mature else GROWING_SCALE
+		ripples[slot].visible = mature
 
 func project_slot(slot: int, offset: Vector3) -> Vector2:
 	return camera.unproject_position(WATER_SLOTS[slot] + offset)

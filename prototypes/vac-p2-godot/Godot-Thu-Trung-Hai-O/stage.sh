@@ -5,7 +5,7 @@ project=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$project/../../.." && pwd)
 stage=$1
 shift
-cp -R "$project/" "$stage/"
+cp -R "$project/." "$stage/"
 if [[ "${1:-}" == "--farm" ]]; then
   overview="$repo/prototypes/vac-low-poly"
   mkdir -p "$stage/farm"
