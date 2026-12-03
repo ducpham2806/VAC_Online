@@ -1,11 +1,13 @@
 # Tóm tắt việc đã hoàn tất
 
-Kết quả theo module. [Thành quả đã lưu trữ](archive/COMPLETED-2026-11.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
+Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
-## 01/12/2026 · Bản chơi thử P2
-- Gom năm GLB Bếp, Vườn, Ao và hồi quy P2.
-- Xuất Godot Web 4.7.2; kiểm 11 tệp và bridge. Chờ WebGL2 và máy thật.
-- [Cách xuất và kiểm](../prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview).
+## 03/12/2026 · Lò đất Bếp Củi
+- GLB và Blender.
+- Hốc, bệ và củi.
+- Hai ảnh studio.
+- Chờ gắn cảnh.
+- [Phiếu QA](qa/P2-CLAY-WOOD-STOVE.md).
 
 ## 30/11/2026 · Vercel Preview P2
 - Đã triển khai bản Web riêng từ gói `2af7f20` theo QD-43. PO duyệt merge theo QD-44.
