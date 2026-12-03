@@ -2,10 +2,11 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
-## 03/12/2026 · Gộp mẫu 3D VAC P2
-- Năm mẫu rời gồm ba phần Điền chủ và hai mẫu Bếp.
-- Không đổi luật hay tuyến chơi.
-- [Phiếu nghiệm thu và ref](qa/P2-ART-BACKLOG-MERGE-2026-12-03.md).
+## 03/12/2026 · Sàn đất nện Bếp Củi
+- Có sàn GLB rời.
+- Giữ cao độ đặt đạo cụ.
+- Chờ xem khi lắp cảnh.
+- [Phiếu mẫu](qa/P2-KITCHEN-EARTHEN-FLOOR.md).
 
 ## 30/11/2026 · Vercel Preview P2
 - Đã triển khai bản Web riêng từ gói `2af7f20` theo QD-43. PO duyệt merge theo QD-44.
