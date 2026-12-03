@@ -2,11 +2,11 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
-## 03/12/2026 · Gom bàn giao VAC P2
-- Thêm 10 đầu ra đã kiểm.
-- Bàn soạn được kiểm cao độ bát.
-- Mẫu rời chờ gắn cảnh.
-- [Phạm vi và bằng chứng](qa/P2-REVIEWED-ADDENDUM-2026-12-03.md).
+## 03/12/2026 · LT-02 · Khung đỡ mái Bếp Củi
+- GLB rời tái xuất khớp byte.
+- Godot kiểm bao và khoảng thông.
+- Chờ duyệt để gắn vào cảnh.
+- [Phiếu kiểm](qa/P2-KITCHEN-ROOF-FRAME.md).
 
 ## 30/11/2026 · Vercel Preview P2
 - Đã triển khai bản Web riêng từ gói `2af7f20` theo QD-43. PO duyệt merge theo QD-44.
