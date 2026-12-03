@@ -1,5 +1,11 @@
 # Thành quả tháng 12/2026
 
+## 03/12/2026 · Mái và sàn Bếp Củi
+- Hai GLB rời đã kiểm.
+- Mái 11 gờ, sàn 81 tia.
+- Chờ duyệt khi lắp cảnh.
+- [Mái](../qa/P2-KITCHEN-CLAY-ROOF.md) · [Sàn](../qa/P2-KITCHEN-EARTHEN-FLOOR.md).
+
 ## 03/12/2026 · Gộp mẫu 3D VAC P2
 - Năm mẫu rời gồm ba phần Điền chủ và hai mẫu Bếp.
 - Không đổi luật hay tuyến chơi.

@@ -2,11 +2,11 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
-## 03/12/2026 · Mái và sàn Bếp Củi
-- Hai GLB rời đã kiểm.
-- Mái 11 gờ, sàn 81 tia.
-- Chờ duyệt khi lắp cảnh.
-- [Mái](qa/P2-KITCHEN-CLAY-ROOF.md) · [Sàn](qa/P2-KITCHEN-EARTHEN-FLOOR.md).
+## 03/12/2026 · Mẹt tre tròn Bếp Củi
+- Mẫu GLB rời và nguồn Blender.
+- Vành nổi bao mặt nan đan.
+- Chờ duyệt vị trí trong Bếp.
+- [Phiếu mẫu](qa/P2-KITCHEN-BAMBOO-TRAY.md).
 
 ## 30/11/2026 · Vercel Preview P2
 - Đã triển khai bản Web riêng từ gói `2af7f20` theo QD-43. PO duyệt merge theo QD-44.
