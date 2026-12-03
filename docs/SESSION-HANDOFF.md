@@ -1,7 +1,7 @@
-# Bàn giao · 01/12/2026 · P2 Đợt 1
+# Bàn giao · 03/12/2026 · P2 Đợt 1
 
 ## Tiếp theo
-- Ứng viên chơi thử P2 phục hồi từ các bản vá bàn giao, nền `cbe967e`. Đã xuất Web riêng với hồ sơ giả, có năm GLB mới và QA Bếp/Kho, Vườn, Ao, Chuồng, Điền trang, HTX, NPC và Gia Phả. [Cách xuất và kiểm](../prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview).
+- [Bàn giao P2 ngày 03/12](qa/P2-REVIEWED-ADDENDUM-2026-12-03.md) gom thêm mẫu rời và công cụ QA. [Kiểm gói Web](../prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview).
 - Đối chiếu thêm WebGL2, click và hiển thị ở 1280×720 và 844×390, rồi thử iPhone/Android. Bằng chứng hiện có gồm native headless, HTTP loopback và Node VM. ADR-003 chờ xử lý riêng.
 - Gói P2 đã merge vào main ở `2af7f20`. Vercel Preview riêng đã lên theo QD-43. [Link và phiếu](qa/P2-GOI-MAP-2026-11-30.md#vercel-preview-cho-điện-thoại). PO đã duyệt đưa phần đóng gói Web vào main theo QD-44. Chờ thử trên iPhone và Android.
 - Đồ họa low-poly ấm đã nối vào luồng thu trứng Gà Ri hai ô P2 cục bộ theo QD-99, nhánh `codex/p2-egg-low-poly-20261130`. [Cách chạy và QA](../prototypes/vac-p2-godot/README.md#thu-trứng-gà-ri-trên-p2-cục-bộ). Chờ PO nghiệm thu. Mẫu Vườn–Ao–Chuồng vẫn ở [cảnh riêng](../prototypes/vac-low-poly/README.md).
