@@ -103,3 +103,9 @@
 - Đề xuất giữ Phaser 3. Kết quả và căn cứ ở WORKLOG.
 - Ghi nhận cần kiểm điểm vào PWA khi phát hành P1 theo LT-13.
 - Chờ PO chọn bước triển khai. Đây là tư vấn kỹ thuật cho lộ trình hiện tại.
+
+## Vật nuôi, Bếp, đơn HTX trong Godot · 15/11/2026 · ccr-b91fc534-n2yctl
+- Chỗ nuôi gà, vịt, cá; chọn giống; Kho; Bếp Củi và Nồi Đất; bảng đơn HTX theo LT-14 bước 3.
+- Kiểm bằng `tools/qa/godot-p1-9-flow.sh` (41 bước) và Chrome hai cỡ. Ảnh `docs/screenshots/godot-p1-9-*`.
+- Bản ghim Game Studio lên `fa7b1db`, 125 skill. Cách cập nhật ở docs/studio/INSTALLATION.md.
+- PO duyệt, đã merge `main` tại `225f9b5`. Chưa thử Supabase thật và điện thoại.

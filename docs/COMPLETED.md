@@ -2,6 +2,13 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 03/12/2026 · Sáu mẫu 3D P2
+- [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.
+- [Khóm tre](qa/P2-BAMBOO-GROVE-3D.md) và [Bụi hoa](qa/P2-AR60-FIELD-FLOWER-TUFT.md) là mẫu trang trí.
+- [Cải Xanh](qa/P2-AR60-MUSTARD-GREENS.md) và [Ngô Nếp](qa/P2-AR60-WAXY-CORN.md) là mẫu cây trưởng thành.
+- [Mẹt Tre](qa/P2-KITCHEN-BAMBOO-TRAY.md) đã kiểm tỷ lệ và vành.
+- Chưa đặt vào cảnh, thay luật chơi hay thử thiết bị.
+
 ## 03/12/2026 · Mái và sàn Bếp Củi
 - Hai GLB rời đã kiểm.
 - Mái 11 gờ, sàn 81 tia.
@@ -149,9 +156,3 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Motion 35/35, Chương 1 50/50, P1-9 41/41, Chrome hai cỡ qua.
 - Typecheck, 305 test, build, test art qua. Đã merge, chưa phát hành.
 - [Scene nông trại đã merge](archive/COMPLETED-2026-11.md). Tiếp LT-14.
-
-## Vật nuôi, Bếp, đơn HTX trong Godot · 15/11/2026 · ccr-b91fc534-n2yctl
-- Chỗ nuôi gà, vịt, cá; chọn giống; Kho; Bếp Củi và Nồi Đất; bảng đơn HTX theo LT-14 bước 3.
-- Kiểm bằng `tools/qa/godot-p1-9-flow.sh` (41 bước) và Chrome hai cỡ. Ảnh `docs/screenshots/godot-p1-9-*`.
-- Bản ghim Game Studio lên `fa7b1db`, 125 skill. Cách cập nhật ở docs/studio/INSTALLATION.md.
-- PO duyệt, đã merge `main` tại `225f9b5`. Chưa thử Supabase thật và điện thoại.
