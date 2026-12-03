@@ -1,0 +1,196 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://art/kitchen_roof_frame.glb" id="1_frame"]
+
+[ext_resource type="PackedScene" path="res://art/clay_wood_stove.glb" id="2_stove"]
+
+[ext_resource type="PackedScene" path="res://art/kitchen_clay_pot.glb" id="3_pot"]
+
+[ext_resource type="PackedScene" path="res://art/kitchen_prep_table.glb" id="4_table"]
+
+[ext_resource type="PackedScene" path="res://editor/assets/bat-com.glb" id="5_bowl"]
+
+[ext_resource type="PackedScene" path="res://art/kitchen_earthenware_jar.glb" id="6_jar"]
+
+[sub_resource type="StandardMaterial3D" id="EarthBase"]
+albedo_color = Color(0.525490, 0.262745, 0.184314, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="WorkFloor"]
+albedo_color = Color(0.682353, 0.584314, 0.388235, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="ClayRoof"]
+albedo_color = Color(0.682353, 0.341176, 0.239216, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="ClayTileA"]
+albedo_color = Color(0.682353, 0.341176, 0.239216, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="ClayTileB"]
+albedo_color = Color(0.698039, 0.368627, 0.270588, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="ClayTileC"]
+albedo_color = Color(0.709804, 0.396078, 0.301961, 1)
+roughness = 0.94
+
+[sub_resource type="BoxMesh" id="EarthBaseMesh"]
+material = SubResource("EarthBase")
+size = Vector3(5.7, 0.65, 4.6)
+
+[sub_resource type="BoxMesh" id="WorkFloorMesh"]
+material = SubResource("WorkFloor")
+size = Vector3(5.7, 0.10, 4.6)
+
+[sub_resource type="BoxMesh" id="RoofSlabMesh"]
+material = SubResource("ClayRoof")
+size = Vector3(4.92, 0.13, 1.36)
+
+[sub_resource type="CylinderMesh" id="RoofTileA"]
+material = SubResource("ClayTileA")
+top_radius = 0.0345
+bottom_radius = 0.0345
+height = 1.29
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="RoofTileB"]
+material = SubResource("ClayTileB")
+top_radius = 0.0345
+bottom_radius = 0.0345
+height = 1.29
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="RoofTileC"]
+material = SubResource("ClayTileC")
+top_radius = 0.0345
+bottom_radius = 0.0345
+height = 1.29
+radial_segments = 12
+rings = 0
+
+[sub_resource type="Environment" id="WarmEnvironment"]
+background_mode = 1
+background_color = Color(0.913725, 0.835294, 0.705882, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.956863, 0.913725, 0.843137, 1)
+ambient_light_energy = 0.48
+
+[node name="KitchenEditable" type="Node3D"]
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="EarthBase" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, -0.35, 0)
+mesh = SubResource("EarthBaseMesh")
+
+[node name="WorkFloor" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, 0.02, 0)
+mesh = SubResource("WorkFloorMesh")
+
+[node name="KitchenRoofFrame" parent="Architecture" instance=ExtResource("1_frame")]
+position = Vector3(0, 0.05, -1.4)
+
+[node name="Roof" type="Node3D" parent="Architecture"]
+
+[node name="RoofSlab" type="MeshInstance3D" parent="Architecture/Roof"]
+position = Vector3(0, 2.1, -1.59)
+rotation = Vector3(0.2, 0, 0)
+mesh = SubResource("RoofSlabMesh")
+
+[node name="RaisedTiles" type="Node3D" parent="Architecture/Roof"]
+
+[node name="Tile01" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(-2.15, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileA")
+
+[node name="Tile02" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(-1.72, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileB")
+
+[node name="Tile03" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(-1.29, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileC")
+
+[node name="Tile04" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(-0.86, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileA")
+
+[node name="Tile05" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(-0.43, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileB")
+
+[node name="Tile06" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(0.00, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileC")
+
+[node name="Tile07" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(0.43, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileA")
+
+[node name="Tile08" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(0.86, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileB")
+
+[node name="Tile09" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(1.29, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileC")
+
+[node name="Tile10" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(1.72, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileA")
+
+[node name="Tile11" type="MeshInstance3D" parent="Architecture/Roof/RaisedTiles"]
+position = Vector3(2.15, 2.173, -1.59)
+rotation = Vector3(1.770796327, 0, 0)
+mesh = SubResource("RoofTileB")
+
+[node name="Workstation" type="Node3D" parent="."]
+
+[node name="ClayWoodStove" parent="Workstation" instance=ExtResource("2_stove")]
+position = Vector3(-0.43, 0.05, 0.23)
+
+[node name="NoiDat" parent="Workstation" instance=ExtResource("3_pot")]
+position = Vector3(-0.43, 0.765, 0.28)
+
+[node name="PrepTable" parent="Workstation" instance=ExtResource("4_table")]
+position = Vector3(1.63, 0.065, 0.23)
+
+[node name="BatCom" parent="Workstation" instance=ExtResource("5_bowl")]
+position = Vector3(1.59, 1.12, 0.24)
+
+[node name="EarthenwareJar" parent="Workstation" instance=ExtResource("6_jar")]
+position = Vector3(2.1, 0.06, -0.81)
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting"]
+environment = SubResource("WarmEnvironment")
+
+[node name="Sun" type="DirectionalLight3D" parent="Lighting"]
+rotation_degrees = Vector3(-50, -36, 0)
+light_color = Color(1.000000, 0.913725, 0.768627, 1)
+light_energy = 0.73
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="Lighting"]
+position = Vector3(7.45, 7.65, 10.1)
+rotation = Vector3(-0.495587176, 0.628506179, 0)
+projection = 1
+size = 6.25
+current = true
+
+[editable path="Workstation/NoiDat"]
