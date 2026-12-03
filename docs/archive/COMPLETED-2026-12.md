@@ -1,5 +1,10 @@
 # Thành quả tháng 12/2026
 
+## 03/12/2026 · Gộp mẫu 3D VAC P2
+- Năm mẫu rời gồm ba phần Điền chủ và hai mẫu Bếp.
+- Không đổi luật hay tuyến chơi.
+- [Phiếu nghiệm thu và ref](../qa/P2-ART-BACKLOG-MERGE-2026-12-03.md).
+
 ## 03/12/2026 · Gom bàn giao VAC P2
 - Thêm 10 đầu ra đã kiểm.
 - Bàn soạn được kiểm cao độ bát.
