@@ -1,0 +1,2797 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://art/farmer_work_shirt.glb" id="1_rwn0j"]
+[ext_resource type="PackedScene" path="res://art/farmer_head.glb" id="2_il1m4"]
+[ext_resource type="PackedScene" path="res://art/farmer_conical_hat.glb" id="3_75x16"]
+[ext_resource type="PackedScene" path="res://art/farmer_trouser_leg.glb" id="4_0g1nd"]
+[ext_resource type="PackedScene" path="res://art/farmer_work_sleeve.glb" id="5_ksa32"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fkqe1"]
+resource_name = "Mau_7e4834"
+albedo_color = Color(0.49411765, 0.28235295, 0.20392157, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_o8b77"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6bewo"]
+resource_name = "Mau_a15c43"
+albedo_color = Color(0.6313726, 0.36078432, 0.2627451, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ocgbg"]
+resource_name = "Mau_899154"
+albedo_color = Color(0.5372549, 0.5686275, 0.32941177, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mxo4t"]
+resource_name = "Mau_d2ad77"
+albedo_color = Color(0.8235294, 0.6784314, 0.46666667, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6h7j7"]
+resource_name = "Mau_7f4935"
+albedo_color = Color(0.49803922, 0.28627452, 0.20784314, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ln3j7"]
+resource_name = "Mau_929748"
+albedo_color = Color(0.57254905, 0.5921569, 0.28235295, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_580uy"]
+top_radius = 0.0
+height = 1.0
+radial_segments = 8
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1rmik"]
+resource_name = "Mau_e6bf58"
+albedo_color = Color(0.9019608, 0.7490196, 0.34509805, 1)
+roughness = 0.92
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_fwgox"]
+_surfaces = [{
+"aabb": AABB(-0.47552827, -0.5, -0.47552827, 0.95105654, 1, 0.95105654),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 240,
+"vertex_data": PackedByteArray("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")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhitf"]
+resource_name = "Mau_d7a94e"
+albedo_color = Color(0.84313726, 0.6627451, 0.30588236, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8mu7v"]
+resource_name = "Mau_63683c"
+albedo_color = Color(0.3882353, 0.40784314, 0.23529412, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s326n"]
+resource_name = "Mau_ba854d"
+albedo_color = Color(0.7294118, 0.52156866, 0.3019608, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t68xn"]
+height = 1.0
+radial_segments = 16
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fwqky"]
+resource_name = "Mau_938574"
+albedo_color = Color(0.5764706, 0.52156866, 0.45490196, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qsfiu"]
+resource_name = "Mau_ae633f"
+albedo_color = Color(0.68235296, 0.3882353, 0.24705882, 1)
+roughness = 0.92
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rflqp"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.5, -0.5, 1, 1, 1),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 576,
+"vertex_data": PackedByteArray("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")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2jh2o"]
+resource_name = "Mau_b46f4e"
+albedo_color = Color(0.7058824, 0.43529412, 0.30588236, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wreso"]
+resource_name = "Mau_694931"
+albedo_color = Color(0.4117647, 0.28627452, 0.19215687, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trsi8"]
+resource_name = "Mau_657948"
+albedo_color = Color(0.39607844, 0.4745098, 0.28235295, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1es1e"]
+resource_name = "Mau_6b7e4f"
+albedo_color = Color(0.41960785, 0.49411765, 0.30980393, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5bf2a"]
+resource_name = "Mau_708356"
+albedo_color = Color(0.4392157, 0.5137255, 0.3372549, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qom35"]
+resource_name = "Mau_76885c"
+albedo_color = Color(0.4627451, 0.53333336, 0.36078432, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vb6g"]
+resource_name = "Mau_7c8d63"
+albedo_color = Color(0.4862745, 0.5529412, 0.3882353, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hdx8d"]
+resource_name = "Mau_81926a"
+albedo_color = Color(0.5058824, 0.57254905, 0.41568628, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_whlae"]
+resource_name = "Mau_869451"
+albedo_color = Color(0.5254902, 0.5803922, 0.31764707, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0x2e"]
+resource_name = "Mau_60663b"
+albedo_color = Color(0.3764706, 0.4, 0.23137255, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bpbin"]
+resource_name = "Mau_b9713e"
+albedo_color = Color(0.7254902, 0.44313726, 0.24313726, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ovutu"]
+resource_name = "Mau_c07f51"
+albedo_color = Color(0.7529412, 0.49803922, 0.31764707, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bskxv"]
+resource_name = "Mau_ae573d"
+albedo_color = Color(0.68235296, 0.34117648, 0.23921569, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dcgxu"]
+resource_name = "Mau_d29b52"
+albedo_color = Color(0.8235294, 0.60784316, 0.32156864, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bw6me"]
+resource_name = "Mau_c4865b"
+albedo_color = Color(0.76862746, 0.5254902, 0.35686275, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oun7a"]
+resource_name = "Mau_9a5e33"
+albedo_color = Color(0.6039216, 0.36862746, 0.2, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1hnlv"]
+resource_name = "Mau_4a3322"
+albedo_color = Color(0.2901961, 0.2, 0.13333334, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thaug"]
+resource_name = "Mau_e8b976"
+albedo_color = Color(0.9098039, 0.7254902, 0.4627451, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mh7if"]
+resource_name = "Mau_eac084"
+albedo_color = Color(0.91764706, 0.7529412, 0.5176471, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thaxx"]
+resource_name = "Mau_ebc48b"
+albedo_color = Color(0.92156863, 0.76862746, 0.54509807, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkida"]
+resource_name = "Mau_c19a62"
+albedo_color = Color(0.75686276, 0.6039216, 0.38431373, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq3xm"]
+resource_name = "Mau_e8ca91"
+albedo_color = Color(0.9098039, 0.7921569, 0.5686275, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eynqo"]
+resource_name = "Mau_b15d44"
+albedo_color = Color(0.69411767, 0.3647059, 0.26666668, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08wwv"]
+resource_name = "Mau_b4634b"
+albedo_color = Color(0.7058824, 0.3882353, 0.29411766, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i41x5"]
+resource_name = "Mau_8b4631"
+albedo_color = Color(0.54509807, 0.27450982, 0.19215687, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kx2po"]
+resource_name = "Mau_904833"
+albedo_color = Color(0.5647059, 0.28235295, 0.2, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5glse"]
+resource_name = "Mau_af7f45"
+albedo_color = Color(0.6862745, 0.49803922, 0.27058825, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c5arc"]
+resource_name = "Mau_c38449"
+albedo_color = Color(0.7647059, 0.5176471, 0.28627452, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y6vtm"]
+resource_name = "Mau_c5884f"
+albedo_color = Color(0.77254903, 0.53333336, 0.30980393, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ik77"]
+resource_name = "Mau_c78d56"
+albedo_color = Color(0.78039217, 0.5529412, 0.3372549, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ouf88"]
+resource_name = "Mau_9c6a3a"
+albedo_color = Color(0.6117647, 0.41568628, 0.22745098, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x88mw"]
+resource_name = "Mau_a26e3d"
+albedo_color = Color(0.63529414, 0.43137255, 0.23921569, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x1vwg"]
+resource_name = "Mau_9c7041"
+albedo_color = Color(0.6117647, 0.4392157, 0.25490198, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_potwg"]
+resource_name = "Mau_985b42"
+albedo_color = Color(0.59607846, 0.35686275, 0.25882354, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24qe6"]
+resource_name = "Mau_7a4935"
+albedo_color = Color(0.47843137, 0.28627452, 0.20784314, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_efxeo"]
+resource_name = "Mau_bc9a66"
+albedo_color = Color(0.7372549, 0.6039216, 0.4, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_emidb"]
+bottom_radius = 0.485
+height = 1.0
+radial_segments = 24
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m327o"]
+resource_name = "Mau_50897e"
+albedo_color = Color(0.3137255, 0.5372549, 0.49411765, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eylhm"]
+resource_name = "Mau_37796e"
+albedo_color = Color(0.21568628, 0.4745098, 0.43137255, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5rn1s"]
+resource_name = "Mau_9b8e7e"
+albedo_color = Color(0.60784316, 0.5568628, 0.49411765, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_amway"]
+resource_name = "Mau_a29687"
+albedo_color = Color(0.63529414, 0.5882353, 0.5294118, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xb4bf"]
+resource_name = "Mau_849851"
+albedo_color = Color(0.5176471, 0.59607846, 0.31764707, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y2ujt"]
+resource_name = "Mau_d68794"
+albedo_color = Color(0.8392157, 0.5294118, 0.5803922, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jf7lq"]
+resource_name = "Mau_e5bc74"
+albedo_color = Color(0.8980392, 0.7372549, 0.45490196, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xju65"]
+resource_name = "Mau_be8c58"
+albedo_color = Color(0.74509805, 0.54901963, 0.34509805, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wl1u5"]
+resource_name = "Mau_c29462"
+albedo_color = Color(0.7607843, 0.5803922, 0.38431373, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qt4tf"]
+resource_name = "Mau_c78b52"
+albedo_color = Color(0.78039217, 0.54509807, 0.32156864, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v4ek0"]
+resource_name = "Mau_b77847"
+albedo_color = Color(0.7176471, 0.47058824, 0.2784314, 1)
+roughness = 0.92
+
+[sub_resource type="Environment" id="Environment_pyxc1"]
+background_mode = 1
+background_color = Color(0.9137255, 0.8352941, 0.7058824, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.95686275, 0.9137255, 0.84313726, 1)
+ambient_light_energy = 0.48
+
+[node name="FarmEditable" type="Node3D" unique_id=1486301688]
+
+[node name="NenDat" type="Node3D" parent="." unique_id=1222122377]
+
+[node name="Khoi_001" type="MeshInstance3D" parent="NenDat" unique_id=117595477]
+transform = Transform3D(12.8, 0, 0, 0, 0.12, 0, 0, 0, 12.8, 0, -0.96, 0)
+material_override = SubResource("StandardMaterial3D_fkqe1")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="NenDat" unique_id=907004876]
+transform = Transform3D(12.8, 0, 0, 0, 0.94, 0, 0, 0, 12.8, 0, -0.43, 0)
+material_override = SubResource("StandardMaterial3D_6bewo")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="NenDat" unique_id=891239586]
+transform = Transform3D(12.8, 0, 0, 0, 0.104, 0, 0, 0, 12.8, 0, 0.088, 0)
+material_override = SubResource("StandardMaterial3D_ocgbg")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="LoiDi" type="Node3D" parent="." unique_id=1360679968]
+
+[node name="Khoi_001" type="MeshInstance3D" parent="LoiDi" unique_id=760291966]
+transform = Transform3D(1.65, 0, 0, 0, 0.02, 0, 0, 0, 9.7, 0, 0.145, 0.1)
+material_override = SubResource("StandardMaterial3D_mxo4t")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="LoiDi" unique_id=408529461]
+transform = Transform3D(10.65, 0, 0, 0, 0.028, 0, 0, 0, 1.3, 0, 0.15, -0.82)
+material_override = SubResource("StandardMaterial3D_mxo4t")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Vuon" type="Node3D" parent="." unique_id=1782627863]
+
+[node name="LuaChin" type="Node3D" parent="Vuon" unique_id=804748187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.14, 2.28)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=520584896]
+transform = Transform3D(1.98, 0, 0, 0, 0.09, 0, 0, 0, 3.25, 0, 0.045, 0)
+material_override = SubResource("StandardMaterial3D_6h7j7")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1716623721]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.7645998, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=135203218]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.61899996, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1652674016]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.5279999, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1154880685]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.59000015, 0.52, -1.275)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=447548381]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.6999998, 0.45000005, -1.3299999)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1251250441]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.7645998, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1220371617]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.61899996, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_009" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=286347990]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.5279999, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_010" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=312646615]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.59000015, 0.52, -0.845)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_011" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1853093330]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.6999998, 0.45000005, -0.9)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_012" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=762703811]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.7645998, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_013" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1612845173]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.61899996, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_014" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=198999836]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.5279999, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_015" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=780546818]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.59000015, 0.52, -0.41500008)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_016" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1370418254]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.6999998, 0.45000005, -0.47000003)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_017" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1886387304]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.7645998, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_018" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=835439804]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.61899996, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_019" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=34891675]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.5279999, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_020" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1667032650]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.59000015, 0.52, 0.015000105)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_021" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=897416394]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.6999998, 0.45000005, -0.03999996)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_022" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=822558896]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.7645998, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_023" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1783502967]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.61899996, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_024" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=997171837]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.5279999, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_025" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=832769640]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.59000015, 0.52, 0.44500017)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_026" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=48908551]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.6999998, 0.45000005, 0.3900001)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_027" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1501670415]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.7645998, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_028" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=334060661]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.61899996, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_029" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1210875308]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.5279999, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_030" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1236104104]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.59000015, 0.52, 0.875)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_031" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=597299044]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.6999998, 0.45000005, 0.81999993)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_032" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=675544705]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.7645998, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_033" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1055722988]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.61899996, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_034" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1162601944]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.5279999, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_035" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1496225408]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.59000015, 0.52, 1.3050001)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_036" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1898315647]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.6999998, 0.45000005, 1.25)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_037" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=519560231]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.33459997, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_038" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1793723629]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.18900013, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_039" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=295590370]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.09800005, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_040" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1529380742]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.16000032, 0.52, -1.275)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_041" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1256557238]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.26999998, 0.45000005, -1.3299999)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_042" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=697466772]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.33459997, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_043" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1257736308]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.18900013, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_044" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1694589747]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.09800005, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_045" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=480635197]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.16000032, 0.52, -0.845)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_046" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=289773225]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.26999998, 0.45000005, -0.9)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_047" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=721847544]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.33459997, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_048" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1425058733]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.18900013, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_049" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1053355718]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.09800005, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_050" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1134096260]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.16000032, 0.52, -0.41500008)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_051" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1838745032]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.26999998, 0.45000005, -0.47000003)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_052" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1710001932]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.33459997, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_053" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1030920627]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.18900013, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_054" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=2123983357]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.09800005, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_055" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=312039798]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.16000032, 0.52, 0.015000105)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_056" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=456010695]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.26999998, 0.45000005, -0.03999996)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_057" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1381811560]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.33459997, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_058" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=582618049]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.18900013, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_059" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1878619979]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.09800005, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_060" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1503152007]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.16000032, 0.52, 0.44500017)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_061" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1742140160]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.26999998, 0.45000005, 0.3900001)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_062" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=25431333]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.33459997, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_063" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1808435133]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.18900013, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_064" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=713008050]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.09800005, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_065" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1473724206]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.16000032, 0.52, 0.875)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_066" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1306979483]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.26999998, 0.45000005, 0.81999993)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_067" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=525802074]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, -0.33459997, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_068" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=376757609]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, -0.18900013, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_069" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1864376911]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, -0.09800005, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_070" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=28976074]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, -0.16000032, 0.52, 1.3050001)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_071" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=933601022]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, -0.26999998, 0.45000005, 1.25)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_072" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=91836402]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.09540033, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_073" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1807686685]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.24100018, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_074" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=417700900]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.33200026, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_075" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1371281777]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.26999998, 0.52, -1.275)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_076" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=479573345]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.16000032, 0.45000005, -1.3299999)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_077" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1961316228]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.09540033, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_078" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1289173192]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.24100018, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_079" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1963603815]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.33200026, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_080" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=862928068]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.26999998, 0.52, -0.845)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_081" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=70771463]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.16000032, 0.45000005, -0.9)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_082" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1106106446]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.09540033, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_083" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=967566636]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.24100018, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_084" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1439585364]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.33200026, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_085" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=630527284]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.26999998, 0.52, -0.41500008)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_086" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=2129322435]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.16000032, 0.45000005, -0.47000003)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_087" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=604185607]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.09540033, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_088" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1593215041]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.24100018, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_089" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1790642413]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.33200026, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_090" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1150883130]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.26999998, 0.52, 0.015000105)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_091" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1033024866]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.16000032, 0.45000005, -0.03999996)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_092" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1006689168]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.09540033, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_093" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=222461420]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.24100018, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_094" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=573583182]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.33200026, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_095" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=769375618]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.26999998, 0.52, 0.44500017)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_096" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=526849342]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.16000032, 0.45000005, 0.3900001)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_097" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=718408035]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.09540033, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_098" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1258489903]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.24100018, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_099" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1393359605]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.33200026, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_100" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1181850023]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.26999998, 0.52, 0.875)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_101" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=239533591]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.16000032, 0.45000005, 0.81999993)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_102" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1987819077]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.09540033, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_103" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1690252425]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.24100018, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_104" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=689141189]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.33200026, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_105" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=679412671]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.26999998, 0.52, 1.3050001)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_106" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=521819243]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.16000032, 0.45000005, 1.25)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_107" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1993452873]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.5253999, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_108" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=736210378]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.671, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_109" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1576829599]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.7620001, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_110" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1352138169]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.70000005, 0.52, -1.275)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_111" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1744690354]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.5899999, 0.45000005, -1.3299999)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_112" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1838321495]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.5253999, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_113" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=17938765]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.671, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_114" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1505930040]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.7620001, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_115" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=842432994]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.70000005, 0.52, -0.845)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_116" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=877104954]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.5899999, 0.45000005, -0.9)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_117" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1813689332]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.5253999, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_118" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=432528989]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.671, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_119" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=507698972]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.7620001, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_120" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=732110101]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.70000005, 0.52, -0.41500008)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_121" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=316864386]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.5899999, 0.45000005, -0.47000003)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_122" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=2090782950]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.5253999, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_123" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=702841774]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.671, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_124" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=310462850]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.7620001, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_125" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1795773628]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.70000005, 0.52, 0.015000105)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_126" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1953852627]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.5899999, 0.45000005, -0.03999996)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_127" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1970253745]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.5253999, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_128" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1565150260]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.671, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_129" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=2067733707]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.7620001, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_130" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=700892360]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.70000005, 0.52, 0.44500017)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_131" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1913904987]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.5899999, 0.45000005, 0.3900001)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_132" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=523687042]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.5253999, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_133" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=613690301]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.671, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_134" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1851139407]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.7620001, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_135" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1255711448]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.70000005, 0.52, 0.875)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_136" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1938115849]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.5899999, 0.45000005, 0.81999993)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_137" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1577473116]
+transform = Transform3D(0.107526295, -0.222418, 0, 0.053273775, 0.44892228, 0, 0, 0, 0.09, 0.5253999, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_138" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=1572125100]
+transform = Transform3D(0.1194005, 0.05540755, 0, -0.01198001, 0.5522273, 0, 0, 0, 0.09, 0.671, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_139" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=171127520]
+transform = Transform3D(0.108053654, 0.21857017, 0, -0.052195862, 0.45247468, 0, 0, 0, 0.09, 0.7620001, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_ln3j7")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_140" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=461481553]
+transform = Transform3D(0.093589686, 0.081023075, 0, -0.035227425, 0.21525627, 0, 0, 0, 0.09, 0.70000005, 0.52, 1.3050001)
+material_override = SubResource("StandardMaterial3D_1rmik")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_141" type="MeshInstance3D" parent="Vuon/LuaChin" unique_id=2030811235]
+transform = Transform3D(0.07113533, -0.06959448, 0, 0.03436228, 0.14407153, 0, 0, 0, 0.08, 0.5899999, 0.45000005, 1.25)
+material_override = SubResource("StandardMaterial3D_xhitf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="LuaDangLon" type="Node3D" parent="Vuon" unique_id=1431480671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.14, 2.28)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1060471562]
+transform = Transform3D(1.98, 0, 0, 0, 0.09, 0, 0, 0, 3.25, 0, 0.045, 0)
+material_override = SubResource("StandardMaterial3D_6h7j7")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=746481987]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.76460004, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=362594015]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.61899996, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1665189271]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.5279999, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=479922206]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.76460004, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1027568854]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.61899996, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=633816335]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.5279999, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1053646103]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.76460004, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_009" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1008777312]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.61899996, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_010" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1603319626]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.5279999, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_011" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1280045347]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.76460004, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_012" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=904161694]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.61899996, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_013" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=112050760]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.5279999, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_014" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1267208667]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.76460004, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_015" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1160985202]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.61899996, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_016" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=408483555]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.5279999, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_017" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=2013874813]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.76460004, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_018" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=659013468]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.61899996, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_019" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=227506760]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.5279999, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_020" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1789070148]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.76460004, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_021" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=2036585319]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.61899996, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_022" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=522670004]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.5279999, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_023" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=450211133]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.33459997, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_024" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1897011006]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.18899989, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_025" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=681781472]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.09799981, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_026" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=66146977]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.33459997, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_027" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1677396775]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.18899989, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_028" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=178552553]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.09799981, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_029" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1253358630]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.33459997, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_030" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1832085745]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.18899989, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_031" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=940430358]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.09799981, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_032" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1537236391]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.33459997, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_033" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=60605891]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.18899989, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_034" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=817446938]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.09799981, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_035" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=214696818]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.33459997, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_036" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1928844376]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.18899989, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_037" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=2100241983]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.09799981, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_038" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=924521710]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.33459997, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_039" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1013804525]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.18899989, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_040" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=925317756]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.09799981, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_041" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=371647282]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, -0.33459997, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_042" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=13318140]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, -0.18899989, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_043" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=985668875]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, -0.09799981, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_044" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=2064518182]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.09539986, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_045" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=256129229]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.24099994, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_046" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1772082737]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.3319999, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_047" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1289421689]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.09539986, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_048" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=852869050]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.24099994, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_049" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1210489452]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.3319999, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_050" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1818340587]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.09539986, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_051" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1033405544]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.24099994, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_052" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1335455027]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.3319999, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_053" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=721975282]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.09539986, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_054" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1374382562]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.24099994, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_055" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1617255891]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.3319999, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_056" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1783470495]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.09539986, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_057" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=824384946]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.24099994, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_058" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=932722649]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.3319999, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_059" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1885481014]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.09539986, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_060" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1172155498]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.24099994, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_061" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1016335192]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.3319999, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_062" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=924161635]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.09539986, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_063" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=867212894]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.24099994, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_064" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1319089350]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.3319999, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_065" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1027593892]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.5253999, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_066" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=946059737]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.671, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_067" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=763355488]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.76199996, 0.28000003, -1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_068" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=434590485]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.5253999, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_069" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1124530909]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.671, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_070" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=152675969]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.76199996, 0.28000003, -0.86)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_071" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=2041505607]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.5253999, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_072" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1071234891]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.671, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_073" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=2083768037]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.76199996, 0.28000003, -0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_074" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=2082906997]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.5253999, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_075" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1912412326]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.671, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_076" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1005633894]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.76199996, 0.28000003, 0)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_077" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1436112139]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.5253999, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_078" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=361706716]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.671, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_079" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=513366229]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.76199996, 0.28000003, 0.43000007)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_080" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=1445649998]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.5253999, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_081" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=2137481206]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.671, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_082" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=522198212]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.76199996, 0.28000003, 0.8599999)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_083" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=454656525]
+transform = Transform3D(0.107526295, -0.14694683, 0, 0.053273775, 0.29659337, 0, 0, 0, 0.09, 0.5253999, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_084" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=2047065281]
+transform = Transform3D(0.1194005, 0.038435865, 0, -0.01198001, 0.3830766, 0, 0, 0, 0.09, 0.671, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_085" type="MeshInstance3D" parent="Vuon/LuaDangLon" unique_id=790251162]
+transform = Transform3D(0.108053654, 0.14462604, 0, -0.052195862, 0.2993987, 0, 0, 0, 0.09, 0.76199996, 0.28000003, 1.29)
+material_override = SubResource("StandardMaterial3D_8mu7v")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="HangRao" type="Node3D" parent="." unique_id=1913494515]
+
+[node name="Khoi_001" type="MeshInstance3D" parent="HangRao" unique_id=1592929831]
+transform = Transform3D(0.12, 0, 0, 0, 0.63, 0, 0, 0, 0.12, 1.74, 0.46, -1.21)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="HangRao" unique_id=1192210489]
+transform = Transform3D(0.12, 0, 0, 0, 0.63, 0, 0, 0, 0.12, 2.39, 0.46, -1.21)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="HangRao" unique_id=530875868]
+transform = Transform3D(0.12, 0, 0, 0, 0.63, 0, 0, 0, 0.12, 3.04, 0.46, -1.21)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="HangRao" unique_id=684557343]
+transform = Transform3D(0.12, 0, 0, 0, 0.63, 0, 0, 0, 0.12, 3.69, 0.46, -1.21)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="HangRao" unique_id=1211326857]
+transform = Transform3D(0.12, 0, 0, 0, 0.63, 0, 0, 0, 0.12, 4.34, 0.46, -1.21)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="HangRao" unique_id=2011061517]
+transform = Transform3D(0.12, 0, 0, 0, 0.63, 0, 0, 0, 0.12, 4.99, 0.46, -1.21)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="HangRao" unique_id=1262896636]
+transform = Transform3D(3.3, 0, 0, 0, 0.09, 0, 0, 0, 0.075, 3.37, 0.48, -1.21)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="HangRao" unique_id=833651612]
+transform = Transform3D(3.3, 0, 0, 0, 0.09, 0, 0, 0, 0.075, 3.37, 0.66, -1.21)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="DaTrangTri" type="Node3D" parent="." unique_id=863466656]
+
+[node name="Khoi_001" type="MeshInstance3D" parent="DaTrangTri" unique_id=319083273]
+transform = Transform3D(0.27, 0, 0, 0, 0.11, 0, 0, 0, 0.22, -5.48, 0.16, -0.34)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="DaTrangTri" unique_id=1230172838]
+transform = Transform3D(0.19570573, 0, 0.15156272, 0, 0.11, 0, -0.1860088, 0, 0.15946391, -4.88, 0.16, -0.06)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="DaTrangTri" unique_id=1706669928]
+transform = Transform3D(0.013709117, 0, 0.21971624, 0, 0.11, 0, -0.26965174, 0, 0.011170391, -4.28, 0.16, -0.34)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="DaTrangTri" unique_id=892381780]
+transform = Transform3D(-0.175832, 0, 0.16695376, 0, 0.11, 0, -0.2048978, 0, -0.14327052, -3.68, 0.16, -0.06)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="DaTrangTri" unique_id=1308309668]
+transform = Transform3D(-0.26860785, 0, 0.022311965, 0, 0.11, 0, -0.027382867, 0, -0.21886566, -3.08, 0.16, -0.34)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="ChumDat" type="Node3D" parent="." unique_id=901343142]
+
+[node name="Chum_01" type="Node3D" parent="ChumDat" unique_id=1622011098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.94, 0.14, -1.47)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="ChumDat/Chum_01" unique_id=1385400304]
+transform = Transform3D(0.4, 0, 0, 0, 0.43, 0, 0, 0, 0.4, 0, 0.21, 0)
+material_override = SubResource("StandardMaterial3D_qsfiu")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="ChumDat/Chum_01" unique_id=69306881]
+transform = Transform3D(0.23, 0, 0, 0, 0.1, 0, 0, 0, 0.23, 0, 0.41500002, 0)
+material_override = SubResource("StandardMaterial3D_2jh2o")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="ChumDat/Chum_01" unique_id=1354008479]
+transform = Transform3D(0.161, 0, 0, 0, 0.009, 0, 0, 0, 0.161, 0, 0.467, 0)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Chum_02" type="Node3D" parent="ChumDat" unique_id=1451126291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.24, 0.14, -1.25)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="ChumDat/Chum_02" unique_id=1112027580]
+transform = Transform3D(0.28800002, 0, 0, 0, 0.30960003, 0, 0, 0, 0.28800002, 0, 0.15119998, 0)
+material_override = SubResource("StandardMaterial3D_qsfiu")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="ChumDat/Chum_02" unique_id=1649128664]
+transform = Transform3D(0.16560002, 0, 0, 0, 0.072000004, 0, 0, 0, 0.16560002, 0, 0.2988, 0)
+material_override = SubResource("StandardMaterial3D_2jh2o")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="ChumDat/Chum_02" unique_id=1593722130]
+transform = Transform3D(0.11592, 0, 0, 0, 0.00648, 0, 0, 0, 0.11592, 0, 0.33624005, 0)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="CayBongMat" type="Node3D" parent="." unique_id=1023834696]
+
+[node name="Cay_01" type="Node3D" parent="CayBongMat" unique_id=1603456914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.13, -2.1)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="CayBongMat/Cay_01" unique_id=68126329]
+transform = Transform3D(0.3875, 0, 0, 0, 1.5999999, 0, 0, 0, 0.3875, 0, 0.7875, 0)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="CayBongMat/Cay_01" unique_id=907795305]
+transform = Transform3D(1.4537375, -0.24954395, 0, 0.24774939, 1.4432831, -0.16244946, 0.029873455, 0.17403013, 1.3472413, 0.6125002, 1.7874999, 0)
+material_override = SubResource("StandardMaterial3D_trsi8")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="CayBongMat/Cay_01" unique_id=214197787]
+transform = Transform3D(0.8739438, 0.025942547, 1.354611, 0.28764126, 1.4432831, -0.18860658, -1.444348, 0.30312645, 0.78208494, 0.3062501, 2, 0.49796462)
+material_override = SubResource("StandardMaterial3D_1es1e")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="CayBongMat/Cay_01" unique_id=71802757]
+transform = Transform3D(-0.70099765, 0.27548647, 1.1667452, 0.24774939, 1.4432831, -0.16244946, -1.2739103, 0.12909631, -0.67362076, -0.3062501, 2.2125, 0.49796462)
+material_override = SubResource("StandardMaterial3D_5bf2a")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="CayBongMat/Cay_01" unique_id=1877743570]
+transform = Transform3D(-1.687814, 0.24954392, -1.3674409e-07, 0.28764126, 1.4432831, -0.18860658, -0.034683444, -0.17403014, -1.56417, -0.6125002, 1.7874999, 0)
+material_override = SubResource("StandardMaterial3D_qom35")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="CayBongMat/Cay_01" unique_id=386185877]
+transform = Transform3D(-0.7527398, -0.025942558, -1.1667453, 0.24774939, 1.4432831, -0.16244946, 1.2440369, -0.30312645, -0.6736205, -0.3062501, 2, -0.49796462)
+material_override = SubResource("StandardMaterial3D_5vb6g")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="CayBongMat/Cay_01" unique_id=1103177390]
+transform = Transform3D(0.81386995, -0.27548647, -1.354611, 0.28764126, 1.4432831, -0.18860658, 1.4790316, -0.12909637, 0.7820849, 0.3062501, 2.2125, -0.49796462)
+material_override = SubResource("StandardMaterial3D_hdx8d")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="CayBongMat/Cay_01" unique_id=564390486]
+transform = Transform3D(1.5250001, 0, 0, 0, 1.0625, 0, 0, 0, 1.425, 0.125, 2.6875, -0.049999952)
+material_override = SubResource("StandardMaterial3D_whlae")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Cay_02" type="Node3D" parent="CayBongMat" unique_id=1954964411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.13, -4.45)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="CayBongMat/Cay_02" unique_id=786135256]
+transform = Transform3D(0.2728, 0, 0, 0, 1.1264, 0, 0, 0, 0.2728, 0, 0.55439997, 0)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="CayBongMat/Cay_02" unique_id=251291099]
+transform = Transform3D(1.0234312, -0.17567894, 0, 0.17441557, 1.0160713, -0.114364415, 0.021030912, 0.122517206, 0.9484579, 0.43120003, 1.2584, 0)
+material_override = SubResource("StandardMaterial3D_trsi8")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="CayBongMat/Cay_02" unique_id=286550479]
+transform = Transform3D(0.6152565, 0.018263552, 0.95364624, 0.20249945, 1.0160713, -0.13277905, -1.016821, 0.21340103, 0.55058783, 0.21560001, 1.408, 0.35056686)
+material_override = SubResource("StandardMaterial3D_1es1e")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="CayBongMat/Cay_02" unique_id=389983361]
+transform = Transform3D(-0.49350235, 0.19394247, 0.8213886, 0.17441557, 1.0160713, -0.114364415, -0.8968328, 0.09088381, -0.474229, -0.21560001, 1.5576, 0.35056686)
+material_override = SubResource("StandardMaterial3D_5bf2a")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="CayBongMat/Cay_02" unique_id=696356112]
+transform = Transform3D(-1.1882211, 0.17567892, -9.626785e-08, 0.20249945, 1.0160713, -0.13277905, -0.024417143, -0.12251722, -1.1011758, -0.43120003, 1.2584, 0)
+material_override = SubResource("StandardMaterial3D_qom35")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="CayBongMat/Cay_02" unique_id=2103002842]
+transform = Transform3D(-0.5299288, -0.01826356, -0.82138866, 0.17441557, 1.0160713, -0.114364415, 0.875802, -0.21340102, -0.47422886, -0.21560001, 1.408, -0.35056686)
+material_override = SubResource("StandardMaterial3D_5vb6g")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="CayBongMat/Cay_02" unique_id=1735439473]
+transform = Transform3D(0.5729645, -0.19394247, -0.95364624, 0.20249945, 1.0160713, -0.13277905, 1.0412383, -0.09088384, 0.5505878, 0.21560001, 1.5576, -0.35056686)
+material_override = SubResource("StandardMaterial3D_hdx8d")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="CayBongMat/Cay_02" unique_id=1520778409]
+transform = Transform3D(1.0736, 0, 0, 0, 0.748, 0, 0, 0, 1.0031999, 0.08799982, 1.8920001, -0.03520012)
+material_override = SubResource("StandardMaterial3D_whlae")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Cay_03" type="Node3D" parent="CayBongMat" unique_id=1993535823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.13, -4.45)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="CayBongMat/Cay_03" unique_id=873754284]
+transform = Transform3D(0.3162, 0, 0, 0, 1.3055999, 0, 0, 0, 0.3162, 0, 0.6426, 0)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="CayBongMat/Cay_03" unique_id=1493147463]
+transform = Transform3D(1.1862497, -0.20362785, 0, 0.2021635, 1.177719, -0.13255875, 0.024376739, 0.14200857, 1.0993489, 0.49979997, 1.4585999, 0)
+material_override = SubResource("StandardMaterial3D_trsi8")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="CayBongMat/Cay_03" unique_id=897770584]
+transform = Transform3D(0.71313816, 0.021169119, 1.1053627, 0.23471527, 1.177719, -0.15390298, -1.178588, 0.2473512, 0.6381813, 0.24989998, 1.632, 0.40633917)
+material_override = SubResource("StandardMaterial3D_1es1e")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="CayBongMat/Cay_03" unique_id=931564568]
+transform = Transform3D(-0.5720141, 0.22479697, 0.95206404, 0.2021635, 1.177719, -0.13255875, -1.0395107, 0.1053426, -0.5496745, -0.24989998, 1.8053999, 0.40633917)
+material_override = SubResource("StandardMaterial3D_5bf2a")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="CayBongMat/Cay_03" unique_id=918720619]
+transform = Transform3D(-1.3772562, 0.20362784, -1.1158318e-07, 0.23471527, 1.177719, -0.15390298, -0.02830169, -0.1420086, -1.2763628, -0.49979997, 1.4585999, 0)
+material_override = SubResource("StandardMaterial3D_qom35")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="CayBongMat/Cay_03" unique_id=1315250273]
+transform = Transform3D(-0.6142357, -0.021169128, -0.9520641, 0.2021635, 1.177719, -0.13255875, 1.0151341, -0.24735118, -0.54967433, -0.24989998, 1.632, -0.40633917)
+material_override = SubResource("StandardMaterial3D_5vb6g")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="CayBongMat/Cay_03" unique_id=664538083]
+transform = Transform3D(0.66411793, -0.22479697, -1.1053627, 0.23471527, 1.177719, -0.15390298, 1.2068897, -0.10534264, 0.63818127, 0.24989998, 1.8053999, -0.40633917)
+material_override = SubResource("StandardMaterial3D_hdx8d")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="CayBongMat/Cay_03" unique_id=1959022237]
+transform = Transform3D(1.2444, 0, 0, 0, 0.867, 0, 0, 0, 1.1628, 0.102, 2.1929998, -0.040800095)
+material_override = SubResource("StandardMaterial3D_whlae")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Cay_04" type="Node3D" parent="CayBongMat" unique_id=1902238967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.13, -2.8)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="CayBongMat/Cay_04" unique_id=1407167960]
+transform = Transform3D(0.2852, 0, 0, 0, 1.1776, 0, 0, 0, 0.2852, 0, 0.5796, 0)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="CayBongMat/Cay_04" unique_id=939615744]
+transform = Transform3D(1.0699508, -0.18366435, 0, 0.18234356, 1.0622565, -0.11956281, 0.021986865, 0.12808618, 0.9915697, 0.45079994, 1.3155999, 0)
+material_override = SubResource("StandardMaterial3D_trsi8")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="CayBongMat/Cay_04" unique_id=1756308687]
+transform = Transform3D(0.6432227, 0.019093717, 0.9969938, 0.21170397, 1.0622565, -0.13881445, -1.0630401, 0.2231011, 0.5756146, 0.22539997, 1.472, 0.36650205)
+material_override = SubResource("StandardMaterial3D_1es1e")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="CayBongMat/Cay_04" unique_id=1791737021]
+transform = Transform3D(-0.51593435, 0.20275806, 0.8587245, 0.18234356, 1.0622565, -0.11956281, -0.93759805, 0.09501489, -0.4957849, -0.22539997, 1.6284, 0.36650205)
+material_override = SubResource("StandardMaterial3D_5bf2a")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="CayBongMat/Cay_04" unique_id=2136595708]
+transform = Transform3D(-1.2422311, 0.18366434, -1.0064365e-07, 0.21170397, 1.0622565, -0.13881445, -0.025527015, -0.1280862, -1.1512291, -0.45079994, 1.3155999, 0)
+material_override = SubResource("StandardMaterial3D_qom35")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="CayBongMat/Cay_04" unique_id=915148832]
+transform = Transform3D(-0.55401653, -0.019093724, -0.85872453, 0.18234356, 1.0622565, -0.11956281, 0.9156112, -0.22310108, -0.49578476, -0.22539997, 1.472, -0.36650205)
+material_override = SubResource("StandardMaterial3D_5vb6g")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="CayBongMat/Cay_04" unique_id=176990894]
+transform = Transform3D(0.5990083, -0.20275806, -0.9969938, 0.21170397, 1.0622565, -0.13881445, 1.0885673, -0.09501494, 0.5756145, 0.22539997, 1.6284, -0.36650205)
+material_override = SubResource("StandardMaterial3D_hdx8d")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="CayBongMat/Cay_04" unique_id=1137273551]
+transform = Transform3D(1.1224, 0, 0, 0, 0.78200006, 0, 0, 0, 1.0488, 0.09200001, 1.9780003, -0.036799908)
+material_override = SubResource("StandardMaterial3D_whlae")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="BuiLa" type="Node3D" parent="." unique_id=299268091]
+
+[node name="Bui_01" type="Node3D" parent="BuiLa" unique_id=1795068355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.56, 0.14, 1.4)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="BuiLa/Bui_01" unique_id=1226682340]
+transform = Transform3D(0.10698819, 0.1947411, 0, -0.054346353, 0.38337436, 0, 0, 0, 0.09, 0.099999905, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="BuiLa/Bui_01" unique_id=578041425]
+transform = Transform3D(-0.053494103, -0.097370565, -0.07794229, -0.054346353, 0.38337436, 0, 0.09265449, 0.16865075, -0.045000006, -0.05000019, 0.2, 0.08660257)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="BuiLa/Bui_01" unique_id=563554996]
+transform = Transform3D(-0.053494085, -0.097370535, 0.0779423, -0.054346353, 0.38337436, 0, -0.0926545, -0.16865076, -0.044999994, -0.05000019, 0.2, -0.08660257)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Bui_02" type="Node3D" parent="BuiLa" unique_id=1440644461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 0.14, 3.99)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="BuiLa/Bui_02" unique_id=239376072]
+transform = Transform3D(0.10698819, 0.1947411, 0, -0.054346353, 0.38337436, 0, 0, 0, 0.09, 0.100000024, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="BuiLa/Bui_02" unique_id=1011484419]
+transform = Transform3D(-0.053494103, -0.097370565, -0.07794229, -0.054346353, 0.38337436, 0, 0.09265449, 0.16865075, -0.045000006, -0.049999952, 0.2, 0.08660245)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="BuiLa/Bui_02" unique_id=590938347]
+transform = Transform3D(-0.053494085, -0.097370535, 0.0779423, -0.054346353, 0.38337436, 0, -0.0926545, -0.16865076, -0.044999994, -0.049999952, 0.2, -0.08660245)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Bui_03" type="Node3D" parent="BuiLa" unique_id=1045211957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.14, -0.2)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="BuiLa/Bui_03" unique_id=927019260]
+transform = Transform3D(0.10698819, 0.1947411, 0, -0.054346353, 0.38337436, 0, 0, 0, 0.09, 0.099999905, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="BuiLa/Bui_03" unique_id=1327927160]
+transform = Transform3D(-0.053494103, -0.097370565, -0.07794229, -0.054346353, 0.38337436, 0, 0.09265449, 0.16865075, -0.045000006, -0.049999952, 0.2, 0.08660254)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="BuiLa/Bui_03" unique_id=1971839310]
+transform = Transform3D(-0.053494085, -0.097370535, 0.0779423, -0.054346353, 0.38337436, 0, -0.0926545, -0.16865076, -0.044999994, -0.049999952, 0.2, -0.08660255)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Bui_04" type="Node3D" parent="BuiLa" unique_id=544666300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.34, 0.14, -0.4)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="BuiLa/Bui_04" unique_id=1952168491]
+transform = Transform3D(0.10698819, 0.1947411, 0, -0.054346353, 0.38337436, 0, 0, 0, 0.09, 0.099999905, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="BuiLa/Bui_04" unique_id=340480305]
+transform = Transform3D(-0.053494103, -0.097370565, -0.07794229, -0.054346353, 0.38337436, 0, 0.09265449, 0.16865075, -0.045000006, -0.05000019, 0.2, 0.08660254)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="BuiLa/Bui_04" unique_id=1811604155]
+transform = Transform3D(-0.053494085, -0.097370535, 0.0779423, -0.054346353, 0.38337436, 0, -0.0926545, -0.16865076, -0.044999994, -0.05000019, 0.2, -0.08660254)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Bui_05" type="Node3D" parent="BuiLa" unique_id=1853768156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, 0.14, -4.01)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="BuiLa/Bui_05" unique_id=2001326639]
+transform = Transform3D(0.10698819, 0.1947411, 0, -0.054346353, 0.38337436, 0, 0, 0, 0.09, 0.099999964, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="BuiLa/Bui_05" unique_id=418720440]
+transform = Transform3D(-0.053494103, -0.097370565, -0.07794229, -0.054346353, 0.38337436, 0, 0.09265449, 0.16865075, -0.045000006, -0.050000012, 0.2, 0.08660245)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="BuiLa/Bui_05" unique_id=1164067756]
+transform = Transform3D(-0.053494085, -0.097370535, 0.0779423, -0.054346353, 0.38337436, 0, -0.0926545, -0.16865076, -0.044999994, -0.050000012, 0.2, -0.08660269)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Bui_06" type="Node3D" parent="BuiLa" unique_id=1507051101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0.14, 4.22)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="BuiLa/Bui_06" unique_id=1448893860]
+transform = Transform3D(0.10698819, 0.1947411, 0, -0.054346353, 0.38337436, 0, 0, 0, 0.09, 0.099999905, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="BuiLa/Bui_06" unique_id=994194449]
+transform = Transform3D(-0.053494103, -0.097370565, -0.07794229, -0.054346353, 0.38337436, 0, 0.09265449, 0.16865075, -0.045000006, -0.049999952, 0.2, 0.08660269)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="BuiLa/Bui_06" unique_id=1566647941]
+transform = Transform3D(-0.053494085, -0.097370535, 0.0779423, -0.054346353, 0.38337436, 0, -0.0926545, -0.16865076, -0.044999994, -0.049999952, 0.2, -0.08660269)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Bui_07" type="Node3D" parent="BuiLa" unique_id=1319423187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 0.14, 4.62)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="BuiLa/Bui_07" unique_id=1640599383]
+transform = Transform3D(0.10698819, 0.1947411, 0, -0.054346353, 0.38337436, 0, 0, 0, 0.09, 0.099999905, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="BuiLa/Bui_07" unique_id=1459555066]
+transform = Transform3D(-0.053494103, -0.097370565, -0.07794229, -0.054346353, 0.38337436, 0, 0.09265449, 0.16865075, -0.045000006, -0.049999952, 0.2, 0.08660269)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="BuiLa/Bui_07" unique_id=1491582404]
+transform = Transform3D(-0.053494085, -0.097370535, 0.0779423, -0.054346353, 0.38337436, 0, -0.0926545, -0.16865076, -0.044999994, -0.049999952, 0.2, -0.08660269)
+material_override = SubResource("StandardMaterial3D_k0x2e")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="GaTrangTri" type="Node3D" parent="." unique_id=37904002]
+
+[node name="Ga_01" type="Node3D" parent="GaTrangTri" unique_id=2056879258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.31, 0.14, -1.75)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=727946619]
+transform = Transform3D(0.63, 0, 0, 0, 0.48, 0, 0, 0, 0.45, 0, 0.3, 0)
+material_override = SubResource("StandardMaterial3D_bpbin")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=180934669]
+transform = Transform3D(0.28, 0, 0, 0, 0.27, 0, 0, 0, 0.27, 0.26, 0.54, 0)
+material_override = SubResource("StandardMaterial3D_ovutu")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=840885547]
+transform = Transform3D(0.16, 0, 0, 0, 0.12, 0, 0, 0, 0.1, 0.24000001, 0.69, 0)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=1668961318]
+transform = Transform3D(0.09, 0, 0, 0, 0.11, 0, 0, 0, 0.074, 0.3499999, 0.47000003, 0.024999976)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=874487338]
+transform = Transform3D(-3.715468e-09, 0.14, 0, -0.085, -6.119594e-09, 0, 0, 0, 0.084, 0.40499997, 0.54, 0)
+material_override = SubResource("StandardMaterial3D_dcgxu")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=668110535]
+transform = Transform3D(0.34575516, 0.051707365, -0.019426959, -0.08557295, 0.21369435, 0, 0.05225578, 0.007814804, 0.12854023, -0.07999992, 0.36, -0.18000007)
+material_override = SubResource("StandardMaterial3D_bw6me")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=1345483831]
+transform = Transform3D(0.13295051, -0.17803553, 0, 0.08706212, 0.26005942, 0.027099786, -0.018556634, -0.0554297, 0.12714401, -0.31999993, 0.48000002, -0.08000004)
+material_override = SubResource("StandardMaterial3D_oun7a")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=2135426630]
+transform = Transform3D(0.047, 0, 0, 0, 0.048, 0, 0, 0, 0.035, 0.29999995, 0.57, -0.12199998)
+material_override = SubResource("StandardMaterial3D_1hnlv")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_009" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=65733911]
+transform = Transform3D(0.047, 0, 0, 0, 0.18, 0, 0, 0, 0.047, 0.025000095, 0.09, -0.120000005)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_010" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=1188518941]
+transform = Transform3D(0.34575516, 0.051707365, 0.019426959, -0.08557295, 0.21369435, 0, -0.05225578, -0.007814804, 0.12854023, -0.07999992, 0.36, 0.18000007)
+material_override = SubResource("StandardMaterial3D_bw6me")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_011" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=2086027968]
+transform = Transform3D(0.13295051, -0.17803553, 0, 0.08706212, 0.26005942, -0.027099786, 0.018556634, 0.0554297, 0.12714401, -0.31999993, 0.48000002, 0.08000004)
+material_override = SubResource("StandardMaterial3D_oun7a")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_012" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=380112068]
+transform = Transform3D(0.047, 0, 0, 0, 0.048, 0, 0, 0, 0.035, 0.29999995, 0.57, 0.12199998)
+material_override = SubResource("StandardMaterial3D_1hnlv")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_013" type="MeshInstance3D" parent="GaTrangTri/Ga_01" unique_id=1939133406]
+transform = Transform3D(0.047, 0, 0, 0, 0.18, 0, 0, 0, 0.047, 0.025000095, 0.09, 0.120000005)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Ga_02" type="Node3D" parent="GaTrangTri" unique_id=134429736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.14, -1.8)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=765442267]
+transform = Transform3D(0.63, 0, 0, 0, 0.48, 0, 0, 0, 0.45, 0, 0.3, 0)
+material_override = SubResource("StandardMaterial3D_thaug")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=294390083]
+transform = Transform3D(0.28, 0, 0, 0, 0.27, 0, 0, 0, 0.27, 0.26000023, 0.54, 0)
+material_override = SubResource("StandardMaterial3D_mh7if")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=1478345689]
+transform = Transform3D(0.16, 0, 0, 0, 0.12, 0, 0, 0, 0.1, 0.24000001, 0.69, 0)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=1723063880]
+transform = Transform3D(0.09, 0, 0, 0, 0.11, 0, 0, 0, 0.074, 0.3499999, 0.47000003, 0.024999976)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=377939661]
+transform = Transform3D(-3.715468e-09, 0.14, 0, -0.085, -6.119594e-09, 0, 0, 0, 0.084, 0.4050002, 0.54, 0)
+material_override = SubResource("StandardMaterial3D_dcgxu")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=218187836]
+transform = Transform3D(0.34575516, 0.051707365, -0.019426959, -0.08557295, 0.21369435, 0, 0.05225578, 0.007814804, 0.12854023, -0.07999992, 0.36, -0.18000007)
+material_override = SubResource("StandardMaterial3D_thaxx")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=806497695]
+transform = Transform3D(0.13295051, -0.17803553, 0, 0.08706212, 0.26005942, 0.027099786, -0.018556634, -0.0554297, 0.12714401, -0.31999993, 0.48000002, -0.08000004)
+material_override = SubResource("StandardMaterial3D_mkida")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=1733582690]
+transform = Transform3D(0.047, 0, 0, 0, 0.048, 0, 0, 0, 0.035, 0.3000002, 0.57, -0.12199998)
+material_override = SubResource("StandardMaterial3D_1hnlv")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_009" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=953086644]
+transform = Transform3D(0.047, 0, 0, 0, 0.18, 0, 0, 0, 0.047, 0.025000095, 0.09, -0.120000005)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_010" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=183148339]
+transform = Transform3D(0.34575516, 0.051707365, 0.019426959, -0.08557295, 0.21369435, 0, -0.05225578, -0.007814804, 0.12854023, -0.07999992, 0.36, 0.18000007)
+material_override = SubResource("StandardMaterial3D_thaxx")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_011" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=673119557]
+transform = Transform3D(0.13295051, -0.17803553, 0, 0.08706212, 0.26005942, -0.027099786, 0.018556634, 0.0554297, 0.12714401, -0.31999993, 0.48000002, 0.08000004)
+material_override = SubResource("StandardMaterial3D_mkida")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_012" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=2054542770]
+transform = Transform3D(0.047, 0, 0, 0, 0.048, 0, 0, 0, 0.035, 0.3000002, 0.57, 0.12199998)
+material_override = SubResource("StandardMaterial3D_1hnlv")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_013" type="MeshInstance3D" parent="GaTrangTri/Ga_02" unique_id=1820602511]
+transform = Transform3D(0.047, 0, 0, 0, 0.18, 0, 0, 0, 0.047, 0.025000095, 0.09, 0.120000005)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="NhaChinh" type="Node3D" parent="." unique_id=435405113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.14, -2.8)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="NhaChinh" unique_id=1163990053]
+transform = Transform3D(2.7, 0, 0, 0, 1.46, 0, 0, 0, 1.95, 0, 0.73, 0)
+material_override = SubResource("StandardMaterial3D_pq3xm")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="NhaChinh" unique_id=942028077]
+transform = Transform3D(3.16, 0, 0, 0, 0.15078914, 0.63725525, 0, -0.07850246, 1.2240529, 0, 1.72, -0.56999993)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="NhaChinh" unique_id=605343047]
+transform = Transform3D(0.065, 0, 0, 0, 0.61416626, -0.05765467, 0, 1.1797034, 0.030015644, -1.3600001, 1.805, -0.55999994)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="NhaChinh" unique_id=371268682]
+transform = Transform3D(0.065, 0, 0, 0, 0.61416626, -0.05765467, 0, 1.1797034, 0.030015644, -1.02, 1.805, -0.55999994)
+material_override = SubResource("StandardMaterial3D_eynqo")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="NhaChinh" unique_id=1115501757]
+transform = Transform3D(0.065, 0, 0, 0, 0.61416626, -0.05765467, 0, 1.1797034, 0.030015644, -0.68000007, 1.805, -0.55999994)
+material_override = SubResource("StandardMaterial3D_08wwv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="NhaChinh" unique_id=728884145]
+transform = Transform3D(0.065, 0, 0, 0, 0.61416626, -0.05765467, 0, 1.1797034, 0.030015644, -0.3399999, 1.805, -0.55999994)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="NhaChinh" unique_id=1110408189]
+transform = Transform3D(0.065, 0, 0, 0, 0.61416626, -0.05765467, 0, 1.1797034, 0.030015644, 0, 1.805, -0.55999994)
+material_override = SubResource("StandardMaterial3D_eynqo")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="NhaChinh" unique_id=2106510514]
+transform = Transform3D(0.065, 0, 0, 0, 0.61416626, -0.05765467, 0, 1.1797034, 0.030015644, 0.3399999, 1.805, -0.55999994)
+material_override = SubResource("StandardMaterial3D_08wwv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_009" type="MeshInstance3D" parent="NhaChinh" unique_id=1176269286]
+transform = Transform3D(0.065, 0, 0, 0, 0.61416626, -0.05765467, 0, 1.1797034, 0.030015644, 0.68000007, 1.805, -0.55999994)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_010" type="MeshInstance3D" parent="NhaChinh" unique_id=325262712]
+transform = Transform3D(0.065, 0, 0, 0, 0.61416626, -0.05765467, 0, 1.1797034, 0.030015644, 1.02, 1.805, -0.55999994)
+material_override = SubResource("StandardMaterial3D_eynqo")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_011" type="MeshInstance3D" parent="NhaChinh" unique_id=987363065]
+transform = Transform3D(0.065, 0, 0, 0, 0.61416626, -0.05765467, 0, 1.1797034, 0.030015644, 1.36, 1.805, -0.55999994)
+material_override = SubResource("StandardMaterial3D_08wwv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_012" type="MeshInstance3D" parent="NhaChinh" unique_id=1661113740]
+transform = Transform3D(3.18, 0, 0, 0, 0.14, 0, 0, 0, 0.1, 0, 1.46, -1.1600001)
+material_override = SubResource("StandardMaterial3D_i41x5")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_013" type="MeshInstance3D" parent="NhaChinh" unique_id=1445348439]
+transform = Transform3D(3.16, 0, 0, 0, 0.15078914, -0.63725525, 0, 0.07850246, 1.2240529, 0, 1.72, 0.56999993)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_014" type="MeshInstance3D" parent="NhaChinh" unique_id=912197716]
+transform = Transform3D(0.065, 0, 0, 0, -0.61416626, -0.05765467, 0, 1.1797034, -0.030015642, -1.3600001, 1.805, 0.55999994)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_015" type="MeshInstance3D" parent="NhaChinh" unique_id=850726983]
+transform = Transform3D(0.065, 0, 0, 0, -0.61416626, -0.05765467, 0, 1.1797034, -0.030015642, -1.02, 1.805, 0.55999994)
+material_override = SubResource("StandardMaterial3D_eynqo")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_016" type="MeshInstance3D" parent="NhaChinh" unique_id=1132622777]
+transform = Transform3D(0.065, 0, 0, 0, -0.61416626, -0.05765467, 0, 1.1797034, -0.030015642, -0.68000007, 1.805, 0.55999994)
+material_override = SubResource("StandardMaterial3D_08wwv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_017" type="MeshInstance3D" parent="NhaChinh" unique_id=1815010292]
+transform = Transform3D(0.065, 0, 0, 0, -0.61416626, -0.05765467, 0, 1.1797034, -0.030015642, -0.3399999, 1.805, 0.55999994)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_018" type="MeshInstance3D" parent="NhaChinh" unique_id=1756361872]
+transform = Transform3D(0.065, 0, 0, 0, -0.61416626, -0.05765467, 0, 1.1797034, -0.030015642, 0, 1.805, 0.55999994)
+material_override = SubResource("StandardMaterial3D_eynqo")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_019" type="MeshInstance3D" parent="NhaChinh" unique_id=235194500]
+transform = Transform3D(0.065, 0, 0, 0, -0.61416626, -0.05765467, 0, 1.1797034, -0.030015642, 0.3399999, 1.805, 0.55999994)
+material_override = SubResource("StandardMaterial3D_08wwv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_020" type="MeshInstance3D" parent="NhaChinh" unique_id=62322166]
+transform = Transform3D(0.065, 0, 0, 0, -0.61416626, -0.05765467, 0, 1.1797034, -0.030015642, 0.68000007, 1.805, 0.55999994)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_021" type="MeshInstance3D" parent="NhaChinh" unique_id=78586772]
+transform = Transform3D(0.065, 0, 0, 0, -0.61416626, -0.05765467, 0, 1.1797034, -0.030015642, 1.02, 1.805, 0.55999994)
+material_override = SubResource("StandardMaterial3D_eynqo")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_022" type="MeshInstance3D" parent="NhaChinh" unique_id=1264472304]
+transform = Transform3D(0.065, 0, 0, 0, -0.61416626, -0.05765467, 0, 1.1797034, -0.030015642, 1.36, 1.805, 0.55999994)
+material_override = SubResource("StandardMaterial3D_08wwv")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_023" type="MeshInstance3D" parent="NhaChinh" unique_id=1950382590]
+transform = Transform3D(3.18, 0, 0, 0, 0.14, 0, 0, 0, 0.1, 0, 1.46, 1.16)
+material_override = SubResource("StandardMaterial3D_i41x5")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_024" type="MeshInstance3D" parent="NhaChinh" unique_id=849094112]
+transform = Transform3D(-6.119594e-09, -3.18, 0, 0.14, -1.3900221e-07, 0, 0, 0, 0.14, 0, 2.03, 0)
+material_override = SubResource("StandardMaterial3D_kx2po")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_025" type="MeshInstance3D" parent="NhaChinh" unique_id=1749568915]
+transform = Transform3D(0.72, 0, 0, 0, 1.08, 0, 0, 0, 0.075, 0, 0.52, 0.98)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_026" type="MeshInstance3D" parent="NhaChinh" unique_id=647126653]
+transform = Transform3D(0.49, 0, 0, 0, 0.51, 0, 0, 0, 0.07, -0.8699999, 0.88, 0.98300004)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_027" type="MeshInstance3D" parent="NhaChinh" unique_id=393798458]
+transform = Transform3D(0.39, 0, 0, 0, 0.42, 0, 0, 0, 0.08, -0.8699999, 0.88, 0.99)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_028" type="MeshInstance3D" parent="NhaChinh" unique_id=516465717]
+transform = Transform3D(0.49, 0, 0, 0, 0.51, 0, 0, 0, 0.07, 0.87, 0.88, 0.98300004)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_029" type="MeshInstance3D" parent="NhaChinh" unique_id=1376186438]
+transform = Transform3D(0.39, 0, 0, 0, 0.42, 0, 0, 0, 0.08, 0.87, 0.88, 0.99)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_030" type="MeshInstance3D" parent="NhaChinh" unique_id=88824065]
+transform = Transform3D(2.84, 0, 0, 0, 0.14, 0, 0, 0, 0.44, 0, 0.07000001, 1.08)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="ChuongGa" type="Node3D" parent="." unique_id=124982473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0.14, -2.97)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="ChuongGa" unique_id=191535024]
+transform = Transform3D(1.9440001, 0, 0, 0, 1.0512, 0, 0, 0, 1.404, 0, 0.5256, 0)
+material_override = SubResource("StandardMaterial3D_5glse")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="ChuongGa" unique_id=1326932990]
+transform = Transform3D(2.2752001, 0, 0, 0, 0.108568184, 0.4588238, 0, -0.056521773, 0.88131815, 0, 1.2384001, -0.4103999)
+material_override = SubResource("StandardMaterial3D_c5arc")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="ChuongGa" unique_id=1380599927]
+transform = Transform3D(0.0468, 0, 0, 0, 0.44219974, -0.041511364, 0, 0.8493864, 0.021611264, -0.9792001, 1.2996, -0.4031999)
+material_override = SubResource("StandardMaterial3D_c5arc")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="ChuongGa" unique_id=1703513107]
+transform = Transform3D(0.0468, 0, 0, 0, 0.44219974, -0.041511364, 0, 0.8493864, 0.021611264, -0.73440003, 1.2996, -0.4031999)
+material_override = SubResource("StandardMaterial3D_y6vtm")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="ChuongGa" unique_id=1666702220]
+transform = Transform3D(0.0468, 0, 0, 0, 0.44219974, -0.041511364, 0, 0.8493864, 0.021611264, -0.48959994, 1.2996, -0.4031999)
+material_override = SubResource("StandardMaterial3D_8ik77")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="ChuongGa" unique_id=457676567]
+transform = Transform3D(0.0468, 0, 0, 0, 0.44219974, -0.041511364, 0, 0.8493864, 0.021611264, -0.24480009, 1.2996, -0.4031999)
+material_override = SubResource("StandardMaterial3D_c5arc")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="ChuongGa" unique_id=1522359041]
+transform = Transform3D(0.0468, 0, 0, 0, 0.44219974, -0.041511364, 0, 0.8493864, 0.021611264, 0, 1.2996, -0.4031999)
+material_override = SubResource("StandardMaterial3D_y6vtm")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="ChuongGa" unique_id=2050228169]
+transform = Transform3D(0.0468, 0, 0, 0, 0.44219974, -0.041511364, 0, 0.8493864, 0.021611264, 0.24480009, 1.2996, -0.4031999)
+material_override = SubResource("StandardMaterial3D_8ik77")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_009" type="MeshInstance3D" parent="ChuongGa" unique_id=2063132625]
+transform = Transform3D(0.0468, 0, 0, 0, 0.44219974, -0.041511364, 0, 0.8493864, 0.021611264, 0.48959994, 1.2996, -0.4031999)
+material_override = SubResource("StandardMaterial3D_c5arc")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_010" type="MeshInstance3D" parent="ChuongGa" unique_id=418894072]
+transform = Transform3D(0.0468, 0, 0, 0, 0.44219974, -0.041511364, 0, 0.8493864, 0.021611264, 0.73440003, 1.2996, -0.4031999)
+material_override = SubResource("StandardMaterial3D_y6vtm")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_011" type="MeshInstance3D" parent="ChuongGa" unique_id=1124547088]
+transform = Transform3D(0.0468, 0, 0, 0, 0.44219974, -0.041511364, 0, 0.8493864, 0.021611264, 0.9791999, 1.2996, -0.4031999)
+material_override = SubResource("StandardMaterial3D_8ik77")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_012" type="MeshInstance3D" parent="ChuongGa" unique_id=491273879]
+transform = Transform3D(2.2896001, 0, 0, 0, 0.10080001, 0, 0, 0, 0.072000004, 0, 1.0512, -0.8352001)
+material_override = SubResource("StandardMaterial3D_ouf88")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_013" type="MeshInstance3D" parent="ChuongGa" unique_id=624585233]
+transform = Transform3D(2.2752001, 0, 0, 0, 0.108568184, -0.4588238, 0, 0.056521773, 0.88131815, 0, 1.2384001, 0.4103999)
+material_override = SubResource("StandardMaterial3D_c5arc")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_014" type="MeshInstance3D" parent="ChuongGa" unique_id=875704239]
+transform = Transform3D(0.0468, 0, 0, 0, -0.4421997, -0.041511364, 0, 0.8493864, -0.021611262, -0.9792001, 1.2996, 0.4031999)
+material_override = SubResource("StandardMaterial3D_c5arc")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_015" type="MeshInstance3D" parent="ChuongGa" unique_id=1794916454]
+transform = Transform3D(0.0468, 0, 0, 0, -0.4421997, -0.041511364, 0, 0.8493864, -0.021611262, -0.73440003, 1.2996, 0.4031999)
+material_override = SubResource("StandardMaterial3D_y6vtm")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_016" type="MeshInstance3D" parent="ChuongGa" unique_id=1118292167]
+transform = Transform3D(0.0468, 0, 0, 0, -0.4421997, -0.041511364, 0, 0.8493864, -0.021611262, -0.48959994, 1.2996, 0.4031999)
+material_override = SubResource("StandardMaterial3D_8ik77")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_017" type="MeshInstance3D" parent="ChuongGa" unique_id=660659829]
+transform = Transform3D(0.0468, 0, 0, 0, -0.4421997, -0.041511364, 0, 0.8493864, -0.021611262, -0.24480009, 1.2996, 0.4031999)
+material_override = SubResource("StandardMaterial3D_c5arc")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_018" type="MeshInstance3D" parent="ChuongGa" unique_id=954014824]
+transform = Transform3D(0.0468, 0, 0, 0, -0.4421997, -0.041511364, 0, 0.8493864, -0.021611262, 0, 1.2996, 0.4031999)
+material_override = SubResource("StandardMaterial3D_y6vtm")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_019" type="MeshInstance3D" parent="ChuongGa" unique_id=1563786257]
+transform = Transform3D(0.0468, 0, 0, 0, -0.4421997, -0.041511364, 0, 0.8493864, -0.021611262, 0.24480009, 1.2996, 0.4031999)
+material_override = SubResource("StandardMaterial3D_8ik77")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_020" type="MeshInstance3D" parent="ChuongGa" unique_id=745610611]
+transform = Transform3D(0.0468, 0, 0, 0, -0.4421997, -0.041511364, 0, 0.8493864, -0.021611262, 0.48959994, 1.2996, 0.4031999)
+material_override = SubResource("StandardMaterial3D_c5arc")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_021" type="MeshInstance3D" parent="ChuongGa" unique_id=1121412757]
+transform = Transform3D(0.0468, 0, 0, 0, -0.4421997, -0.041511364, 0, 0.8493864, -0.021611262, 0.73440003, 1.2996, 0.4031999)
+material_override = SubResource("StandardMaterial3D_y6vtm")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_022" type="MeshInstance3D" parent="ChuongGa" unique_id=646854756]
+transform = Transform3D(0.0468, 0, 0, 0, -0.4421997, -0.041511364, 0, 0.8493864, -0.021611262, 0.9791999, 1.2996, 0.4031999)
+material_override = SubResource("StandardMaterial3D_8ik77")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_023" type="MeshInstance3D" parent="ChuongGa" unique_id=996875470]
+transform = Transform3D(2.2896001, 0, 0, 0, 0.10080001, 0, 0, 0, 0.072000004, 0, 1.0512, 0.8352001)
+material_override = SubResource("StandardMaterial3D_ouf88")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_024" type="MeshInstance3D" parent="ChuongGa" unique_id=753111367]
+transform = Transform3D(-4.4061084e-09, -2.2896001, 0, 0.10080001, -1.000816e-07, 0, 0, 0, 0.10080001, 0, 1.4616001, 0)
+material_override = SubResource("StandardMaterial3D_x88mw")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_025" type="MeshInstance3D" parent="ChuongGa" unique_id=1414862346]
+transform = Transform3D(0.5184, 0, 0, 0, 0.77760005, 0, 0, 0, 0.054000005, 0, 0.37440002, 0.7056)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_026" type="MeshInstance3D" parent="ChuongGa" unique_id=1281670366]
+transform = Transform3D(0.3528, 0, 0, 0, 0.36720002, 0, 0, 0, 0.050400004, -0.6264, 0.6336, 0.7077601)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_027" type="MeshInstance3D" parent="ChuongGa" unique_id=1596965722]
+transform = Transform3D(0.2808, 0, 0, 0, 0.3024, 0, 0, 0, 0.057600003, -0.6264, 0.6336, 0.7128)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_028" type="MeshInstance3D" parent="ChuongGa" unique_id=1756008243]
+transform = Transform3D(0.3528, 0, 0, 0, 0.36720002, 0, 0, 0, 0.050400004, 0.6264, 0.6336, 0.7077601)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_029" type="MeshInstance3D" parent="ChuongGa" unique_id=1174688901]
+transform = Transform3D(0.2808, 0, 0, 0, 0.3024, 0, 0, 0, 0.057600003, 0.6264, 0.6336, 0.7128)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_030" type="MeshInstance3D" parent="ChuongGa" unique_id=1977589975]
+transform = Transform3D(2.0448, 0, 0, 0, 0.10080001, 0, 0, 0, 0.3168, 0, 0.050400004, 0.77760005)
+material_override = SubResource("StandardMaterial3D_c5arc")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="QuayHTX" type="Node3D" parent="." unique_id=1242788981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.14, 0.14, -0.03)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="QuayHTX" unique_id=903299669]
+transform = Transform3D(1.36, 0, 0, 0, 0.12, 0, 0, 0, 1.14, 0, 0.060000002, 0)
+material_override = SubResource("StandardMaterial3D_6bewo")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="QuayHTX" unique_id=890366623]
+transform = Transform3D(0.09, 0, 0, 0, 1.18, 0, 0, 0, 0.09, -0.55999994, 0.65, -0.43)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="QuayHTX" unique_id=2080904503]
+transform = Transform3D(0.09, 0, 0, 0, 1.18, 0, 0, 0, 0.09, -0.55999994, 0.65, 0.43)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="QuayHTX" unique_id=1073868468]
+transform = Transform3D(0.09, 0, 0, 0, 1.18, 0, 0, 0, 0.09, 0.55999994, 0.65, -0.43)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="QuayHTX" unique_id=372655337]
+transform = Transform3D(0.09, 0, 0, 0, 1.18, 0, 0, 0, 0.09, 0.55999994, 0.65, 0.43)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="QuayHTX" unique_id=1038120763]
+transform = Transform3D(1.25, 0, 0, 0, 0.14, 0, 0, 0, 0.41, 0, 0.6, 0.29)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="QuayHTX" unique_id=966194752]
+transform = Transform3D(1.49, 0, 0, 0, 0.12789968, -0.2184161, 0, 0.023273844, 1.2002894, 0, 1.26, 0)
+material_override = SubResource("StandardMaterial3D_bskxv")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="QuayHTX" unique_id=1156066711]
+transform = Transform3D(1.41, 0, 0, 0, 0.18, 0, 0, 0, 0.08, 0, 1.13, 0.57)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="BienHTX" type="Label3D" parent="QuayHTX" unique_id=511962305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.135, 0.62)
+pixel_size = 0.006
+modulate = Color(1, 0.9411765, 0.81960785, 1)
+text = "HTX"
+font_size = 28
+outline_size = 0
+
+[node name="BepCui" type="Node3D" parent="." unique_id=1521175214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.02, 0.14, -0.62)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="BepCui" unique_id=1034986750]
+transform = Transform3D(1.49, 0, 0, 0, 0.15, 0, 0, 0, 1.2, 0, 0.08, 0)
+material_override = SubResource("StandardMaterial3D_6bewo")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="BepCui" unique_id=1328743922]
+transform = Transform3D(1.42, 0, 0, 0, 1.08, 0, 0, 0, 0.13, 0, 0.55, -0.35000002)
+material_override = SubResource("StandardMaterial3D_x1vwg")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="BepCui" unique_id=74805176]
+transform = Transform3D(0.1, 0, 0, 0, 1.18, 0, 0, 0, 0.1, -0.6300001, 0.58, 0.43)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="BepCui" unique_id=408470385]
+transform = Transform3D(0.1, 0, 0, 0, 1.18, 0, 0, 0, 0.1, 0.6300001, 0.58, 0.43)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="BepCui" unique_id=1253100194]
+transform = Transform3D(1.61, 0, 0, 0, 0.14808409, -0.20233412, 0, 0.023897732, 1.2537786, 0, 1.18, 0.029999971)
+material_override = SubResource("StandardMaterial3D_potwg")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="BepCui" unique_id=1173130201]
+transform = Transform3D(0.26, 0, 0, 0, 0.58, 0, 0, 0, 0.25, 0.42999983, 1.39, -0.31)
+material_override = SubResource("StandardMaterial3D_24qe6")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="BepCui" unique_id=1914397335]
+transform = Transform3D(0.95, 0, 0, 0, 0.48, 0, 0, 0, 0.66, 0, 0.32, 0.20999998)
+material_override = SubResource("StandardMaterial3D_potwg")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="BepCui" unique_id=1912253752]
+transform = Transform3D(0.49, 0, 0, 0, 0.32, 0, 0, 0, 0.49, 0, 0.65, 0.20999998)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Ao" type="Node3D" parent="." unique_id=1749169100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0.15, 2.3)
+
+[node name="Khoi_001" type="MeshInstance3D" parent="Ao" unique_id=1699320169]
+transform = Transform3D(4.52, 0, 0, 0, 0.17, 0, 0, 0, 3.42, 0, -1.4901161e-08, 0)
+material_override = SubResource("StandardMaterial3D_efxeo")
+mesh = SubResource("CylinderMesh_emidb")
+
+[node name="Khoi_002" type="MeshInstance3D" parent="Ao" unique_id=2081627071]
+transform = Transform3D(4.25, 0, 0, 0, 0.04, 0, 0, 0, 3.21, 0, 0.08499998, 0)
+material_override = SubResource("StandardMaterial3D_m327o")
+mesh = SubResource("CylinderMesh_emidb")
+
+[node name="Khoi_003" type="MeshInstance3D" parent="Ao" unique_id=1197432104]
+transform = Transform3D(3.7, 0, 0, 0, 0.005, 0, 0, 0, 2.67, 0, 0.10699999, 0)
+material_override = SubResource("StandardMaterial3D_eylhm")
+mesh = SubResource("CylinderMesh_emidb")
+
+[node name="Khoi_004" type="MeshInstance3D" parent="Ao" unique_id=1305639221]
+transform = Transform3D(0.36900076, -0.052796092, 0.051183257, 0.07421627, 0.2912321, -0.06028601, -0.03894798, 0.054748915, 0.3700438, 2.0009503, 0.109999985, 0.20140815)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_005" type="MeshInstance3D" parent="Ao" unique_id=1574033008]
+transform = Transform3D(0.36012453, -0.03073772, 0.20866506, 0.08198308, 0.32170984, -0.06659501, -0.19573726, 0.07819338, 0.3560168, 1.7427235, 0.109999985, 0.7433164)
+material_override = SubResource("StandardMaterial3D_5rn1s")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_006" type="MeshInstance3D" parent="Ao" unique_id=977605466]
+transform = Transform3D(0.28223005, 0.0016698721, 0.36019373, 0.089749895, 0.35218763, -0.072904006, -0.34883934, 0.09196236, 0.27265948, 1.219183, 0.109999985, 1.1720612)
+material_override = SubResource("StandardMaterial3D_amway")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_007" type="MeshInstance3D" parent="Ao" unique_id=1947221171]
+transform = Transform3D(0.13826366, 0.039914243, 0.4749454, 0.097516716, 0.38266543, -0.07921301, -0.46752697, 0.09162031, 0.12393531, 0.51003313, 0.109999985, 1.4223707)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_008" type="MeshInstance3D" parent="Ao" unique_id=1559872081]
+transform = Transform3D(-0.038947977, 0.054748915, 0.3700438, 0.07421627, 0.2912321, -0.06028601, -0.36900076, 0.052796096, -0.051183254, -0.27676487, 0.109999985, 1.456137)
+material_override = SubResource("StandardMaterial3D_5rn1s")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_009" type="MeshInstance3D" parent="Ao" unique_id=172260293]
+transform = Transform3D(-0.19573721, 0.07819338, 0.35601684, 0.08198308, 0.32170984, -0.06659501, -0.36012456, 0.030737732, -0.20866504, -1.0214279, 0.109999985, 1.2682197)
+material_override = SubResource("StandardMaterial3D_amway")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_010" type="MeshInstance3D" parent="Ao" unique_id=1273262120]
+transform = Transform3D(-0.34883934, 0.09196236, 0.27265948, 0.089749895, 0.35218763, -0.072904006, -0.28223005, -0.0016698721, -0.36019373, -1.6105877, 0.109999985, 0.8872273)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_011" type="MeshInstance3D" parent="Ao" unique_id=6576454]
+transform = Transform3D(-0.46752697, 0.09162031, 0.12393534, 0.097516716, 0.38266543, -0.07921301, -0.13826369, -0.03991424, -0.4749454, -1.9545501, 0.109999985, 0.37116265)
+material_override = SubResource("StandardMaterial3D_5rn1s")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_012" type="MeshInstance3D" parent="Ao" unique_id=1036310424]
+transform = Transform3D(-0.36900076, 0.052796096, -0.051183224, 0.07421627, 0.2912321, -0.06028601, 0.038947947, -0.05474891, -0.3700438, -2.00095, 0.109999985, -0.20140815)
+material_override = SubResource("StandardMaterial3D_amway")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_013" type="MeshInstance3D" parent="Ao" unique_id=821890866]
+transform = Transform3D(-0.36012453, 0.030737719, -0.20866509, 0.08198308, 0.32170984, -0.06659501, 0.19573727, -0.07819338, -0.3560168, -1.7427235, 0.109999985, -0.7433164)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_014" type="MeshInstance3D" parent="Ao" unique_id=1190798486]
+transform = Transform3D(-0.28223008, -0.0016698667, -0.36019373, 0.089749895, 0.35218763, -0.072904006, 0.34883934, -0.091962375, -0.2726595, -1.219183, 0.109999985, -1.1720613)
+material_override = SubResource("StandardMaterial3D_5rn1s")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_015" type="MeshInstance3D" parent="Ao" unique_id=1200803999]
+transform = Transform3D(-0.13826361, -0.039914258, -0.47494543, 0.097516716, 0.38266543, -0.07921301, 0.467527, -0.09162031, -0.12393527, -0.51003313, 0.109999985, -1.4223707)
+material_override = SubResource("StandardMaterial3D_amway")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_016" type="MeshInstance3D" parent="Ao" unique_id=1711427682]
+transform = Transform3D(0.03894792, -0.054748908, -0.3700438, 0.07421627, 0.2912321, -0.06028601, 0.36900076, -0.0527961, 0.051183198, 0.27676487, 0.109999985, -1.456137)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_017" type="MeshInstance3D" parent="Ao" unique_id=1117006882]
+transform = Transform3D(0.19573726, -0.07819338, -0.3560168, 0.08198308, 0.32170984, -0.06659501, 0.36012453, -0.03073772, 0.20866506, 1.0214279, 0.109999985, -1.2682196)
+material_override = SubResource("StandardMaterial3D_5rn1s")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_018" type="MeshInstance3D" parent="Ao" unique_id=1269259473]
+transform = Transform3D(0.34883937, -0.09196236, -0.27265945, 0.089749895, 0.35218763, -0.072904006, 0.28223, 0.0016698802, 0.36019373, 1.6105876, 0.109999985, -0.8872273)
+material_override = SubResource("StandardMaterial3D_amway")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_019" type="MeshInstance3D" parent="Ao" unique_id=866475905]
+transform = Transform3D(0.46752694, -0.09162032, -0.12393542, 0.097516716, 0.38266543, -0.07921301, 0.13826376, 0.039914228, 0.47494537, 1.9545503, 0.109999985, -0.37116265)
+material_override = SubResource("StandardMaterial3D_fwqky")
+mesh = SubResource("ArrayMesh_rflqp")
+
+[node name="Khoi_020" type="MeshInstance3D" parent="Ao" unique_id=1575506369]
+transform = Transform3D(0.52, 0, 0, 0, 0.028, 0, 0, 0, 0.43, 0.45000005, 0.12999997, -0.78)
+material_override = SubResource("StandardMaterial3D_xb4bf")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_021" type="MeshInstance3D" parent="Ao" unique_id=1565116160]
+transform = Transform3D(0.09, 0, 0, 0, 0.110527314, -0.062306933, 0, 0.046730198, 0.14736976, 0.53200006, 0.21999997, -0.78)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_022" type="MeshInstance3D" parent="Ao" unique_id=1550117714]
+transform = Transform3D(0.02781153, 0.04444306, 0.14015697, 0, 0.110527314, -0.062306933, -0.08559509, 0.014440425, 0.045539755, 0.4753394, 0.21999997, -0.7020134)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_023" type="MeshInstance3D" parent="Ao" unique_id=1891154052]
+transform = Transform3D(-0.07281154, 0.027467318, 0.08662176, 0, 0.110527314, -0.062306933, -0.05290067, -0.037805527, -0.11922464, 0.38366055, 0.21999997, -0.7318016)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_024" type="MeshInstance3D" parent="Ao" unique_id=937498228]
+transform = Transform3D(-0.07281153, -0.027467327, -0.08662179, 0, 0.110527314, -0.062306933, 0.052900683, -0.037805524, -0.11922463, 0.38366055, 0.21999997, -0.8281983)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_025" type="MeshInstance3D" parent="Ao" unique_id=627522482]
+transform = Transform3D(0.027811542, -0.04444306, -0.14015697, 0, 0.110527314, -0.062306933, 0.085595086, 0.014440432, 0.045539778, 0.4753394, 0.21999997, -0.85798657)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_026" type="MeshInstance3D" parent="Ao" unique_id=975879931]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 0.45000005, 0.23999998, -0.78)
+material_override = SubResource("StandardMaterial3D_jf7lq")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_027" type="MeshInstance3D" parent="Ao" unique_id=725452693]
+transform = Transform3D(0.52, 0, 0, 0, 0.028, 0, 0, 0, 0.43, 0.72, 0.12999997, -0.31999993)
+material_override = SubResource("StandardMaterial3D_xb4bf")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_028" type="MeshInstance3D" parent="Ao" unique_id=868902910]
+transform = Transform3D(0.09, 0, 0, 0, 0.110527314, -0.062306933, 0, 0.046730198, 0.14736976, 0.80200005, 0.21999997, -0.31999993)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_029" type="MeshInstance3D" parent="Ao" unique_id=981882806]
+transform = Transform3D(0.02781153, 0.04444306, 0.14015697, 0, 0.110527314, -0.062306933, -0.08559509, 0.014440425, 0.045539755, 0.7453394, 0.21999997, -0.24201322)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_030" type="MeshInstance3D" parent="Ao" unique_id=103319747]
+transform = Transform3D(-0.07281154, 0.027467318, 0.08662176, 0, 0.110527314, -0.062306933, -0.05290067, -0.037805527, -0.11922464, 0.65366054, 0.21999997, -0.27180147)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_031" type="MeshInstance3D" parent="Ao" unique_id=271963962]
+transform = Transform3D(-0.07281153, -0.027467327, -0.08662179, 0, 0.110527314, -0.062306933, 0.052900683, -0.037805524, -0.11922463, 0.65366054, 0.21999997, -0.36819828)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_032" type="MeshInstance3D" parent="Ao" unique_id=482434158]
+transform = Transform3D(0.027811542, -0.04444306, -0.14015697, 0, 0.110527314, -0.062306933, 0.085595086, 0.014440432, 0.045539778, 0.7453394, 0.21999997, -0.39798653)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_033" type="MeshInstance3D" parent="Ao" unique_id=1788599334]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 0.72, 0.23999998, -0.31999993)
+material_override = SubResource("StandardMaterial3D_jf7lq")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_034" type="MeshInstance3D" parent="Ao" unique_id=1804126982]
+transform = Transform3D(0.52, 0, 0, 0, 0.028, 0, 0, 0, 0.43, 1.1300001, 0.12999997, -0.63)
+material_override = SubResource("StandardMaterial3D_xb4bf")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_035" type="MeshInstance3D" parent="Ao" unique_id=1676268295]
+transform = Transform3D(0.09, 0, 0, 0, 0.110527314, -0.062306933, 0, 0.046730198, 0.14736976, 1.2120001, 0.21999997, -0.63)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_036" type="MeshInstance3D" parent="Ao" unique_id=441678742]
+transform = Transform3D(0.02781153, 0.04444306, 0.14015697, 0, 0.110527314, -0.062306933, -0.08559509, 0.014440425, 0.045539755, 1.1553395, 0.21999997, -0.5520134)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_037" type="MeshInstance3D" parent="Ao" unique_id=634538435]
+transform = Transform3D(-0.07281154, 0.027467318, 0.08662176, 0, 0.110527314, -0.062306933, -0.05290067, -0.037805527, -0.11922464, 1.0636606, 0.21999997, -0.58180165)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_038" type="MeshInstance3D" parent="Ao" unique_id=1063369105]
+transform = Transform3D(-0.07281153, -0.027467327, -0.08662179, 0, 0.110527314, -0.062306933, 0.052900683, -0.037805524, -0.11922463, 1.0636606, 0.21999997, -0.67819834)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_039" type="MeshInstance3D" parent="Ao" unique_id=699062865]
+transform = Transform3D(0.027811542, -0.04444306, -0.14015697, 0, 0.110527314, -0.062306933, 0.085595086, 0.014440432, 0.045539778, 1.1553395, 0.21999997, -0.7079866)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_040" type="MeshInstance3D" parent="Ao" unique_id=958330705]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 1.1300001, 0.23999998, -0.63)
+material_override = SubResource("StandardMaterial3D_jf7lq")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_041" type="MeshInstance3D" parent="Ao" unique_id=1922019156]
+transform = Transform3D(0.52, 0, 0, 0, 0.028, 0, 0, 0, 0.43, -1.02, 0.12999997, 0.37999988)
+material_override = SubResource("StandardMaterial3D_xb4bf")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_042" type="MeshInstance3D" parent="Ao" unique_id=1895954845]
+transform = Transform3D(0.09, 0, 0, 0, 0.110527314, -0.062306933, 0, 0.046730198, 0.14736976, -0.93799996, 0.21999997, 0.37999988)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_043" type="MeshInstance3D" parent="Ao" unique_id=1158750119]
+transform = Transform3D(0.02781153, 0.04444306, 0.14015697, 0, 0.110527314, -0.062306933, -0.08559509, 0.014440425, 0.045539755, -0.9946606, 0.21999997, 0.4579866)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_044" type="MeshInstance3D" parent="Ao" unique_id=87059837]
+transform = Transform3D(-0.07281154, 0.027467318, 0.08662176, 0, 0.110527314, -0.062306933, -0.05290067, -0.037805527, -0.11922464, -1.0863394, 0.21999997, 0.42819834)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_045" type="MeshInstance3D" parent="Ao" unique_id=399430405]
+transform = Transform3D(-0.07281153, -0.027467327, -0.08662179, 0, 0.110527314, -0.062306933, 0.052900683, -0.037805524, -0.11922463, -1.0863394, 0.21999997, 0.3318014)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_046" type="MeshInstance3D" parent="Ao" unique_id=5989600]
+transform = Transform3D(0.027811542, -0.04444306, -0.14015697, 0, 0.110527314, -0.062306933, 0.085595086, 0.014440432, 0.045539778, -0.9946606, 0.21999997, 0.30201316)
+material_override = SubResource("StandardMaterial3D_y2ujt")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_047" type="MeshInstance3D" parent="Ao" unique_id=326455088]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, -1.02, 0.23999998, 0.37999988)
+material_override = SubResource("StandardMaterial3D_jf7lq")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_048" type="MeshInstance3D" parent="Ao" unique_id=1559746817]
+transform = Transform3D(0.165, 0, 0, 0, 0.1, 0, 0, 0, 0.75, -2.2, 0.16999999, -0.64)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_049" type="MeshInstance3D" parent="Ao" unique_id=1663681432]
+transform = Transform3D(0.165, 0, 0, 0, 0.1, 0, 0, 0, 0.75, -2.02, 0.16999999, -0.64)
+material_override = SubResource("StandardMaterial3D_xju65")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_050" type="MeshInstance3D" parent="Ao" unique_id=1093342519]
+transform = Transform3D(0.165, 0, 0, 0, 0.1, 0, 0, 0, 0.75, -1.84, 0.16999999, -0.64)
+material_override = SubResource("StandardMaterial3D_wl1u5")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_051" type="MeshInstance3D" parent="Ao" unique_id=375936713]
+transform = Transform3D(0.165, 0, 0, 0, 0.1, 0, 0, 0, 0.75, -1.66, 0.16999999, -0.64)
+material_override = SubResource("StandardMaterial3D_s326n")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_052" type="MeshInstance3D" parent="Ao" unique_id=2042154127]
+transform = Transform3D(0.165, 0, 0, 0, 0.1, 0, 0, 0, 0.75, -1.48, 0.16999999, -0.64)
+material_override = SubResource("StandardMaterial3D_xju65")
+mesh = SubResource("BoxMesh_o8b77")
+
+[node name="Khoi_053" type="MeshInstance3D" parent="Ao" unique_id=326751661]
+transform = Transform3D(0.12, 0, 0, 0, 0.22, 0, 0, 0, 0.12, -1.51, 0.109999985, -0.9100001)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_054" type="MeshInstance3D" parent="Ao" unique_id=1985903213]
+transform = Transform3D(0.12, 0, 0, 0, 0.22, 0, 0, 0, 0.12, -1.51, 0.109999985, -0.37)
+material_override = SubResource("StandardMaterial3D_wreso")
+mesh = SubResource("CylinderMesh_t68xn")
+
+[node name="Khoi_055" type="MeshInstance3D" parent="Ao" unique_id=1498470916]
+transform = Transform3D(0.27271256, 0, -0.07763541, 0, 0.04, 0, 0.20304646, 0, 0.10427245, -0.18000007, 0.12499997, 0.22000003)
+material_override = SubResource("StandardMaterial3D_qt4tf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_056" type="MeshInstance3D" parent="Ao" unique_id=1137301773]
+transform = Transform3D(-0.021074213, 0.14543451, 0.013667804, -0.08628071, -6.0343193e-09, -0.019210266, -0.045951247, -0.06669933, 0.02980196, -0.34000015, 0.12499997, 0.089999914)
+material_override = SubResource("StandardMaterial3D_v4ek0")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="Khoi_057" type="MeshInstance3D" parent="Ao" unique_id=1661444284]
+transform = Transform3D(0.27271256, 0, -0.07763541, 0, 0.04, 0, 0.20304646, 0, 0.10427245, 0.25, 0.12499997, 0.6400001)
+material_override = SubResource("StandardMaterial3D_qt4tf")
+mesh = SubResource("ArrayMesh_fwgox")
+
+[node name="Khoi_058" type="MeshInstance3D" parent="Ao" unique_id=2104270789]
+transform = Transform3D(-0.021074213, 0.14543451, 0.013667804, -0.08628071, -6.0343193e-09, -0.019210266, -0.045951247, -0.06669933, 0.02980196, 0.089999914, 0.12499997, 0.51)
+material_override = SubResource("StandardMaterial3D_v4ek0")
+mesh = SubResource("CylinderMesh_580uy")
+
+[node name="DienChu" type="Node3D" parent="." unique_id=479948430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.15, 1.22)
+
+[node name="AoThan" type="Node3D" parent="DienChu" unique_id=1960926219 instance=ExtResource("1_rwn0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+
+[node name="Dau" type="Node3D" parent="DienChu" unique_id=776336 instance=ExtResource("2_il1m4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="NonLa" type="Node3D" parent="DienChu" unique_id=800277554 instance=ExtResource("3_75x16")]
+transform = Transform3D(0.9950042, -0.09983342, 0, 0.09911548, 0.98784876, 0.119712204, -0.011951279, -0.119114146, 0.99280864, 0.016971681, 0.99206567, 0.020249406)
+
+[node name="OngQuanTrai" type="Node3D" parent="DienChu" unique_id=1509680365 instance=ExtResource("4_0g1nd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.01, 0)
+
+[node name="TayAoTrai" type="Node3D" parent="DienChu" unique_id=1869800638 instance=ExtResource("5_ksa32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.276, 0.34, 0.02)
+
+[node name="OngQuanPhai" type="Node3D" parent="DienChu" unique_id=433877531 instance=ExtResource("4_0g1nd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.01, 0)
+
+[node name="TayAoPhai" type="Node3D" parent="DienChu" unique_id=1936330184 instance=ExtResource("5_ksa32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.276, 0.34, 0.02)
+
+[node name="CameraToanCanh" type="Camera3D" parent="." unique_id=1410667970]
+transform = Transform3D(0.8035572, -0.29762167, 0.5154776, 0, 0.86601776, 0.5000133, -0.59522754, -0.40178928, 0.6958948, 10, 10, 13.5)
+v_offset = -0.15
+projection = 1
+current = true
+size = 13.8
+
+[node name="AnhSangNen" type="WorldEnvironment" parent="." unique_id=1790896502]
+environment = SubResource("Environment_pyxc1")
+
+[node name="NangAm" type="DirectionalLight3D" parent="." unique_id=277382164]
+transform = Transform3D(0.809017, 0.4814855, -0.3371398, 0, 0.57357645, 0.81915206, 0.58778524, -0.6627079, 0.4640331, 0, 0, 0)
+light_color = Color(1, 0.9137255, 0.76862746, 1)
+light_energy = 0.58
+shadow_enabled = true
