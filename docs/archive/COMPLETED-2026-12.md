@@ -1,5 +1,12 @@
 # Thành quả tháng 12/2026
 
+## 03/12/2026 · Sáu mẫu 3D P2
+- [Cỏ lay gió](../qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.
+- [Khóm tre](../qa/P2-BAMBOO-GROVE-3D.md) và [Bụi hoa](../qa/P2-AR60-FIELD-FLOWER-TUFT.md) là mẫu trang trí.
+- [Cải Xanh](../qa/P2-AR60-MUSTARD-GREENS.md) và [Ngô Nếp](../qa/P2-AR60-WAXY-CORN.md) là mẫu cây trưởng thành.
+- [Mẹt Tre](../qa/P2-KITCHEN-BAMBOO-TRAY.md) đã kiểm tỷ lệ và vành.
+- Chưa đặt vào cảnh, thay luật chơi hay thử thiết bị.
+
 ## 03/12/2026 · Gộp mẫu 3D VAC P2
 - Năm mẫu rời gồm ba phần Điền chủ và hai mẫu Bếp.
 - Không đổi luật hay tuyến chơi.

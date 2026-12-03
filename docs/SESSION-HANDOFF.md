@@ -1,7 +1,7 @@
 # Bàn giao · 03/12/2026 · P2 Đợt 1
 
 ## Tiếp theo
-- Sáu mẫu 3D rời đã gom; [phiếu nghiệm thu](COMPLETED.md#03122026--sáu-mẫu-3d-p2). Chưa đặt vào cảnh hoặc thử thiết bị.
+- [Muôi gỗ](qa/P2-KITCHEN-WOODEN-LADLE.md) chờ đặt. [Sáu mẫu 3D](archive/COMPLETED-2026-12.md#03122026--sáu-mẫu-3d-p2) đã gom.
 - [Mái](qa/P2-KITCHEN-CLAY-ROOF.md) và [sàn Bếp](qa/P2-KITCHEN-EARTHEN-FLOOR.md) là GLB rời, chờ duyệt lắp vào cảnh.
 - [Bàn giao P2 ngày 03/12](qa/P2-REVIEWED-ADDENDUM-2026-12-03.md) gom thêm mẫu rời và công cụ QA. [Kiểm gói Web](../prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview).
 - Đối chiếu thêm WebGL2, click và hiển thị ở 1280×720 và 844×390, rồi thử iPhone/Android. Bằng chứng hiện có gồm native headless, HTTP loopback và Node VM. ADR-003 chờ xử lý riêng.
