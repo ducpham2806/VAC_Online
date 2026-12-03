@@ -2,12 +2,11 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
-## 03/12/2026 · Sáu mẫu 3D P2
-- [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.
-- [Khóm tre](qa/P2-BAMBOO-GROVE-3D.md) và [Bụi hoa](qa/P2-AR60-FIELD-FLOWER-TUFT.md) là mẫu trang trí.
-- [Cải Xanh](qa/P2-AR60-MUSTARD-GREENS.md) và [Ngô Nếp](qa/P2-AR60-WAXY-CORN.md) là mẫu cây trưởng thành.
-- [Mẹt Tre](qa/P2-KITCHEN-BAMBOO-TRAY.md) đã kiểm tỷ lệ và vành.
-- Chưa đặt vào cảnh, thay luật chơi hay thử thiết bị.
+## 03/12/2026 · Bó củi chẻ Bếp Củi
+- Năm thanh và hai đai buộc.
+- GLB rời và nguồn Blender.
+- Chờ duyệt chỗ đặt.
+- [Phiếu mẫu](qa/P2-KITCHEN-FIREWOOD-BUNDLE.md).
 
 ## 03/12/2026 · Mái và sàn Bếp Củi
 - Hai GLB rời đã kiểm.
