@@ -2,9 +2,16 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 12/12/2026 · E1 · Kiểm P2 từ main `3f9ca32`
+- [Phiếu Web](qa/P2-WEB-2026-12-12.md) kèm mã băm 11 tệp.
+- Chrome mở và vẽ WebGL2 ở hai cỡ.
+- Kho sau tải lại khớp hai lượt thử mỗi cỡ.
+- Godot có đồ họa đạt 26/26 lượt.
+- Lỗi biểu tượng sửa Bếp trên Web còn mở. Chưa deploy. Chờ E2.
+
 ## 12/12/2026 · Kế hoạch từ main `3f9ca32`
 - Đã đối chiếu QD-42 đến QD-44 với mã xuất Web và phiếu QA.
-- [Việc tiếp theo](../VIEC_CAN_LAM.md#e1-kiểm-bản-web-p2-hiện-tại--ready) gồm kiểm thao tác và mở lại Kho.
+- [Việc tiếp theo](../VIEC_CAN_LAM.md#e1-kiểm-bản-web-p2-hiện-tại--done) gồm kiểm thao tác và mở lại Kho.
 - Tách kết quả P1-12 khỏi bản thử P2.
 - Chưa thử thiết bị hay triển khai bản mới.
 
@@ -146,11 +153,3 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Đóng mở lại giữ phiên và tiến trình. Tắt Wi-Fi và dữ liệu di động vẫn mở và xem được bản lưu.
 - Mỗi máy đạt 3/3 tiêu chí của lượt thử. [Phiếu thiết bị Production](qa/GODOT-PWA-STAGING-2026-11-19.md#nghiệm-thu-bản-b-trên-điện-thoại).
 - Chưa merge `main`. P1-12 chờ mở.
-
-## Gói staging Web/PWA · 19/11/2026 · codex/godot-pwa-staging-qa
-- Hai client cùng commit, một origin, có mã bản dựng và checksum.
-- Staging: `3fb5ea0 → e26571b`, `ca63b20 → 5687b0e`, `5687b0e → d325444`.
-- Chrome/WebKit giữ phiên qua Godot và quay lui Phaser trên Vercel Preview.
-- Mở lại offline, đồng bộ hàng chờ qua Phaser, 317 test và build qua.
-- PO thử `d325444` trên iPhone/Android thật, đạt 5/5 mỗi máy. Safari và icon tách phiên.
-- URL chính P1 đã sang Godot. [Phiếu nghiệm thu](qa/GODOT-PWA-STAGING-2026-11-19.md).

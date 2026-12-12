@@ -23,3 +23,11 @@
 - Motion 35/35, Chương 1 50/50, P1-9 41/41, Chrome hai cỡ qua.
 - Typecheck, 305 test, build, test art qua. Đã merge, chưa phát hành.
 - [Scene nông trại đã merge](COMPLETED-2026-11.md). Tiếp LT-14.
+
+## Gói staging Web/PWA · 19/11/2026 · codex/godot-pwa-staging-qa
+- Hai client cùng commit, một origin, có mã bản dựng và checksum.
+- Staging: `3fb5ea0 → e26571b`, `ca63b20 → 5687b0e`, `5687b0e → d325444`.
+- Chrome/WebKit giữ phiên qua Godot và quay lui Phaser trên Vercel Preview.
+- Mở lại offline, đồng bộ hàng chờ qua Phaser, 317 test và build qua.
+- PO thử `d325444` trên iPhone/Android thật, đạt 5/5 mỗi máy. Safari và icon tách phiên.
+- URL chính P1 đã sang Godot. [Phiếu nghiệm thu](../qa/GODOT-PWA-STAGING-2026-11-19.md).

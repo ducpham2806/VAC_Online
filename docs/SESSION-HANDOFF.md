@@ -1,7 +1,7 @@
 # Bàn giao · 12/12/2026 · P2 Đợt 1
 
 ## Tiếp theo
-- [E1 · Kiểm Web P2](../VIEC_CAN_LAM.md#e1-kiểm-bản-web-p2-hiện-tại--ready) từ main `3f9ca32`. QD-42 đã duyệt gói map gồm Chuồng. Preview tháng 11 chưa bao gồm toàn bộ thay đổi sau đó.
+- [E1 · Đã kiểm bản Web từ main `3f9ca32`](qa/P2-WEB-2026-12-12.md). Còn lỗi ô vuông thay biểu tượng chi phí và búa khi sửa Bếp. Tiếp E2 trên iPhone và Android khi có Preview trùng mã băm. Chưa deploy bản mới. QD-42 đã duyệt gói map gồm Chuồng.
 - Sáu mẫu 3D rời đã gom; [phiếu nghiệm thu](COMPLETED.md#03122026--sáu-mẫu-3d-p2). Chưa đặt vào cảnh hoặc thử thiết bị.
 - [Mái](qa/P2-KITCHEN-CLAY-ROOF.md) và [sàn Bếp](qa/P2-KITCHEN-EARTHEN-FLOOR.md) là GLB rời, chờ duyệt lắp vào cảnh.
 - [Bàn giao P2 ngày 03/12](qa/P2-REVIEWED-ADDENDUM-2026-12-03.md) gom thêm mẫu rời và công cụ QA. [Kiểm gói Web](../prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview).

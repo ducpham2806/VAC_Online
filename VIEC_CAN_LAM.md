@@ -62,13 +62,15 @@ Danh sách việc duy nhất. Xong thì `[x]` + gạch + ghi ngày, không xóa 
 
 - [x] ~~Đối chiếu main `3f9ca32` với bản thử và lập kế hoạch~~ (12/12). Phạm vi theo LT-01, LT-02 và AR-60. Giữ nguyên P1, URL chính và dữ liệu người chơi.
 
-### E1. Kiểm bản Web P2 hiện tại · READY
+### E1. Kiểm bản Web P2 hiện tại · DONE
+
+[Phiếu ngày 12/12](docs/qa/P2-WEB-2026-12-12.md)
 
 **Mục tiêu** — Người chơi thu hoạch, nấu ăn và mở lại Kho trên cùng trình duyệt mà không mất hay nhận trùng vật phẩm. [Preview tháng 11](docs/qa/P2-GOI-MAP-2026-11-30.md#vercel-preview-cho-điện-thoại) là mốc đối chiếu. Ghi rõ commit của bản mới trong phiếu QA.
 
-- [ ] Xuất Web cục bộ bằng Godot 4.7.2 theo [hướng dẫn](prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview). Chạy `check-web-export.mjs` và [kiểm WebGL2](prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/qa/check_web_browser.py). Lưu mã nguồn bản dựng, checksum và kết quả từng cỡ 1280×720, 844×390. Nếu thiếu WebGL2, ghi rõ chưa kiểm được.
-- [ ] Ở mỗi cỡ, dùng hồ sơ thử riêng. Chạm thu sớm phải bị từ chối, thu ô chín hai lần chỉ vào Kho một lần. Tải lại cùng địa chỉ và đối chiếu Kho. Thử tiếp Ao, Chuồng và giao phiếu HTX. Đối chiếu tồn trước và sau với biên nhận.
-- [ ] Nấu Cơm Trắng, rời Bếp rồi mở lại. Nhận và ăn một lần, tải lại rồi kiểm nguyên liệu và thành phẩm. Lưu ảnh có HUD, lỗi trình duyệt và bước tái hiện nếu sai. Đối chiếu với [ca mở lại Bếp](prototypes/vac-low-poly/integration/check_farm_kitchen_reentry.gd) và [ca Kho](prototypes/vac-low-poly/integration/check_farm_inventory_lifecycle.gd).
+- [x] ~~Xuất Web cục bộ bằng Godot 4.7.2 theo [hướng dẫn](prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview). Chạy `check-web-export.mjs` và [kiểm WebGL2](prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/qa/check_web_browser.py). Lưu mã nguồn bản dựng, checksum và kết quả từng cỡ 1280×720, 844×390. Nếu thiếu WebGL2, ghi rõ chưa kiểm được.~~ (12/12)
+- [x] ~~Ở mỗi cỡ, dùng hồ sơ thử riêng. Chạm thu sớm phải bị từ chối, thu ô chín hai lần chỉ vào Kho một lần. Tải lại cùng địa chỉ và đối chiếu Kho. Thử tiếp Ao, Chuồng và giao phiếu HTX. Đối chiếu tồn trước và sau với biên nhận.~~ (12/12)
+- [x] ~~Nấu Cơm Trắng, rời Bếp rồi mở lại. Nhận và ăn một lần, tải lại rồi kiểm nguyên liệu và thành phẩm. Lưu ảnh có HUD, lỗi trình duyệt và bước tái hiện nếu sai. Đối chiếu với [ca mở lại Bếp](prototypes/vac-low-poly/integration/check_farm_kitchen_reentry.gd) và [ca Kho](prototypes/vac-low-poly/integration/check_farm_inventory_lifecycle.gd).~~ (12/12)
 
 ### E2. Hai việc song song · WAITING
 
