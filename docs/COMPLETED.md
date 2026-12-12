@@ -2,6 +2,12 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 13/12/2026 · Chương 2 thử riêng
+- [Gia Phả](qa/P2-CHUONG-2-2026-12-13.md) hiện tiến độ vét và bón bùn.
+- Đủ cấp 3, đã nhận Chương 1 và đủ hai mục tiêu mới chọn hướng.
+- Giữ lựa chọn từng chương, không trả thưởng trùng sau mở lại.
+- Bản thường vẫn khóa. Không thay P1 hoặc DB.
+
 ## 13/12/2026 · Vườn và Chuồng 3D
 - [Ngô, Cải và Gà Ri](qa/P2-LUONG-GA-RI-2026-12-13.md) dùng GLB theo từng ô.
 - Luống có số ô, lịch chín và nút thu. Hai ô lúa giữ nguyên.
@@ -13,12 +19,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Hai cột vừa màn hình ngang, giữ số 0 khi hết hàng.
 - Nấu canh trừ đúng cá, cải và hành. Rau Muống và Ngô giữ nguyên.
 - Đã kiểm bản lưu sau khi mở lại. Chờ điện thoại thật.
-
-## 12/12/2026 · E3 · Bếp Củi 3D
-- `9bf2a2f` dùng chung mô hình ở bản đồ và trong phòng.
-- Hơi và nắp nồi có chế độ giảm chuyển động.
-- Mẹt hiện đúng cơm hoặc canh. Nhận xong, tải lại Kho khớp.
-- [Bằng chứng và Preview](qa/P2-BEP-CUI-3D-2026-12-12.md). Chờ máy thật và duyệt bố cục.
 
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.

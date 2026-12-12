@@ -69,3 +69,9 @@
 - Bảy vòng qua Việc giữ tồn khi mở lại.
 - Hai mục tiêu Chương 2 đạt, nhận thưởng vẫn khóa.
 - 32 ca mới đạt. Chưa mở nội dung.
+
+## 12/12/2026 · E3 · Bếp Củi 3D
+- `9bf2a2f` dùng chung mô hình ở bản đồ và trong phòng.
+- Hơi và nắp nồi có chế độ giảm chuyển động.
+- Mẹt hiện đúng cơm hoặc canh. Nhận xong, tải lại Kho khớp.
+- [Bằng chứng và Preview](../qa/P2-BEP-CUI-3D-2026-12-12.md). Chờ máy thật và duyệt bố cục.
