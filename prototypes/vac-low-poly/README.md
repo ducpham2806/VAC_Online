@@ -12,7 +12,7 @@ bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm --resolut
 - Bấm **Ao** hoặc mặt ao để mở ba ô Cá Rô Đồng. Lúc mới mở, ô 1 đủ lứa, ô 2 đang chờ và ô 3 chưa thả. Thử thu sớm ở ô 2, sau đó thu ô 1 để xem lượng cá vào kho và bùn ao. Nút **Tới mốc cá đủ lứa** chỉ dịch đồng hồ của hồ sơ thử.
 - Bấm **Chuồng** hoặc công trình để mở hai ô Gà Ri. Dùng **Về nông trại** để quay lại map vuông. Vào lại một khu sẽ đọc kho, lịch lứa và bùn ao từ hồ sơ trong phiên launcher.
 - Bấm **HTX** hoặc quầy trên map. Phiếu đọc hàng đã thu từ Vườn, Ao và Chuồng. Để thử phiếu lúa, thu cả hai ô Vườn rồi quay lại HTX giao. Giao thành công trừ đúng số hàng, trả thưởng và thay phiếu.
-- Bấm **Kho** trên map để xem lúa, cá, trứng, Cơm Trắng và vàng sau khi thu hoạch, giao hoặc nấu. Mỗi lần mở sẽ đọc số dư mới từ dispatcher.
+- Bấm **Kho** trên map để xem lúa, Rau Muống, Ngô Nếp, Hành Lá, Cải Xanh, cá, trứng, Cơm Trắng, Canh Cải Cá Rô và vàng sau khi thu hoạch, giao hoặc nấu. Mỗi lần mở sẽ đọc số dư mới từ dispatcher.
 - Bấm **Bếp Củi** hoặc công trình Bếp trên map. Thu lúa ở Vườn rồi chọn **Nấu Cơm Trắng**. **Tới mốc nấu xong (thử)** đưa đồng hồ hồ sơ đến đúng mốc engine trả về. Bấm **Nhận cơm** để đưa món vào Kho. Bếp đã được sửa trong hồ sơ thử.
 - Mở **Kho**, chọn **Ăn Cơm Trắng** và đọc lượng hồi. Hồ sơ mặc định bắt đầu sau một lượt dọn gốc cây qua engine. Khởi động với `VAC_P2_EAT_FIXTURE=full` để thử giữ món khi thể lực đầy.
 

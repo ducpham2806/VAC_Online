@@ -3,7 +3,7 @@
 ## Tiếp theo
 - [E3 · Bếp Củi 3D](qa/P2-BEP-CUI-3D-2026-12-12.md) từ `9bf2a2f`. Nối mái, sàn, khung, lò, bàn, hũ, mẹt, nắp nồi, hơi và bát canh vào P2. Đã kiểm trên máy tính. Chờ duyệt bố cục và thử Safari iPhone, Chrome Android trên Preview mới.
 - [E2](qa/P2-WEB-E2-2026-12-12.md) giữ phiếu thử chung. Năm mẫu còn lại trong [lô ngày 03/12](COMPLETED.md#03122026--sáu-mẫu-3d-p2) vẫn là mẫu rời. PO duyệt ADR-003 theo QD-45. [Catalog và công thức](adr/ADR-003-mot-nguon-du-lieu.md) chuyển sang CSV. Chạy `npm run data:gen` sau khi sửa và `npm run data:check` trước khi commit.
-- [Đã rà Đợt 1 và Chương 2](qa/P2-DOT-1-CHUONG-2-2026-12-12.md). Tiếp theo thêm bốn dòng Kho cho cây đã thu qua Việc. Giữ khóa Chương 2. Mốc Lễ Cơm Mới còn chờ chốt giữa TG-50 và LT-05.
+- [Đã rà Đợt 1 và Chương 2](qa/P2-DOT-1-CHUONG-2-2026-12-12.md). [Kho đủ bảy loài](qa/P2-KHO-2026-12-12.md) trên nhánh tại `1e609fd`. Tiếp theo nối mô hình Ngô, Cải và Gà Ri. Giữ khóa Chương 2. Mốc Lễ Cơm Mới còn chờ chốt giữa TG-50 và LT-05.
 - [Bàn giao P2 ngày 03/12](qa/P2-REVIEWED-ADDENDUM-2026-12-03.md) gom thêm mẫu rời và công cụ QA. [Kiểm gói Web](../prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview).
 - Theo quyết định PO ngày 30/11, dừng vòng hourly của VAC. [Bàn giao P2 và cách kiểm](archive/VAC-P2-BAN-GIAO-2026-11-30.md); [nhật ký từng lượt](archive/WORKLOG-2026-11-30-P2-BAN-GIAO.md). Các mẫu rời không được tuyến P1 import, không phải điều kiện phát hành.
 - [Cảnh Godot P2 tách rời](../prototypes/vac-p2-godot/README.md) và QA dispatcher cục bộ đã được gom để nối việc; [bàn giao đầy đủ các lượt](archive/SESSION-HANDOFF-2026-11-29-P2-LOOP.md). Hơi Bếp Củi dùng lại atlas từ mẫu rời trong phòng Bếp P2.

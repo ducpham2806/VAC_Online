@@ -2,17 +2,17 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 12/12/2026 · Kho P2
+- [Kho](qa/P2-KHO-2026-12-12.md) hiện đủ bảy loài đã thu qua Việc.
+- Hai cột vừa màn hình ngang, giữ số 0 khi hết hàng.
+- Nấu canh trừ đúng cá, cải và hành. Rau Muống và Ngô giữ nguyên.
+- Đã kiểm bản lưu sau khi mở lại. Chờ điện thoại thật.
+
 ## 12/12/2026 · Rà Đợt 1
 - [Bảng 23 loài](qa/P2-DOT-1-CHUONG-2-2026-12-12.md) phân biệt 21 loài phù hợp Bắc Bộ.
 - Bảy vòng qua Việc giữ tồn khi mở lại.
 - Hai mục tiêu Chương 2 đạt, nhận thưởng vẫn khóa.
 - 32 ca mới đạt. Chưa mở nội dung.
-
-## 12/12/2026 · ADR-003 · CSV làm nguồn chuẩn
-- PO duyệt QD-45. Đã sinh [catalog](generated/catalog.md) và công thức từ CSV.
-- Dữ liệu game và hai seed khớp bản trước.
-- Thêm kiểm tự động khi CSV và đầu ra lệch nhau.
-- Đạt 550 Vitest và 8 bài kiểm Python. Chưa triển khai.
 
 ## 12/12/2026 · E3 · Bếp Củi 3D
 - `9bf2a2f` dùng chung mô hình ở bản đồ và trong phòng.

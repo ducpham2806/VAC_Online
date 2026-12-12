@@ -57,3 +57,9 @@
 - Phân loại riêng 34 trần giá, văn bản và năng lượng.
 - Hai seed khớp code. Đạt 7 bài kiểm đối chiếu.
 - Chưa đổi nguồn. Chờ PO duyệt.
+
+## 12/12/2026 · ADR-003 · CSV làm nguồn chuẩn
+- PO duyệt QD-45. Đã sinh [catalog](../generated/catalog.md) và công thức từ CSV.
+- Dữ liệu game và hai seed khớp bản trước.
+- Thêm kiểm tự động khi CSV và đầu ra lệch nhau.
+- Đạt 550 Vitest và 8 bài kiểm Python. Chưa triển khai.
