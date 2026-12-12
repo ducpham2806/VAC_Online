@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { createFarmSession } from './farm-session';
 
 const farm = createFarmSession({
+  chapter2Fixture: process.env.VAC_P2_WORK_FIXTURE === 'chapter2',
   workFixture: process.env.VAC_P2_WORK_FIXTURE === 'estate',
   fullStamina: process.env.VAC_P2_EAT_FIXTURE === 'full',
 });

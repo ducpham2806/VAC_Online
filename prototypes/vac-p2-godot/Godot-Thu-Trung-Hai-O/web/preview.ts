@@ -1,15 +1,17 @@
 import { createFarmSession } from '../qa/farm-session';
 
-const storageKey = 'vac_p2_preview_farm_v1';
+declare const VAC_CHAPTER2_FIXTURE: boolean;
+const chapter2Fixture = typeof VAC_CHAPTER2_FIXTURE !== 'undefined' && VAC_CHAPTER2_FIXTURE;
+const storageKey = chapter2Fixture ? 'vac_p2_chapter2_fixture_v1' : 'vac_p2_preview_farm_v1';
 type FarmOptions = NonNullable<Parameters<typeof createFarmSession>[0]>;
 
 function loadFarm() {
   try {
     const raw = localStorage.getItem(storageKey);
     const persisted: FarmOptions['persisted'] = raw === null ? undefined : JSON.parse(raw);
-    return createFarmSession({ workFixture: true, persisted });
+    return createFarmSession({ workFixture: true, chapter2Fixture, persisted });
   } catch {
-    return createFarmSession({ workFixture: true });
+    return createFarmSession({ workFixture: true, chapter2Fixture });
   }
 }
 
