@@ -2,6 +2,12 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 12/12/2026 · Kế hoạch từ main `3f9ca32`
+- Đã đối chiếu QD-42 đến QD-44 với mã xuất Web và phiếu QA.
+- [Việc tiếp theo](../VIEC_CAN_LAM.md#e1-kiểm-bản-web-p2-hiện-tại--ready) gồm kiểm thao tác và mở lại Kho.
+- Tách kết quả P1-12 khỏi bản thử P2.
+- Chưa thử thiết bị hay triển khai bản mới.
+
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.
 - [Khóm tre](qa/P2-BAMBOO-GROVE-3D.md) và [Bụi hoa](qa/P2-AR60-FIELD-FLOWER-TUFT.md) là mẫu trang trí.
@@ -148,11 +154,3 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Mở lại offline, đồng bộ hàng chờ qua Phaser, 317 test và build qua.
 - PO thử `d325444` trên iPhone/Android thật, đạt 5/5 mỗi máy. Safari và icon tách phiên.
 - URL chính P1 đã sang Godot. [Phiếu nghiệm thu](qa/GODOT-PWA-STAGING-2026-11-19.md).
-
-## Hoạt ảnh nông trại Godot · 19/11/2026 · codex/godot-living-farm-animation
-- Theo prompt nguồn và AR-30. Gà/vịt nghỉ và bước. Cá xoay theo cung nhảy.
-- Điền chủ đi bốn hướng theo mẫu Walk của PO. NPC nhấc chân, cây/lúa có gió.
-- F6 `godot/animation_preview.tscn` xem riêng.
-- Motion 35/35, Chương 1 50/50, P1-9 41/41, Chrome hai cỡ qua.
-- Typecheck, 305 test, build, test art qua. Đã merge, chưa phát hành.
-- [Scene nông trại đã merge](archive/COMPLETED-2026-11.md). Tiếp LT-14.

@@ -58,5 +58,28 @@ Danh sách việc duy nhất. Xong thì `[x]` + gạch + ghi ngày, không xóa 
 - [x] ~~P1-12: PO gửi lời mời và mẫu phản hồi LT-13~~ (23/11, PO xác nhận đã gửi lời mời).
 - [ ] P1-12: thu mã, đối chiếu nhật ký, tính D1 và tổng hợp phản hồi ([phiếu P1-12](docs/GODOT-ONLINE.md#xuất-theo-mã-và-chốt-báo-cáo)).
 
+## E. Kế hoạch đề xuất ngày 12/12/2026
+
+- [x] ~~Đối chiếu main `3f9ca32` với bản thử và lập kế hoạch~~ (12/12). Phạm vi theo LT-01, LT-02 và AR-60. Giữ nguyên P1, URL chính và dữ liệu người chơi.
+
+### E1. Kiểm bản Web P2 hiện tại · READY
+
+**Mục tiêu** — Người chơi thu hoạch, nấu ăn và mở lại Kho trên cùng trình duyệt mà không mất hay nhận trùng vật phẩm. [Preview tháng 11](docs/qa/P2-GOI-MAP-2026-11-30.md#vercel-preview-cho-điện-thoại) là mốc đối chiếu. Ghi rõ commit của bản mới trong phiếu QA.
+
+- [ ] Xuất Web cục bộ bằng Godot 4.7.2 theo [hướng dẫn](prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview). Chạy `check-web-export.mjs` và [kiểm WebGL2](prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/qa/check_web_browser.py). Lưu mã nguồn bản dựng, checksum và kết quả từng cỡ 1280×720, 844×390. Nếu thiếu WebGL2, ghi rõ chưa kiểm được.
+- [ ] Ở mỗi cỡ, dùng hồ sơ thử riêng. Chạm thu sớm phải bị từ chối, thu ô chín hai lần chỉ vào Kho một lần. Tải lại cùng địa chỉ và đối chiếu Kho. Thử tiếp Ao, Chuồng và giao phiếu HTX. Đối chiếu tồn trước và sau với biên nhận.
+- [ ] Nấu Cơm Trắng, rời Bếp rồi mở lại. Nhận và ăn một lần, tải lại rồi kiểm nguyên liệu và thành phẩm. Lưu ảnh có HUD, lỗi trình duyệt và bước tái hiện nếu sai. Đối chiếu với [ca mở lại Bếp](prototypes/vac-low-poly/integration/check_farm_kitchen_reentry.gd) và [ca Kho](prototypes/vac-low-poly/integration/check_farm_inventory_lifecycle.gd).
+
+### E2. Hai việc song song · WAITING
+
+- [ ] **P1-12** — Bắt đầu ngay khi có mã và phản hồi nhóm thật. Dùng [phiếu đối chiếu](docs/GODOT-ONLINE.md#xuất-theo-mã-và-chốt-báo-cáo), loại QA và xử lý mã trùng, thiếu. Ghi số bắt đầu, số ghép được, số hết ngày D1 theo giờ Việt Nam, khoảng D1 cả nhóm và bước rớt trong hướng dẫn. Nếu khoảng còn cắt ngưỡng LT-02, giữ trạng thái chờ. Nếu dưới ngưỡng, ưu tiên sửa điểm kẹt P1 và đo lại. Không đưa mã hay log vào Git.
+- [ ] **Thiết bị P2** — Sau E1, dùng Preview riêng khớp bản vừa kiểm khi được phép triển khai. Lặp ca thu, Bếp và mở lại trên Safari iPhone và Chrome Android nằm ngang. Phiếu từng máy ghi bản dựng, máy, hệ điều hành, trình duyệt, vùng chạm bị che và kết quả sau tải lại. Chặn tích hợp nếu còn lỗi mất vật phẩm hoặc không thể thao tác.
+
+### E3. Bếp Củi và dữ liệu Đợt 1 · BACKLOG
+
+- [ ] **AR-60** — Sau E1, thử mái, sàn và mẹt trong [cảnh duyệt Bếp](docs/qa/P2-KITCHEN-ASSET-REVIEW.md). So ảnh trước và sau ở cả hai cỡ, kiểm chân cột, hũ bị bàn che, cửa lò và tầm nhìn Nồi Đất. Chỉ nối vào [Bếp chơi được](prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/KitchenArt.gd) sau khi duyệt bố cục và có mốc thiết bị. Chạy lại E1 và kiểm thiết bị sau tích hợp.
+- [ ] **ADR-003** — Lập bảng chênh lệch theo ID và trường giữa CSV, `GAME_CATALOG` và seed SQL, tách ID thiếu khỏi giá lệch. Giữ nguồn đang chạy theo KY-20. Trình PO duyệt bảng trước khi chuyển nguồn theo [quyết định dữ liệu](docs/adr/ADR-003-mot-nguon-du-lieu.md).
+- [ ] **Trước khi mở rộng beta** — Đối chiếu từng loài Đợt 1 và Chương 2 với engine, giao diện và bài kiểm. Làm rõ với PO mốc lễ hội giữa LT-02 và LT-05. Chỉ mở nội dung sau khi qua cổng P1 và chốt phạm vi. Giữ các luật còn chờ ở [bàn giao](docs/SESSION-HANDOFF.md).
+
 ## F. Nhật ký
 Nhật ký chính: [docs/WORKLOG.md](docs/WORKLOG.md) (≤ 3 mục). Việc đã xong: [docs/COMPLETED.md](docs/COMPLETED.md).

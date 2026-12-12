@@ -15,3 +15,11 @@
 - Gom năm GLB Bếp, Vườn, Ao và hồi quy P2.
 - Xuất Godot Web 4.7.2; kiểm 11 tệp và bridge. Chờ WebGL2 và máy thật.
 - [Cách xuất và kiểm](../../prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview).
+
+## Hoạt ảnh nông trại Godot · 19/11/2026 · codex/godot-living-farm-animation
+- Theo prompt nguồn và AR-30. Gà/vịt nghỉ và bước. Cá xoay theo cung nhảy.
+- Điền chủ đi bốn hướng theo mẫu Walk của PO. NPC nhấc chân, cây/lúa có gió.
+- F6 `godot/animation_preview.tscn` xem riêng.
+- Motion 35/35, Chương 1 50/50, P1-9 41/41, Chrome hai cỡ qua.
+- Typecheck, 305 test, build, test art qua. Đã merge, chưa phát hành.
+- [Scene nông trại đã merge](COMPLETED-2026-11.md). Tiếp LT-14.
