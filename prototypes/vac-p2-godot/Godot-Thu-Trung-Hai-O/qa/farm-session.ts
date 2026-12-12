@@ -158,6 +158,13 @@ export function createFarmSession({ workFixture = false, fullStamina = false, pe
           cycles: tile?.harvestsLeft ?? 0, matureAt: tile?.matureAt ?? null,
         };
       }),
+      ...(region === 'garden' ? {
+        crops: save.tiles.filter(tile => tile.zoneType === 'LAND').flatMap((tile, index) =>
+          tile.itemId === 'CROP_03' || tile.itemId === 'CROP_05' ? [{
+            id: tile.id, number: index + 1, species: tile.itemId, stocked: true,
+            mature: isMature(tile, now), matureAt: tile.matureAt,
+          }] : []),
+      } : {}),
       ...(region === 'pond' ? { mud: save.pondMudCounter, mudCap: MAX_POND_MUD } : {}),
     };
   }

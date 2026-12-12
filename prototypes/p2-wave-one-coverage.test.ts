@@ -101,6 +101,11 @@ it.each(board)('Bảng Việc · %s giữ đúng tồn kho qua hai lần mở l�
   const job = 'plant:' + tileId + (id.startsWith('CROP_') ? ':' + id : '');
   expect(run(job)).toMatchObject({ok: true});
   const planted = snapshot(session);
+  const garden = () => session.dispatch('GET', '/garden', '').payload;
+  const modeled = id === 'CROP_03' || id === 'CROP_05';
+  const number = planted.save.tiles.filter(t => t.zoneType === 'LAND').findIndex(t => t.id === tileId) + 1;
+  const crops = modeled ? [{id: tileId, number, species: id, stocked: true, mature: false}] : [];
+  expect(garden()).toMatchObject({crops});
   const tile = planted.save.tiles.find(t => t.id === tileId);
   expect(tile?.itemId).toBe(id);
   if (!tile?.matureAt) throw new Error(id);
@@ -113,7 +118,9 @@ it.each(board)('Bảng Việc · %s giữ đúng tồn kho qua hai lần mở l�
     expect(run('clock')).toMatchObject({ok: true});
     expect(snapshot(session).now).toBeGreaterThan(before);
   }
+  expect(garden()).toMatchObject({crops: crops.map(row => ({...row, mature: true}))});
   expect(run(collect)).toMatchObject({ok: true});
+  expect(garden()).toMatchObject({crops: []});
   const stock = snapshot(session).save.inventory[id];
   expect(stock).toBeGreaterThan(planted.save.inventory[id] ?? 0);
   session = createFarmSession({...options, persisted: snapshot(session)});

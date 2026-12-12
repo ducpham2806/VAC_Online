@@ -81,6 +81,8 @@ func _run() -> void:
 	var total := 0
 	for asset in ASSETS:
 		total += _inspect(asset)
+	for crop_or_hen in ["waxy_corn", "mustard_greens", "ga_ri_hen"]:
+		total += _inspect(crop_or_hen, "res://art/")
 	var kitchen = preload("res://KitchenArt.gd").new()
 	root.add_child(kitchen)
 	_anchor(kitchen.get_node_or_null("NoiDat"), "noi-dat", Vector3(-0.43, 0.765, 0.28))

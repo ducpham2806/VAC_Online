@@ -1,6 +1,7 @@
 extends Node3D
 ## Display only. The board snapshot controls which hens and eggs are visible.
 
+const HEN := preload("res://art/ga_ri_hen.glb")
 const CAMERA_OFFSET := Vector3(10.0, 10.0, 13.5)
 const PENS := [Vector3(-2.15, 0.12, 1.04), Vector3(2.15, 0.12, 1.04)]
 const CLAY := Color("#ae573d")
@@ -159,24 +160,12 @@ func _pen(origin: Vector3, index: int) -> void:
 	_piece(clutch, "round", Vector3(-0.10, 0, 0), Vector3(0.23, 0.27, 0.22), Color("#fff1c8"), Vector3(0, 0, 0.28))
 	_piece(clutch, "round", Vector3(0.12, 0.01, 0.04), Vector3(0.20, 0.26, 0.19), Color("#f6d6a1"), Vector3(0, 0, -0.30))
 	eggs.append(clutch)
-	var bird := _group(pen, Vector3(-0.58, 0.07, 0.18))
-	bird.rotation.y = 0.12 if index == 0 else -0.16
-	var feather := Color("#b9713e") if index == 0 else Color("#e8b976")
-	_piece(bird, "round", Vector3(0, 0.52, 0), Vector3(1.01, 0.77, 0.78), feather)
-	_piece(bird, "round", Vector3(0.41, 0.87, 0), Vector3(0.47, 0.48, 0.45), feather.lightened(0.14))
-	_piece(bird, "round", Vector3(0.40, 1.11, 0), Vector3(0.26, 0.19, 0.12), CLAY)
-	_piece(bird, "round", Vector3(0.34, 1.16, 0), Vector3(0.12, 0.17, 0.10), CLAY.lightened(0.05))
-	_piece(bird, "round", Vector3(0.57, 0.735, 0.04), Vector3(0.15, 0.17, 0.12), CLAY)
-	_piece(bird, "cone", Vector3(0.65, 0.85, 0), Vector3(0.16, 0.24, 0.17), STRAW, Vector3(0, 0, -PI / 2))
-	_piece(bird, "round", Vector3(-0.56, 0.65, 0), Vector3(0.41, 0.66, 0.40), feather.darkened(0.22), Vector3(0, 0, 0.56))
-	for side in [-1, 1]:
-		_piece(bird, "round", Vector3(-0.11, 0.54, side * 0.32), Vector3(0.57, 0.30, 0.19),
-			feather.lightened(0.14), Vector3(0, side * 0.19, -0.23))
-		_piece(bird, "round", Vector3(-0.55, 0.72, side * 0.14), Vector3(0.20, 0.48, 0.18),
-			feather.darkened(0.14), Vector3(side * 0.25, 0, 0.62))
-	for z in [-0.21, 0.21]:
-		_piece(bird, "round", Vector3(0.48, 0.91, z), Vector3(0.083, 0.086, 0.058), TIMBER.darkened(0.40))
-		_piece(bird, "post", Vector3(0.04, 0.17, z), Vector3(0.075, 0.31, 0.075), STRAW.darkened(0.32))
+	var bird := HEN.instantiate() as Node3D
+	bird.position = Vector3(-0.58, 0.05, 0.18)
+	bird.rotation.y = 1.25 if index == 0 else -0.44
+	bird.scale = Vector3.ONE * 1.48
+	bird.visible = false
+	pen.add_child(bird)
 	hens.append(bird)
 
 func show_board(board: Array) -> void:

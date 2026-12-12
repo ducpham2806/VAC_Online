@@ -64,7 +64,7 @@ func _stock(view: CanvasLayer, id: String) -> int:
 	return 0
 
 func _cook_inputs(view: CanvasLayer) -> void:
-	var pending := ["P7_7", "P8_7", "P5_8", "P6_8"]
+	var pending := ["P7_7", "P5_8"]
 	for index in 18:
 		for tile in pending.duplicate():
 			if _select(view, "harvest:" + tile) and await _perform(view):
@@ -115,6 +115,23 @@ func _run() -> void:
 	await _job(view, "plant:P5_8:CROP_02")
 	await _job(view, "plant:P6_8:CROP_03")
 	await _job(view, "water-all")
+	_press(view.close)
+	await process_frame
+	if not await _enter(host, 0):
+		_finish(key, "FARM_BUNDLE")
+		return
+	var young = host.room_view
+	_press(young.switch_beds)
+	await process_frame
+	_check(young.page == 1 and young.plots.size() == 2, "Seeded plots appear in the garden")
+	for slot in 2:
+		_check(young.harvest_buttons[slot].disabled and young.art.beds[slot].visible
+			and young.art.beds[slot].get_child(0).scale.x < 1.0, "Young plants cannot be collected")
+	await _capture(key + "-luong-non.png")
+	if not await _return(host) or not await _open_work(host):
+		_finish(key, "FARM_BUNDLE")
+		return
+	view = host.work_view
 	var gold := int(view.snapshot.gold)
 	await _job(view, "sell:CROP_01")
 	_check(view.snapshot.gold > gold, "HTX sale credits gold")
@@ -129,6 +146,44 @@ func _run() -> void:
 			refreshed = true
 			break
 	_check(refreshed and _select(view, "skip:0:", true), "HTX issues a replacement after cooldown")
+	_press(view.close)
+	await process_frame
+	if not await _enter(host, 0):
+		_finish(key, "FARM_BUNDLE")
+		return
+	var garden = host.room_view
+	_press(garden.switch_beds)
+	await process_frame
+	_check(garden.page == 1 and garden.plots.size() == 2, "Garden opens both planted vegetables")
+	if garden.plots.size() != 2:
+		_finish(key, "FARM_BUNDLE")
+		return
+	for slot in 2:
+		var model := "mustard_greens" if garden.plots[slot].id == "P8_7" else "waxy_corn"
+		var bed: Node3D = garden.art.beds[slot]
+		_check(bed.visible and bed.get_child_count() == 9 and bed.get_child(0).scene_file_path == "res://art/" + model + ".glb",
+			"Correct GLB for " + garden.plots[slot].id)
+	for step in 18:
+		if garden.plots[0].mature and garden.plots[1].mature:
+			break
+		_press(garden.clock_button)
+		await _settle(garden)
+	_check(garden.plots[0].mature and garden.plots[1].mature, "Both crops mature through the shared clock")
+	await _capture(key + "-luong-chin.png")
+	for slot in 2:
+		_press(garden.harvest_buttons[slot])
+		await _settle(garden)
+		_check(not garden.art.beds[slot].visible and garden.harvest_buttons[slot].disabled, "Cleared only the harvested bed")
+		if slot == 0:
+			_check(garden.art.beds[1].visible, "Second bed stays in place")
+			await _capture(key + "-luong-thu.png")
+	_press(garden.switch_beds)
+	await process_frame
+	_check(garden.page == 0 and garden.art.gold_stalks[0].visible, "Switching back restores rice")
+	if not await _return(host) or not await _open_work(host):
+		_finish(key, "FARM_BUNDLE")
+		return
+	view = host.work_view
 	await _cook_inputs(view)
 	_check(_stock(view, "CROP_04") > 0 and _stock(view, "CROP_05") >= 2 and _stock(view, "AQUA_01") > 0,
 		"Vegetable and fish ingredients were harvested from the same farm")

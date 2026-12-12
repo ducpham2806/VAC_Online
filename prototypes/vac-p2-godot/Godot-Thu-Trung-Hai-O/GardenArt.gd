@@ -5,6 +5,12 @@ const SOIL := Color("#855039")
 const GRASS := Color("#8d985a")
 const GROWING_RICE := preload("res://asset/lua-dang-lon.glb")
 const RIPE_RICE := preload("res://asset/lua-chin.glb")
+const CROPS := {
+	"CROP_03": preload("res://art/waxy_corn.glb"),
+	"CROP_05": preload("res://art/mustard_greens.glb"),
+}
+var beds: Array[Node3D] = []
+var plots: Array[Node3D] = []
 var green_stalks: Array[Node3D] = []
 var gold_stalks: Array[Node3D] = []
 
@@ -43,6 +49,8 @@ func _build_slots() -> void:
 			var z := (row - 2) * 0.68
 			_piece(plot, "box", Vector3(0, 0.09, z), Vector3(3.21, 0.024, 0.36),
 				SOIL.lightened(0.16 + (row % 2) * 0.04))
+		plots.append(plot)
+		beds.append(_group(plot, Vector3.UP * 0.10))
 		green_stalks.append(_mount_rice(plot, GROWING_RICE))
 		gold_stalks.append(_mount_rice(plot, RIPE_RICE))
 
@@ -53,11 +61,36 @@ func _mount_rice(plot: Node3D, model: PackedScene) -> Node3D:
 	plot.add_child(rice)
 	return rice
 
+func _show_crop(bed: Node3D, species: String, mature: bool) -> void:
+	bed.visible = CROPS.has(species)
+	if not bed.visible:
+		return
+	# Keep a single patch per slot. Each plant shares the imported mesh.
+	if bed.get_meta("species", "") != species:
+		for child in bed.get_children():
+			bed.remove_child(child)
+			child.queue_free()
+		bed.set_meta("species", species)
+		for x in [-1, 0, 1]:
+			for z in [-1, 0, 1]:
+				var plant := CROPS[species].instantiate() as Node3D
+				plant.position = Vector3(x, 0, z)
+				plant.rotation.y = 0.4 * x + 0.7 * z
+				bed.add_child(plant)
+	var size := 1.10 if species == "CROP_03" else 1.65
+	for plant in bed.get_children():
+		plant.scale = Vector3.ONE * size * (1.0 if mature else 0.52)
+
 func show_board(board: Array) -> void:
 	for slot in RICE_PLOTS.size():
-		var stocked: bool = not board.is_empty() and board[slot].stocked
-		gold_stalks[slot].visible = stocked and board[slot].mature
-		green_stalks[slot].visible = stocked and not board[slot].mature
+		var row: Dictionary = board[slot] if slot < board.size() else {}
+		plots[slot].visible = not row.get("unused", false)
+		var stocked: bool = row.get("stocked", false)
+		var species: String = row.get("species", "CROP_01") if stocked else ""
+		var mature: bool = row.get("mature", false)
+		gold_stalks[slot].visible = species == "CROP_01" and mature
+		green_stalks[slot].visible = species == "CROP_01" and not mature
+		_show_crop(beds[slot], species, mature)
 
 func project_slot(slot: int, offset: Vector3) -> Vector2:
 	return camera.unproject_position(RICE_PLOTS[slot] + offset)
