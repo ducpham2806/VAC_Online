@@ -75,3 +75,9 @@
 - Hơi và nắp nồi có chế độ giảm chuyển động.
 - Mẹt hiện đúng cơm hoặc canh. Nhận xong, tải lại Kho khớp.
 - [Bằng chứng và Preview](../qa/P2-BEP-CUI-3D-2026-12-12.md). Chờ máy thật và duyệt bố cục.
+
+## 12/12/2026 · Kho P2
+- [Kho](../qa/P2-KHO-2026-12-12.md) hiện đủ bảy loài đã thu qua Việc.
+- Hai cột vừa màn hình ngang, giữ số 0 khi hết hàng.
+- Nấu canh trừ đúng cá, cải và hành. Rau Muống và Ngô giữ nguyên.
+- Đã kiểm bản lưu sau khi mở lại. Chờ điện thoại thật.

@@ -2,6 +2,12 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 13/12/2026 · Server và lưu Chương 2
+- [Luật thưởng](qa/P2-SERVER-CH2-2026-12-13.md) dùng chung cho hồ sơ thử và máy chủ P2 cục bộ.
+- Giữ khóa P1 và tách hồ sơ.
+- Ba lần khởi động lại, một lần trả thưởng khi nhận đồng thời.
+- 20 mốc lưu cũ giữ nguyên tiến độ. Chưa thử trên DB thật.
+
 ## 13/12/2026 · Chương 2 thử riêng
 - [Gia Phả](qa/P2-CHUONG-2-2026-12-13.md) hiện tiến độ vét và bón bùn.
 - Đủ cấp 3, đã nhận Chương 1 và đủ hai mục tiêu mới chọn hướng.
@@ -13,12 +19,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Luống có số ô, lịch chín và nút thu. Hai ô lúa giữ nguyên.
 - Trứng theo lứa, gà theo ô đã thả.
 - Đã kiểm ở hai cỡ trên máy tính. Chờ điện thoại thật.
-
-## 12/12/2026 · Kho P2
-- [Kho](qa/P2-KHO-2026-12-12.md) hiện đủ bảy loài đã thu qua Việc.
-- Hai cột vừa màn hình ngang, giữ số 0 khi hết hàng.
-- Nấu canh trừ đúng cá, cải và hành. Rau Muống và Ngô giữ nguyên.
-- Đã kiểm bản lưu sau khi mở lại. Chờ điện thoại thật.
 
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.
