@@ -28,7 +28,7 @@ Lý do và phương án: [ADR-001](adr/ADR-001-mot-ban-luat.md) (một bản lu�
 
 ### KY-20 · Một nguồn dữ liệu
 - **Đích:** `data/catalog.csv` (và các bảng dữ liệu sau này) → script sinh `src/data/*.generated.ts` + `supabase/seed/*.sql` + bảng tóm tắt cho tài liệu. Không ai sửa tay file sinh ra.
-- **Hiện trạng:** `GAME_CATALOG` (`src/data/masterData.ts`, 166 mục) là nguồn chuẩn. `data/catalog.csv` (146 dòng, thiếu `MAC_`, `FASH_`) phải khớp ID và Đợt (`catalog.test.ts`). Có 43 giá trị đang lệch, phải gộp ở ADR-003 (LT-10).
+- **Hiện trạng:** `GAME_CATALOG` (`src/data/masterData.ts`, 166 mục) là nguồn chuẩn. `data/catalog.csv` (146 dòng, thiếu `MAC_`, `FASH_`) phải khớp ID và Đợt (`catalog.test.ts`). [Đối chiếu ADR-003](qa/ADR-003-DOI-CHIEU-2026-12-12.md) tách 43 ô giá mua, giá bán gốc và XP khỏi giá trần và các ID thiếu. Hai seed khớp bộ sinh. Chờ PO duyệt trước khi gộp.
 - **Cột cho hướng mới:** `Seasons` đã thêm 10/11 (mùa gieo được, GP-20; khớp `src/data/seasons.ts`, test khóa). Sẽ thêm ở P1: `toolAction` (công cụ dùng cho ô), `fruitSeasons` (mùa ra quả của cây lâu năm, QD-29).
 
 ### KY-30 · Quy tắc code

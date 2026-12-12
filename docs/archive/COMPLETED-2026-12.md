@@ -37,3 +37,10 @@
 - [Việc tiếp theo](../../VIEC_CAN_LAM.md#e1-kiểm-bản-web-p2-hiện-tại--done) gồm kiểm thao tác và mở lại Kho.
 - Tách kết quả P1-12 khỏi bản thử P2.
 - Chưa thử thiết bị hay triển khai bản mới.
+
+## 12/12/2026 · E1 · Kiểm P2 từ main `3f9ca32`
+- [Phiếu Web](../qa/P2-WEB-2026-12-12.md) kèm mã băm 11 tệp.
+- Chrome mở và vẽ WebGL2 ở hai cỡ.
+- Kho sau tải lại khớp hai lượt thử mỗi cỡ.
+- Godot có đồ họa đạt 26/26 lượt.
+- Lỗi biểu tượng sửa Bếp trên Web còn mở. Chưa deploy. Chờ E2.

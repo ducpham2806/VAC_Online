@@ -82,7 +82,8 @@ Danh sách việc duy nhất. Xong thì `[x]` + gạch + ghi ngày, không xóa 
 
 - [x] ~~**AR-60** — Tích hợp [Bếp Củi 3D](docs/qa/P2-BEP-CUI-3D-2026-12-12.md) trên bản đồ và trong phòng, so ảnh trước và sau ở hai cỡ, kiểm chân cột, hũ, cửa lò, Nồi Đất, Mẹt Tre và hai món. Chạy lại E1.~~ (12/12, `9bf2a2f`, PO yêu cầu làm tiếp trước mốc thiết bị).
 - [ ] **Nghiệm thu Bếp** — Duyệt bố cục và thử cả hai món trên điện thoại theo E2 trước khi chốt.
-- [ ] **ADR-003** — Lập bảng chênh lệch theo ID và trường giữa CSV, `GAME_CATALOG` và seed SQL, tách ID thiếu khỏi giá lệch. Giữ nguồn đang chạy theo KY-20. Trình PO duyệt bảng trước khi chuyển nguồn theo [quyết định dữ liệu](docs/adr/ADR-003-mot-nguon-du-lieu.md).
+- [x] ~~**ADR-003** — Lập [bảng đối chiếu theo ID và trường](docs/qa/ADR-003-DOI-CHIEU-2026-12-12.md) giữa CSV, `GAME_CATALOG` và hai seed SQL. Tách ID thiếu, giá và XP, trần giá, chữ và năng lượng.~~ (12/12)
+- [ ] **ADR-003 · Chờ PO** — Duyệt số trong code, ID bổ sung và cách xử lý trần giá hai Homestay. Giữ nguyên nguồn chạy theo KY-20 tới khi chốt [bước chuyển nguồn](docs/adr/ADR-003-mot-nguon-du-lieu.md).
 - [ ] **Trước khi mở rộng beta** — Đối chiếu từng loài Đợt 1 và Chương 2 với engine, giao diện và bài kiểm. Làm rõ với PO mốc lễ hội giữa LT-02 và LT-05. Chỉ mở nội dung sau khi qua cổng P1 và chốt phạm vi. Giữ các luật còn chờ ở [bàn giao](docs/SESSION-HANDOFF.md).
 
 ## F. Nhật ký

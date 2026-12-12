@@ -2,6 +2,12 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 12/12/2026 · ADR-003 · Đối chiếu catalog
+- [Bảng duyệt](qa/ADR-003-DOI-CHIEU-2026-12-12.md) tách 20 ID thiếu và 43 ô giá hoặc XP.
+- Phân loại riêng 34 trần giá, văn bản và năng lượng.
+- Hai seed khớp code. Đạt 7 bài kiểm đối chiếu.
+- Chưa đổi nguồn. Chờ PO duyệt.
+
 ## 12/12/2026 · E3 · Bếp Củi 3D
 - `9bf2a2f` dùng chung mô hình ở bản đồ và trong phòng.
 - Hơi và nắp nồi có chế độ giảm chuyển động.
@@ -14,13 +20,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - [Phiếu và bản dựng](qa/P2-WEB-E2-2026-12-12.md) đã đối chiếu với Vercel.
 - Production P1 giữ nguyên.
 - Chờ thử trên hai điện thoại thật.
-
-## 12/12/2026 · E1 · Kiểm P2 từ main `3f9ca32`
-- [Phiếu Web](qa/P2-WEB-2026-12-12.md) kèm mã băm 11 tệp.
-- Chrome mở và vẽ WebGL2 ở hai cỡ.
-- Kho sau tải lại khớp hai lượt thử mỗi cỡ.
-- Godot có đồ họa đạt 26/26 lượt.
-- Lỗi biểu tượng sửa Bếp trên Web còn mở. Chưa deploy. Chờ E2.
 
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.

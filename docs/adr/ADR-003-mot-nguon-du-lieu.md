@@ -2,8 +2,12 @@
 
 **Trạng thái:** Chấp nhận (QD-20, 10/11/2026). **Áp vào:** `docs/04_KY_THUAT.md` KY-20.
 
+## Tiến độ ngày 12/12/2026
+
+Đã lập [bảng đối chiếu theo ID và trường](../qa/ADR-003-DOI-CHIEU-2026-12-12.md) cho bước 2. Mốc 43 ô gồm giá mua, giá bán gốc và XP. Tách riêng các giá trần, ID thiếu và nội dung cần biên tập. Hai seed khớp bộ sinh hiện tại. Chờ PO duyệt trước khi cập nhật CSV và chuyển nguồn.
+
 ## Bối cảnh
-- **Ba nguồn đang lệch nhau:** cùng thông số nằm ở `src/data/masterData.ts` (166 mục), `data/catalog.csv` (146 dòng, 43 giá trị lệch) và seed SQL. Tài liệu cũ còn chép số lần thứ tư.
+- **Ba nguồn tại thời điểm lập ADR:** cùng thông số nằm ở `src/data/masterData.ts` (166 mục), `data/catalog.csv` (146 dòng, 43 giá trị lệch) và seed SQL. Tài liệu cũ còn chép số lần thứ tư.
 - **Hướng mới cần thêm cột** (`seasons`, công cụ, mùa ra quả). Nếu sửa 3 nơi thì sẽ lệch tiếp.
 
 ## Quyết định
