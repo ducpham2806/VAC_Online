@@ -233,16 +233,10 @@ func _htx_stall() -> void:
 	add_child(sign)
 
 func _kitchen_stall() -> void:
-	var at := KITCHEN_ORIGIN
-	var clay := Color("#985b42")
-	_piece("box", at + Vector3.UP * 0.08, Vector3(1.49, 0.15, 1.2), EARTH)
-	_piece("box", at + Vector3(0, 0.55, -0.35), Vector3(1.42, 1.08, 0.13), BAMBOO.darkened(0.16))
-	for x in [-0.63, 0.63]:
-		_piece("box", at + Vector3(x, 0.58, 0.43), Vector3(0.10, 1.18, 0.10), DARK_WOOD)
-	_piece("box", at + Vector3(0, 1.18, 0.03), Vector3(1.61, 0.15, 1.27), clay, Vector3(0.16, 0, 0))
-	_piece("box", at + Vector3(0.43, 1.39, -0.31), Vector3(0.26, 0.58, 0.25), clay.darkened(0.20))
-	_piece("prism", at + Vector3(0, 0.32, 0.21), Vector3(0.95, 0.48, 0.66), clay)
-	_piece("facets", at + Vector3(0, 0.65, 0.21), Vector3(0.49, 0.32, 0.49), DARK_WOOD)
+	var kitchen := preload("res://art/KitchenSet.tscn").instantiate() as Node3D
+	kitchen.position = KITCHEN_ORIGIN + Vector3.UP * 0.16
+	kitchen.scale = Vector3.ONE * 0.26
+	add_child(kitchen)
 
 func _clay_jar(origin: Vector3, amount: float) -> void:
 	var clay := Color("#ae633f")

@@ -1,55 +1,95 @@
 extends "res://CoopArt.gd"
+## Visuals follow the session. Animation time never advances a recipe.
 
 const CLAY_POT := preload("res://asset/noi-dat.glb")
 const RICE_BOWL := preload("res://asset/bat-com.glb")
 
-var steam: Node3D
+const STEAM_FRAME_MS := 95
+const STEAM_STILL := 2
+
+var steam: Sprite3D
+var fire: Node3D
 var bowl: Node3D
+var soup: Node3D
+var pot: Node3D
+var cooking_pot: Node3D
+var lid: AnimationPlayer
+var reduced_motion := false
 
 func _light() -> void:
 	super._light()
 	camera.size = 8.55
-	camera.h_offset = 3.20
-	camera.v_offset = -0.30
+	camera.h_offset = 3.32
+	camera.v_offset = 0.48
 
 func _build_slots() -> void:
 	pass
 
 func _yard() -> void:
-	var oven := Color("#a3543f")
-	_piece(self, "box", Vector3(0, -0.35, 0), Vector3(5.7, 0.65, 4.6), CLAY.darkened(0.23))
-	_piece(self, "box", Vector3(0, 0.02, 0), Vector3(5.7, 0.10, 4.6), Color("#ae9563"))
-	for x in [-2.2, 2.2]:
-		_piece(self, "box", Vector3(x, 1.0, -1.4), Vector3(0.17, 1.9, 0.17), TIMBER)
-	_piece(self, "box", Vector3(0, 1.93, -1.42), Vector3(4.7, 0.21, 0.24), TIMBER)
-	_piece(self, "box", Vector3(0, 2.10, -1.59), Vector3(4.92, 0.13, 1.36), CLAY, Vector3(0.2, 0, 0))
-	for tile in 11:
-		var x := (tile - 5) * 0.43
-		_piece(self, "post", Vector3(x, 2.173, -1.59), Vector3(0.069, 1.29, 0.069),
-			CLAY.lightened((tile % 3) * 0.04), Vector3(PI * 0.5 + 0.2, 0, 0))
-	_piece(self, "box", Vector3(-0.44, 0.17, 0.25), Vector3(2.8, 0.24, 1.92), oven.darkened(0.21))
-	_piece(self, "edge", Vector3(-0.43, 0.49, 0.23), Vector3(2.02, 0.55, 1.62), oven)
-	_piece(self, "box", Vector3(-0.43, 0.46, 0.99), Vector3(0.70, 0.36, 0.09), TIMBER.darkened(0.50))
-	for log_index in 3:
-		var x := -0.52 + log_index * 0.11
-		_piece(self, "post", Vector3(x, 0.37, 1.0), Vector3(0.10, 0.48, 0.10), BAMBOO, Vector3(PI * 0.5, 0, 0))
-	var pot := CLAY_POT.instantiate() as Node3D
+	var kitchen := (load("res://art/KitchenSet.tscn") as PackedScene).instantiate() as Node3D
+	add_child(kitchen)
+	cooking_pot = kitchen.get_node("CookingPot")
+	lid = cooking_pot.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	pot = CLAY_POT.instantiate()
 	pot.name = "NoiDat"
-	pot.position = Vector3(-0.43, 0.765, 0.28)
+	pot.position = cooking_pot.position
 	add_child(pot)
-	for x in [1.04, 2.22]:
-		_piece(self, "box", Vector3(x, 0.54, 0.20), Vector3(0.14, 0.95, 0.65), TIMBER)
-	_piece(self, "box", Vector3(1.63, 1.04, 0.23), Vector3(1.52, 0.16, 0.93), BAMBOO)
-	_piece(self, "round", Vector3(2.1, 0.35, -0.81), Vector3(0.49, 0.58, 0.47), oven)
-	steam = _group(self, Vector3(-0.43, 1.72, 0.28))
-	for index in 3:
-		var size := 0.36 + 0.13 * index
-		_piece(steam, "round", Vector3(index * 0.16, index * 0.32, 0), Vector3(size, 0.29, size), Color("#f5e8d3"))
-	bowl = RICE_BOWL.instantiate() as Node3D
-	bowl.name = "BatCom"
-	bowl.position = Vector3(1.59, 1.12, 0.24)
-	add_child(bowl)
 
-func show_state(state: String) -> void:
+	bowl = RICE_BOWL.instantiate()
+	bowl.name = "BatCom"
+	bowl.position = kitchen.get_node("MealAnchor").position
+	add_child(bowl)
+	soup = (load("res://art/fish_soup_bowl.glb") as PackedScene).instantiate()
+	soup.name = "BatCanh"
+	soup.position = bowl.position
+	add_child(soup)
+
+	steam = Sprite3D.new()
+	steam.texture = load("res://art/steam-atlas.png")
+	steam.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	steam.hframes = 8
+	steam.pixel_size = 0.046
+	steam.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	steam.position = pot.position + Vector3.UP * 1.48
+	add_child(steam)
+	fire = _group(self, kitchen.get_node("Stove").position + Vector3(0, 0.39, 0.82))
+	for i in 3:
+		_piece(fire, "cone", Vector3((i - 1) * 0.14, 0, 0.02),
+			Vector3(0.17, 0.25 if i == 1 else 0.18, 0.12), Color("#ff9636"))
+	var glow := OmniLight3D.new()
+	glow.position = Vector3(0, 0.04, 0.24)
+	glow.omni_range = 0.85
+	glow.light_color = Color("#ff9c37")
+	glow.light_energy = 0.85
+	fire.add_child(glow)
+	show_state("")
+
+func show_state(state: String, is_soup := false) -> void:
 	steam.visible = state == "cooking"
-	bowl.visible = state == "ready"
+	fire.visible = steam.visible
+	bowl.visible = state == "ready" and not is_soup
+	soup.visible = state == "ready" and is_soup
+	_update_motion()
+
+func set_reduced_motion(enabled: bool) -> void:
+	reduced_motion = enabled
+	_update_motion()
+
+func _update_motion() -> void:
+	var animate := steam.visible and not reduced_motion
+	pot.visible = not animate
+	cooking_pot.visible = animate
+	set_process(animate)
+	if animate:
+		lid.play("PotLidLift")
+		lid.pause()
+		_process(0.0)
+	else:
+		lid.stop()
+		steam.frame = STEAM_STILL
+
+func _process(_delta: float) -> void:
+	# Re-entry resumes the same visual phase. The imported animation stays read-only.
+	var now := Time.get_ticks_msec()
+	lid.seek(fmod(now * 0.001, lid.current_animation_length), true)
+	steam.frame = floori(float(now) / STEAM_FRAME_MS) % steam.hframes

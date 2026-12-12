@@ -6,12 +6,16 @@ const KitchenArt := preload("res://KitchenArt.gd")
 const INK := Color("#513321")
 const PAPER := Color("#fff0d1")
 const COCOA := Color("#794a32")
+static var reduced_motion := false
+# The Web font lacks the pictographs surrounding dish names and receipts.
+var icons := RegEx.create_from_string("[\\x{1F000}-\\x{1FAFF}\\x{2600}-\\x{27BF}\\x{FE0F}]")
 var show_farm_return := false
 var farm_return_button: Button
 var cook_button: Button
 var collect_button: Button
 var clock_button: Button
 var reload_button: Button
+var motion_button: CheckButton
 var dish_title: Label
 var stock: Label
 var stage: Label
@@ -33,6 +37,18 @@ func _ready() -> void:
 		farm_return_button = _button("Về nông trại", _return_to_farm, false)
 		farm_return_button.position = Vector2(25, 55)
 		add_child(farm_return_button)
+	motion_button = CheckButton.new()
+	motion_button.text = "Giảm chuyển động"
+	motion_button.custom_minimum_size.y = 54
+	for key in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		motion_button.add_theme_color_override(key, INK)
+	motion_button.button_pressed = reduced_motion
+	art.set_reduced_motion(reduced_motion)
+	motion_button.toggled.connect(func(enabled: bool) -> void:
+		reduced_motion = enabled
+		art.set_reduced_motion(enabled)
+	)
+	add_child(motion_button)
 	panel = PanelContainer.new()
 	panel.custom_minimum_size.x = 304
 	panel.add_theme_stylebox_override("panel", _fill(PAPER, 15, 16))
@@ -69,6 +85,7 @@ func _exit_tree() -> void:
 	get_viewport().size_changed.disconnect(_layout)
 
 func _layout() -> void:
+	motion_button.position = Vector2(20, get_viewport_rect().size.y - 63)
 	panel.position = Vector2(get_viewport_rect().size.x * 0.5 + 31.0, 76.0)
 
 func _return_to_farm() -> void:
@@ -130,7 +147,8 @@ func _receive(result: int, code: int, _headers: PackedStringArray, body: PackedB
 	busy = false
 	board_open = true
 	var started: bool = snapshot.get("ok", false) and snapshot.get("state") == "cooking"
-	feedback.text = "" if started else str(snapshot.get("message", ""))
+	var receipt := str(snapshot.get("message", "")).replace("💎", "ngọc")
+	feedback.text = "" if started else icons.sub(receipt, "", true).replace("[ ", "[").strip_edges()
 	_render()
 
 func _fail() -> void:
@@ -143,7 +161,9 @@ func _fail() -> void:
 func _render() -> void:
 	feedback.visible = not feedback.text.is_empty()
 	var state := str(snapshot.get("state", ""))
-	art.show_state(state)
+	var is_soup := bool(snapshot.get("isSoup", false))
+	art.show_state(state, is_soup)
+	collect_button.text = "Nhận canh" if is_soup else "Nhận cơm"
 	var active_dish: Variant = snapshot.get("dishName")
 	dish_title.text = str(active_dish) if active_dish != null else "Cơm Trắng"
 	if farm_return_button != null:
@@ -161,11 +181,13 @@ func _render() -> void:
 	stock.text = "Lúa trong Kho: %d · Cần %d\nCơm Trắng trong Kho: %d" % [
 		int(snapshot.rice), int(snapshot.riceCost), int(snapshot.cookedRice),
 	]
+	if is_soup:
+		stock.text = "Cá rô đồng trong Kho: %d\nCanh trong Kho: %d" % [int(snapshot.fish), int(snapshot.soup)]
 	match state:
 		"cooking":
 			var minutes := ceili((int(snapshot.readyAt) - int(snapshot.at)) / 60000.0)
 			stage.text = "Đang nấu · còn %d phút" % minutes
 		"ready":
-			stage.text = "Đã chín · có thể nhận cơm"
+			stage.text = "Đã chín · có thể nhận canh" if is_soup else "Đã chín · có thể nhận cơm"
 		_:
 			stage.text = "Bếp trống"

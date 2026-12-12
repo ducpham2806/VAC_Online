@@ -1,0 +1,41 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://art/kitchen_earthen_floor.glb" id="1_floor"]
+[ext_resource type="PackedScene" path="res://art/kitchen_roof_frame.glb" id="2_frame"]
+[ext_resource type="PackedScene" path="res://art/kitchen_clay_roof.glb" id="3_roof"]
+[ext_resource type="PackedScene" path="res://art/clay_wood_stove.glb" id="4_stove"]
+[ext_resource type="PackedScene" path="res://art/kitchen_prep_table.glb" id="5_table"]
+[ext_resource type="PackedScene" path="res://art/kitchen_earthenware_jar.glb" id="6_jar"]
+[ext_resource type="PackedScene" path="res://art/kitchen_bamboo_tray.glb" id="7_tray"]
+[ext_resource type="PackedScene" path="res://art/kitchen_clay_pot.glb" id="8_pot"]
+
+[node name="KitchenSet" type="Node3D"]
+
+[node name="Floor" parent="." instance=ExtResource("1_floor")]
+position = Vector3(0, 0.07, 0)
+
+[node name="RoofFrame" parent="." instance=ExtResource("2_frame")]
+position = Vector3(0, 0.07, -1.4)
+
+[node name="Roof" parent="." instance=ExtResource("3_roof")]
+position = Vector3(0, 2.12, -1.59)
+rotation = Vector3(0.2, 0, 0)
+
+[node name="Stove" parent="." instance=ExtResource("4_stove")]
+position = Vector3(-0.43, 0.05, 0.23)
+
+[node name="PrepTable" parent="." instance=ExtResource("5_table")]
+position = Vector3(1.63, 0.04475, 0.23)
+
+[node name="Jar" parent="." instance=ExtResource("6_jar")]
+position = Vector3(2.05, 0.07, 1.36)
+
+[node name="Tray" parent="." instance=ExtResource("7_tray")]
+position = Vector3(1.59, 1.09975, 0.24)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="MealAnchor" type="Marker3D" parent="."]
+position = Vector3(1.59, 1.12, 0.24)
+
+[node name="CookingPot" parent="." instance=ExtResource("8_pot")]
+position = Vector3(-0.43, 0.765, 0.28)

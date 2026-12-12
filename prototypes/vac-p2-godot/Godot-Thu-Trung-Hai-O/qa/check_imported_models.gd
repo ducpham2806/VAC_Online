@@ -1,6 +1,12 @@
 extends SceneTree
 
 const ASSETS := ["noi-dat", "bat-com", "lua-dang-lon", "lua-chin", "ca-ro-dong"]
+const KITCHEN_MODELS := {
+	"Floor": "kitchen_earthen_floor", "RoofFrame": "kitchen_roof_frame",
+	"Roof": "kitchen_clay_roof", "Stove": "clay_wood_stove",
+	"PrepTable": "kitchen_prep_table", "Jar": "kitchen_earthenware_jar",
+	"Tray": "kitchen_bamboo_tray", "CookingPot": "kitchen_clay_pot",
+}
 var meshes_by_asset := {}
 var checks := 0
 var failures := 0
@@ -21,8 +27,8 @@ func _mesh_nodes(model: Node3D) -> Array[Node]:
 		nodes.push_front(model)
 	return nodes
 
-func _inspect(asset: String) -> int:
-	var path := "res://asset/" + asset + ".glb"
+func _inspect(asset: String, folder := "res://asset/") -> int:
+	var path := folder + asset + ".glb"
 	var file := FileAccess.open(path, FileAccess.READ)
 	if not _check(file != null, "Missing source GLB: " + path):
 		return 0
@@ -79,6 +85,21 @@ func _run() -> void:
 	root.add_child(kitchen)
 	_anchor(kitchen.get_node_or_null("NoiDat"), "noi-dat", Vector3(-0.43, 0.765, 0.28))
 	_anchor(kitchen.get_node_or_null("BatCom"), "bat-com", Vector3(1.59, 1.12, 0.24))
+	for part in KITCHEN_MODELS:
+		var asset: String = KITCHEN_MODELS[part]
+		total += _inspect(asset, "res://art/")
+		var model := kitchen.get_node_or_null("KitchenSet/" + part) as Node3D
+		_check(model != null and model.scene_file_path == "res://art/" + asset + ".glb", "Unexpected kitchen part " + part)
+	total += _inspect("fish_soup_bowl", "res://art/")
+	_check(kitchen.soup.position.is_equal_approx(kitchen.bowl.position), "Both dishes rest on the tray")
+	_check(kitchen.lid.has_animation("PotLidLift"), "Missing lid animation")
+	kitchen.show_state("cooking")
+	var pivot := kitchen.cooking_pot.find_child("LidPivot", true, false) as Node3D
+	kitchen.lid.seek(0.0, true)
+	var closed := pivot.position.y
+	kitchen.lid.seek(kitchen.lid.current_animation_length * 0.5, true)
+	_check(pivot.position.y > closed, "Lid lifts while cooking")
+	kitchen.show_state("idle")
 	var garden = preload("res://GardenArt.gd").new()
 	root.add_child(garden)
 	if _check(garden.green_stalks.size() == 2 and garden.gold_stalks.size() == 2, "Garden: expected two pairs of rice anchors"):

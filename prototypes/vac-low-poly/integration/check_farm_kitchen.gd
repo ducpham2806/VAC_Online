@@ -5,6 +5,8 @@ func _run() -> void:
 	root.add_child(host)
 	await process_frame
 	var key := "%dx%d" % [root.size.x, root.size.y]
+	var model: Node = host.farm_view.get_node_or_null("KitchenSet")
+	_check(model != null and model.scene_file_path == "res://art/KitchenSet.tscn", "Map uses the shared kitchen")
 	if not await _enter(host, 4):
 		_finish(key, "FARM_KITCHEN")
 		return
@@ -59,7 +61,16 @@ func _run() -> void:
 		"Engine starts a timed batch")
 	_check(kitchen.snapshot.rice == harvested - recipe_cost and kitchen.snapshot.cookedRice == 0
 		and kitchen.art.steam.visible and not kitchen.art.bowl.visible, "Charges once and shows cooking without crediting a meal")
+	_check(kitchen.art.cooking_pot.visible and not kitchen.art.pot.visible and kitchen.art.fire.visible
+		and not kitchen.art.soup.visible and kitchen.art.is_processing(), "Cooking uses only the moving pot")
 	await _capture(key + "-bep-dang-nau.png")
+	_press(kitchen.motion_button)
+	await process_frame
+	_check(kitchen.art.pot.visible and not kitchen.art.cooking_pot.visible and kitchen.art.steam.visible
+		and kitchen.art.steam.frame == 2 and not kitchen.art.is_processing() and kitchen.snapshot.readyAt == ready_at, "Reduced motion freezes steam and lid")
+	_press(kitchen.motion_button)
+	await process_frame
+	_check(kitchen.art.is_processing() and kitchen.art.cooking_pot.visible, "Resume the lid without restarting the batch")
 	if not await _return(host) or not await _enter(host, 4):
 		_finish(key, "FARM_KITCHEN")
 		return
@@ -74,6 +85,8 @@ func _run() -> void:
 	await _settle(kitchen)
 	_check(kitchen.snapshot.state == "ready" and int(kitchen.snapshot.at) == ready_at
 		and not kitchen.art.steam.visible and kitchen.art.bowl.visible, "Fixture clock reaches the engine deadline and the bowl appears")
+	_check(not kitchen.art.fire.visible and not kitchen.art.soup.visible and kitchen.art.pot.visible
+		and kitchen.collect_button.text == "Nhận cơm", "Ready rice only, closed lid and fire out")
 	await _capture(key + "-bep-da-chin.png")
 	_press(kitchen.collect_button)
 	_press(kitchen.collect_button)
@@ -81,6 +94,7 @@ func _run() -> void:
 	_check(kitchen.snapshot.ok and kitchen.snapshot.state == "idle" and kitchen.snapshot.readyAt == null
 		and kitchen.snapshot.cookedRice == 1 and kitchen.snapshot.rice == harvested - recipe_cost,
 		"Collect credits one meal and frees the kitchen without charging rice again")
+	_check("Cơm Trắng" in kitchen.feedback.text and "🍽" not in kitchen.feedback.text, "Readable receipt for rice")
 	if not await _return(host) or not await _open_inventory(host):
 		_finish(key, "FARM_KITCHEN")
 		return

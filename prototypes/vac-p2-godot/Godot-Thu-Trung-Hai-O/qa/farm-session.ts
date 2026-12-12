@@ -120,6 +120,7 @@ export function createFarmSession({ workFixture = false, fullStamina = false, pe
     return {
       ...inventorySnapshot(),
       riceCost,
+      isSoup: machine?.craftItemId === SOUP_ID,
       dishName: machine?.craftItemId ? findItem(machine.craftItemId)?.name : null,
       at: now,
       readyAt,

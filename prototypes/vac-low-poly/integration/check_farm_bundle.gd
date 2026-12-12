@@ -170,11 +170,20 @@ func _run() -> void:
 		return
 	var kitchen = host.room_view
 	_check("Canh Cải" in kitchen.dish_title.text and kitchen.snapshot.state == "cooking", "Bếp restores the soup started in the work board")
+	_check(kitchen.art.steam.visible and not kitchen.art.bowl.visible and not kitchen.art.soup.visible
+		and kitchen.collect_button.text == "Nhận canh" and "Canh trong Kho" in kitchen.stock.text,
+		"Soup uses its own controls and stock, with an empty tray while cooking")
 	_press(kitchen.clock_button)
 	await _settle(kitchen)
+	_check(kitchen.art.soup.visible and not kitchen.art.bowl.visible and not kitchen.art.steam.visible
+		and kitchen.art.soup.scene_file_path == "res://art/fish_soup_bowl.glb" and "nhận canh" in kitchen.stage.text,
+		"Ready soup shows only the imported soup bowl")
+	await _capture(key + "-bep-canh.png")
 	_press(kitchen.collect_button)
 	await _settle(kitchen)
-	_check(kitchen.snapshot.soup == 1, "Soup goes to the shared inventory")
+	_check(kitchen.snapshot.soup == 1 and not kitchen.art.soup.visible and not kitchen.art.bowl.visible,
+		"Soup goes to the shared inventory and clears the tray")
+	_check("Canh Cải" in kitchen.feedback.text and "🍽" not in kitchen.feedback.text, "Readable receipt for soup")
 	if not await _return(host) or not await _open_inventory(host):
 		_finish(key, "FARM_BUNDLE")
 		return

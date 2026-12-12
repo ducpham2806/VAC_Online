@@ -37,7 +37,7 @@ Thêm `--script res://farm/integration/check_farm_bundle.gd` vào lệnh trên �
 
 ## Mô hình 3D trong Bếp, Vườn và Ao
 
-Nồi Đất, Bát Cơm, lúa đang lớn, lúa chín và Cá Rô Đồng dùng GLB theo QD-98/AR-60. Mã nguồn Blender nằm trong thư mục [art](art/). Bát chỉ hiện khi món chín. Gặt ô lúa đưa riêng ô đó về đất trống. Cá dùng chung một mô hình ở ba ô Ao và đổi cỡ ở mốc thu.
+Nồi Đất, Bát Cơm, lúa đang lớn, lúa chín và Cá Rô Đồng dùng GLB theo QD-98/AR-60. Mã nguồn Blender nằm trong thư mục [art](art/). [Bếp 3D](art/KitchenSet.tscn) dùng chung trên bản đồ và trong phòng. Chạy qua launcher để gom các GLB và atlas hơi nước từ mẫu Hơi Bếp Củi. Khi nấu, bật **Giảm chuyển động** để dừng nắp và hơi. Khi chín, mẹt hiện đúng một bát. Với Canh Cải Cá Rô Đồng, khám phá và nấu ở **Việc**, rồi mở **Bếp Củi** và chọn **Nhận canh** khi chín. Gặt ô lúa đưa riêng ô đó về đất trống. Cá dùng chung một mô hình ở ba ô Ao và đổi cỡ ở mốc thu.
 
 Để kiểm nhập GLB, số bề mặt, bounds và điểm neo, chạy từ gốc repo:
 
