@@ -15,3 +15,57 @@
 - Gom năm GLB Bếp, Vườn, Ao và hồi quy P2.
 - Xuất Godot Web 4.7.2; kiểm 11 tệp và bridge. Chờ WebGL2 và máy thật.
 - [Cách xuất và kiểm](../../prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview).
+
+## Hoạt ảnh nông trại Godot · 19/11/2026 · codex/godot-living-farm-animation
+- Theo prompt nguồn và AR-30. Gà/vịt nghỉ và bước. Cá xoay theo cung nhảy.
+- Điền chủ đi bốn hướng theo mẫu Walk của PO. NPC nhấc chân, cây/lúa có gió.
+- F6 `godot/animation_preview.tscn` xem riêng.
+- Motion 35/35, Chương 1 50/50, P1-9 41/41, Chrome hai cỡ qua.
+- Typecheck, 305 test, build, test art qua. Đã merge, chưa phát hành.
+- [Scene nông trại đã merge](COMPLETED-2026-11.md). Tiếp LT-14.
+
+## Gói staging Web/PWA · 19/11/2026 · codex/godot-pwa-staging-qa
+- Hai client cùng commit, một origin, có mã bản dựng và checksum.
+- Staging: `3fb5ea0 → e26571b`, `ca63b20 → 5687b0e`, `5687b0e → d325444`.
+- Chrome/WebKit giữ phiên qua Godot và quay lui Phaser trên Vercel Preview.
+- Mở lại offline, đồng bộ hàng chờ qua Phaser, 317 test và build qua.
+- PO thử `d325444` trên iPhone/Android thật, đạt 5/5 mỗi máy. Safari và icon tách phiên.
+- URL chính P1 đã sang Godot. [Phiếu nghiệm thu](../qa/GODOT-PWA-STAGING-2026-11-19.md).
+
+## 12/12/2026 · Kế hoạch từ main `3f9ca32`
+- Đã đối chiếu QD-42 đến QD-44 với mã xuất Web và phiếu QA.
+- [Việc tiếp theo](../../VIEC_CAN_LAM.md#e1-kiểm-bản-web-p2-hiện-tại--done) gồm kiểm thao tác và mở lại Kho.
+- Tách kết quả P1-12 khỏi bản thử P2.
+- Chưa thử thiết bị hay triển khai bản mới.
+
+## 12/12/2026 · E1 · Kiểm P2 từ main `3f9ca32`
+- [Phiếu Web](../qa/P2-WEB-2026-12-12.md) kèm mã băm 11 tệp.
+- Chrome mở và vẽ WebGL2 ở hai cỡ.
+- Kho sau tải lại khớp hai lượt thử mỗi cỡ.
+- Godot có đồ họa đạt 26/26 lượt.
+- Lỗi biểu tượng sửa Bếp trên Web còn mở. Chưa deploy. Chờ E2.
+
+## 12/12/2026 · E2 · Bảng Việc và Preview P2
+- `b20deb9` sửa chữ chi phí và thông báo trên Web.
+- 33/33 kiểm xác nhận mỗi cỡ. Hồi quy đạt sau chạy lại.
+- [Phiếu và bản dựng](../qa/P2-WEB-E2-2026-12-12.md) đã đối chiếu với Vercel.
+- Production P1 giữ nguyên.
+- Chờ thử trên hai điện thoại thật.
+
+## 12/12/2026 · ADR-003 · Đối chiếu catalog
+- [Bảng duyệt](../qa/ADR-003-DOI-CHIEU-2026-12-12.md) tách 20 ID thiếu và 43 ô giá hoặc XP.
+- Phân loại riêng 34 trần giá, văn bản và năng lượng.
+- Hai seed khớp code. Đạt 7 bài kiểm đối chiếu.
+- Chưa đổi nguồn. Chờ PO duyệt.
+
+## 12/12/2026 · ADR-003 · CSV làm nguồn chuẩn
+- PO duyệt QD-45. Đã sinh [catalog](../generated/catalog.md) và công thức từ CSV.
+- Dữ liệu game và hai seed khớp bản trước.
+- Thêm kiểm tự động khi CSV và đầu ra lệch nhau.
+- Đạt 550 Vitest và 8 bài kiểm Python. Chưa triển khai.
+
+## 12/12/2026 · Rà Đợt 1
+- [Bảng 23 loài](../qa/P2-DOT-1-CHUONG-2-2026-12-12.md) phân biệt 21 loài phù hợp Bắc Bộ.
+- Bảy vòng qua Việc giữ tồn khi mở lại.
+- Hai mục tiêu Chương 2 đạt, nhận thưởng vẫn khóa.
+- 32 ca mới đạt. Chưa mở nội dung.

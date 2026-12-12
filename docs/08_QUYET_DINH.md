@@ -74,3 +74,4 @@ Quy tắc: mỗi quyết định có mã `QD-nn`, không xóa, không sửa ngh�
 | QD-42 | 30/11 | PO nghiệm thu gói P2 ở `9e99de1` và duyệt merge nhánh `codex/p2-square-farm-bundle-20261130` vào main, sau đó đồng bộ main trên máy. Giữ P1. | LT-05, [PR #12](https://github.com/ducpham2806/VAC_Online/pull/12) |
 | QD-43 | 30/11 | Đưa gói P2 đã merge lên Vercel Preview riêng để PO thử trên iPhone và Android. Giữ P1 và URL chính. | QD-42, LT-05 |
 | QD-44 | 30/11 | PO duyệt merge nhánh đóng gói Web P2 vào main và đồng bộ main trên máy. Giữ P1 và URL chính. | QD-43, LT-05 |
+| QD-45 | 12/12 | PO duyệt phương án ADR-003. Giữ giá và XP theo code, bổ sung 20 ID vào CSV, đồng bộ trần giá theo code và giữ mặc định SQL cho hai Homestay. Chuyển nguồn catalog và công thức sang CSV. | KY-20, [bảng duyệt](qa/ADR-003-DOI-CHIEU-2026-12-12.md) |

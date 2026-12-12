@@ -2,6 +2,24 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 13/12/2026 · Vườn và Chuồng 3D
+- [Ngô, Cải và Gà Ri](qa/P2-LUONG-GA-RI-2026-12-13.md) dùng GLB theo từng ô.
+- Luống có số ô, lịch chín và nút thu. Hai ô lúa giữ nguyên.
+- Trứng theo lứa, gà theo ô đã thả.
+- Đã kiểm ở hai cỡ trên máy tính. Chờ điện thoại thật.
+
+## 12/12/2026 · Kho P2
+- [Kho](qa/P2-KHO-2026-12-12.md) hiện đủ bảy loài đã thu qua Việc.
+- Hai cột vừa màn hình ngang, giữ số 0 khi hết hàng.
+- Nấu canh trừ đúng cá, cải và hành. Rau Muống và Ngô giữ nguyên.
+- Đã kiểm bản lưu sau khi mở lại. Chờ điện thoại thật.
+
+## 12/12/2026 · E3 · Bếp Củi 3D
+- `9bf2a2f` dùng chung mô hình ở bản đồ và trong phòng.
+- Hơi và nắp nồi có chế độ giảm chuyển động.
+- Mẹt hiện đúng cơm hoặc canh. Nhận xong, tải lại Kho khớp.
+- [Bằng chứng và Preview](qa/P2-BEP-CUI-3D-2026-12-12.md). Chờ máy thật và duyệt bố cục.
+
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.
 - [Khóm tre](qa/P2-BAMBOO-GROVE-3D.md) và [Bụi hoa](qa/P2-AR60-FIELD-FLOWER-TUFT.md) là mẫu trang trí.
@@ -140,19 +158,3 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Đóng mở lại giữ phiên và tiến trình. Tắt Wi-Fi và dữ liệu di động vẫn mở và xem được bản lưu.
 - Mỗi máy đạt 3/3 tiêu chí của lượt thử. [Phiếu thiết bị Production](qa/GODOT-PWA-STAGING-2026-11-19.md#nghiệm-thu-bản-b-trên-điện-thoại).
 - Chưa merge `main`. P1-12 chờ mở.
-
-## Gói staging Web/PWA · 19/11/2026 · codex/godot-pwa-staging-qa
-- Hai client cùng commit, một origin, có mã bản dựng và checksum.
-- Staging: `3fb5ea0 → e26571b`, `ca63b20 → 5687b0e`, `5687b0e → d325444`.
-- Chrome/WebKit giữ phiên qua Godot và quay lui Phaser trên Vercel Preview.
-- Mở lại offline, đồng bộ hàng chờ qua Phaser, 317 test và build qua.
-- PO thử `d325444` trên iPhone/Android thật, đạt 5/5 mỗi máy. Safari và icon tách phiên.
-- URL chính P1 đã sang Godot. [Phiếu nghiệm thu](qa/GODOT-PWA-STAGING-2026-11-19.md).
-
-## Hoạt ảnh nông trại Godot · 19/11/2026 · codex/godot-living-farm-animation
-- Theo prompt nguồn và AR-30. Gà/vịt nghỉ và bước. Cá xoay theo cung nhảy.
-- Điền chủ đi bốn hướng theo mẫu Walk của PO. NPC nhấc chân, cây/lúa có gió.
-- F6 `godot/animation_preview.tscn` xem riêng.
-- Motion 35/35, Chương 1 50/50, P1-9 41/41, Chrome hai cỡ qua.
-- Typecheck, 305 test, build, test art qua. Đã merge, chưa phát hành.
-- [Scene nông trại đã merge](archive/COMPLETED-2026-11.md). Tiếp LT-14.

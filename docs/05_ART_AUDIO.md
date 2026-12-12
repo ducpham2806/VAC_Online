@@ -87,6 +87,9 @@ Hậu kỳ bắt buộc: `tools/art/recolor_outline.py --check` phải ra 0 pixe
 5. **Chỉ làm art cho miền đang mở** (QD-15). 30% đặc sản của miền khác làm khi mở miền đó.
 
 ### AR-60 · Chuyển hệ đồ họa low-poly theo từng lớp
+
+[Bếp Củi P2](qa/P2-BEP-CUI-3D-2026-12-12.md) dùng cùng bố cục trên bản đồ và trong phòng. Chỉ bật lửa, hơi và nắp chuyển động khi đang nấu. Chế độ giảm chuyển động giữ nắp đóng và hơi tĩnh. Khi chín, mẹt hiện đúng bát của món đang chờ nhận. Sau khi nhận hoặc khi đọc lỗi, mẹt để trống.
+
 | Lớp | Phạm vi thay thế | Kiểm khi tích hợp |
 |---|---|---|
 | Thế giới | Địa hình, đất trồng, đường, mặt nước, cây cảnh, kiến trúc, đạo cụ và vật liệu các mùa | Camera trực giao, các vùng hoạt động dễ phân biệt. Khớp tọa độ và vùng chọn của ô hiện có, đủ tầm nhìn trên điện thoại ngang. |

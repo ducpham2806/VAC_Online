@@ -6,8 +6,17 @@ repo=$(cd "$project/../../.." && pwd)
 stage=$1
 shift
 cp -R "$project/." "$stage/"
+overview="$repo/prototypes/vac-low-poly"
+# Share the same kitchen on the map and in the room, without shipping the art studio.
+mkdir -p "$stage/art"
+cp "$overview/art/KitchenSet.tscn" "$stage/art/"
+cp "$project/../Godot-Hoi-Bep-Cui/asset/steam-atlas.png" "$stage/art/"
+cp "$overview/art/animals/ga_ri_hen.glb" "$stage/art/"
+for model in waxy_corn mustard_greens kitchen_earthen_floor kitchen_roof_frame kitchen_clay_roof clay_wood_stove \
+  kitchen_prep_table kitchen_earthenware_jar kitchen_bamboo_tray kitchen_clay_pot fish_soup_bowl; do
+  cp "$overview/art/$model.glb" "$stage/art/"
+done
 if [[ "${1:-}" == "--farm" ]]; then
-  overview="$repo/prototypes/vac-low-poly"
   mkdir -p "$stage/farm"
   cp "$overview/farm.gd" "$overview/farm.tscn" "$stage/farm/"
   cp -R "$overview/integration" "$stage/farm/"

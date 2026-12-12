@@ -77,7 +77,11 @@ func _run() -> void:
 		return
 
 	var coop = host.room_view
+	for bird in coop.art.hens:
+		_check(bird.scene_file_path == "res://art/ga_ri_hen.glb", "Each pen uses the imported Gà Ri")
 	await process_frame
+	_check(coop.art.hens[0].visible and coop.art.hens[1].visible, "Both stocked pens display Gà Ri")
+	await _capture(key + "-ga-ri.png")
 	var back: Button = coop.farm_return_button
 	var hit_height := (root.get_final_transform() * back.size - root.get_final_transform().origin).y
 	_check(hit_height >= 44.0 and root.get_visible_rect().encloses(back.get_global_rect()), "Return control fits with a 44px target")
@@ -98,6 +102,8 @@ func _run() -> void:
 		"Rapid repeated input shows one cue on slot 1 and adds one egg")
 	_check(coop.current.board[1] == aside and coop.current.board[0].matureAt > coop.current.at,
 		"Slot 2 stays ready and slot 1 advances to the next engine deadline")
+	_check(coop.art.hens[0].visible and not coop.art.eggs[0].visible and coop.art.eggs[1].visible,
+		"Picking eggs keeps the hen and only clears the correct nest")
 	await _capture(key + "-chuong-thu.png")
 
 	var first: Array = coop.current.board.duplicate(true)

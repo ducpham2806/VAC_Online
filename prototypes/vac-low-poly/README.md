@@ -9,10 +9,11 @@ bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm --resolut
 ```
 
 - Bấm **Vườn** hoặc bấm ruộng để mở hai ô lúa. Ô 1 đã chín, ô 2 đang lớn. Thu xong, ô hiện đất trống. Nút **Tới mốc lúa chín** chỉ dịch đồng hồ của hồ sơ thử.
+- Trên hồ sơ Điền trang, vào **Việc**, gieo Ngô Nếp hoặc Cải Xanh ở ô đất ngoài hai ô lúa. Mở **Vườn → Ngô và Cải**. Số ô trùng với Việc. Dùng **Luống tiếp** nếu có hơn hai luống. Bấm **Tới mốc kế tiếp (thử)** đến khi cây chín, thu từng ô rồi xem Kho. [Ảnh kiểm Vườn và Chuồng](../../docs/qa/P2-LUONG-GA-RI-2026-12-13.md).
 - Bấm **Ao** hoặc mặt ao để mở ba ô Cá Rô Đồng. Lúc mới mở, ô 1 đủ lứa, ô 2 đang chờ và ô 3 chưa thả. Thử thu sớm ở ô 2, sau đó thu ô 1 để xem lượng cá vào kho và bùn ao. Nút **Tới mốc cá đủ lứa** chỉ dịch đồng hồ của hồ sơ thử.
-- Bấm **Chuồng** hoặc công trình để mở hai ô Gà Ri. Dùng **Về nông trại** để quay lại map vuông. Vào lại một khu sẽ đọc kho, lịch lứa và bùn ao từ hồ sơ trong phiên launcher.
+- Bấm **Chuồng** hoặc công trình để mở hai ô Gà Ri. Ô đã thả hiện gà, ổ có trứng khi đủ lứa. Dùng **Về nông trại** để quay lại map vuông. Vào lại một khu sẽ đọc kho, lịch lứa và bùn ao từ hồ sơ trong phiên launcher.
 - Bấm **HTX** hoặc quầy trên map. Phiếu đọc hàng đã thu từ Vườn, Ao và Chuồng. Để thử phiếu lúa, thu cả hai ô Vườn rồi quay lại HTX giao. Giao thành công trừ đúng số hàng, trả thưởng và thay phiếu.
-- Bấm **Kho** trên map để xem lúa, cá, trứng, Cơm Trắng và vàng sau khi thu hoạch, giao hoặc nấu. Mỗi lần mở sẽ đọc số dư mới từ dispatcher.
+- Bấm **Kho** trên map để xem lúa, Rau Muống, Ngô Nếp, Hành Lá, Cải Xanh, cá, trứng, Cơm Trắng, Canh Cải Cá Rô và vàng sau khi thu hoạch, giao hoặc nấu. Mỗi lần mở sẽ đọc số dư mới từ dispatcher.
 - Bấm **Bếp Củi** hoặc công trình Bếp trên map. Thu lúa ở Vườn rồi chọn **Nấu Cơm Trắng**. **Tới mốc nấu xong (thử)** đưa đồng hồ hồ sơ đến đúng mốc engine trả về. Bấm **Nhận cơm** để đưa món vào Kho. Bếp đã được sửa trong hồ sơ thử.
 - Mở **Kho**, chọn **Ăn Cơm Trắng** và đọc lượng hồi. Hồ sơ mặc định bắt đầu sau một lượt dọn gốc cây qua engine. Khởi động với `VAC_P2_EAT_FIXTURE=full` để thử giữ món khi thể lực đầy.
 
@@ -37,7 +38,7 @@ Thêm `--script res://farm/integration/check_farm_bundle.gd` vào lệnh trên �
 
 ## Mô hình 3D trong Bếp, Vườn và Ao
 
-Nồi Đất, Bát Cơm, lúa đang lớn, lúa chín và Cá Rô Đồng dùng GLB theo QD-98/AR-60. Mã nguồn Blender nằm trong thư mục [art](art/). Bát chỉ hiện khi món chín. Gặt ô lúa đưa riêng ô đó về đất trống. Cá dùng chung một mô hình ở ba ô Ao và đổi cỡ ở mốc thu.
+Nồi Đất, Bát Cơm, lúa đang lớn, lúa chín và Cá Rô Đồng dùng GLB theo QD-98/AR-60. Mã nguồn Blender nằm trong thư mục [art](art/). [Bếp 3D](art/KitchenSet.tscn) dùng chung trên bản đồ và trong phòng. Chạy qua launcher để gom các GLB và atlas hơi nước từ mẫu Hơi Bếp Củi. Khi nấu, bật **Giảm chuyển động** để dừng nắp và hơi. Khi chín, mẹt hiện đúng một bát. Với Canh Cải Cá Rô Đồng, khám phá và nấu ở **Việc**, rồi mở **Bếp Củi** và chọn **Nhận canh** khi chín. Gặt ô lúa đưa riêng ô đó về đất trống. Cá dùng chung một mô hình ở ba ô Ao và đổi cỡ ở mốc thu.
 
 Để kiểm nhập GLB, số bề mặt, bounds và điểm neo, chạy từ gốc repo:
 

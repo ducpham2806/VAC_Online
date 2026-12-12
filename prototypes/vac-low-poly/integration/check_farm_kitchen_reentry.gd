@@ -68,6 +68,8 @@ func _exercise(host: Node) -> void:
 		and kitchen.feedback.text == "Chưa đọc được bếp." and kitchen.reload_button.visible
 		and not kitchen.cook_button.visible and not kitchen.collect_button.visible,
 		"Failed read displays retry and clears unverified stock and job labels")
+	_check(not kitchen.art.steam.visible and not kitchen.art.fire.visible and not kitchen.art.bowl.visible
+		and not kitchen.art.soup.visible and not kitchen.art.is_processing(), "Failed read has no stale dish or fire")
 	_press(kitchen.reload_button)
 	_check(kitchen.busy, "Retry starts a new native request")
 	await _settle(kitchen)

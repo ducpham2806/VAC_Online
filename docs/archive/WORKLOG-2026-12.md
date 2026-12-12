@@ -1,0 +1,43 @@
+# Nhật ký tháng 12/2026
+
+## 03/12/2026 · AR-60 · Gộp cảnh Godot và mẫu VAC · mooncat/vac-remaining-merge-20261203
+- Theo yêu cầu PO, gom hai cảnh chỉnh độc lập, một cảnh xem trước cụm Bếp và mẫu bụi cỏ rời vào cùng cây kiểm. Không đổi cảnh khởi động hay gameplay.
+- [Phạm vi và phiếu](qa/P2-ART-EDITOR-MERGE-2026-12-03.md). [Mục cũ nguyên văn](archive/WORKLOG-2026-12-03-P2-CONSOLIDATE.md).
+
+## 03/12/2026 · AR-60 · Gộp mẫu mái và sàn Bếp · codex/vac-kitchen-assets-batch-dec03
+- Theo yêu cầu PO, gom [Mái ngói](qa/P2-KITCHEN-CLAY-ROOF.md) từ `2eb997a` và [Sàn đất nện](qa/P2-KITCHEN-EARTHEN-FLOOR.md) từ `b4da62d`. Giữ nguyên GLB, nguồn Blender, ảnh và hai checker đã duyệt.
+- Godot nhập hai GLB cùng dự án thử và đối chiếu vị trí tham chiếu. Hai mẫu còn rời, chờ duyệt tiếp giáp và độ che trong cảnh. [Mục cũ nguyên văn](archive/WORKLOG-2026-12-03-P2-ASSET-MERGE.md).
+
+## 03/12/2026 · AR-60 · Gộp sáu mẫu 3D đã duyệt · mooncat/vac-reviewed-batch-20261203-2126
+- Theo yêu cầu PO, gộp #31 Cỏ bờ ao lay gió, #32 Khóm tre, #33 Bụi hoa, #34 Cải Xanh, #36 Ngô Nếp và Mẹt Tre từ `84e8662`. Giữ nguyên GLB, nguồn Blender và phiếu QA.
+- Chỉ thêm asset rời và bằng chứng. Không sửa cảnh Godot, luật chơi hay cơ sở dữ liệu. [Nhật ký sáu nguồn](archive/WORKLOG-2026-12-03-P2-SIX-ASSET-BATCH.md).
+
+## 12/12/2026 · Lập kế hoạch từ main · codex/vac-plan-20261212
+- Đối chiếu `3f9ca32` với gói Preview, script xuất Web, kiểm trình duyệt, phiếu QA và cổng P1-12. Bài kiểm quà bị ghét trên nhánh local trùng nội dung trên main.
+- [Kế hoạch E1–E3](../VIEC_CAN_LAM.md#e1-kiểm-bản-web-p2-hiện-tại--done) ưu tiên kiểm thao tác Web và Kho sau khi tải lại. Đối chiếu D1 riêng khi có mã thật. Bản Windows dùng CRLF làm lệch kiểm tra bản ghim, kiểm lại trên bản LF từ Git.
+- Chỉ lập kế hoạch. Chưa chạy game, thu số liệu, đổi luật, áp DB hay triển khai. Điểm tiếp tục là E1. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 12/12/2026 · E1 · Kiểm Web P2 · codex/vac-plan-20261212
+- Từ main `3f9ca32`, xuất P2 cục bộ, kiểm tệp và WebGL2. Chạy chuột 1280×720 và chạm mô phỏng 844×390 trên Chrome. Thu, giao, nấu, ăn và mở lại Kho khớp. [Phạm vi và SHA-256](qa/P2-WEB-2026-12-12.md).
+- 546 test, typecheck, build, kiểm GLB và 26 lượt Godot có đồ họa đạt. Chỉ kiểm phần nâng cao trên Web qua cầu nối, có ca riêng trong Godot.
+- Còn lỗi biểu tượng chi phí và búa khi sửa Bếp trên Web. Tiếp E2 trên thiết bị thật. Chưa deploy hay sửa P1, gameplay và DB. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 12/12/2026 · E2 · Sửa hiển thị và triển khai Preview · codex/vac-plan-20261212
+- `b20deb9` chuyển biểu tượng chi phí và phản hồi sang chữ trong bảng Việc. [Bằng chứng và phiếu thử](qa/P2-WEB-E2-2026-12-12.md).
+- Typecheck, build, 546 test, 26 lượt Godot và 6 lượt Chrome đạt sau khi chạy lại hai ca 1280×720. Vercel Preview READY, khớp 11 tệp nguồn, Production P1 không đổi.
+- Chờ máy thật. Chưa merge main, không đổi DB hay luật. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 12/12/2026 · E3 · Bếp Củi 3D · codex/vac-plan-20261212
+- PO yêu cầu tích hợp trước mốc máy thật. `9bf2a2f` dùng chung cảnh Bếp trên bản đồ và trong phòng, thêm nắp, hơi, giảm chuyển động và đúng bát khi chín.
+- [Phiếu, ảnh và Preview](qa/P2-BEP-CUI-3D-2026-12-12.md). 546 test, typecheck, build, 261 kiểm GLB, 26 lượt Godot, WebGL2 và 6 lượt Chrome đạt. Đã sửa lỗi đọc biên nhận trong bài kiểm mới.
+- Chờ duyệt bố cục và hai máy thật. Chưa merge, không sửa luật, DB hay Production P1. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 12/12/2026 · ADR-003 · Đối chiếu dữ liệu · codex/vac-plan-20261212
+- Từ `d549742`, dữ liệu trùng main `3f9ca32`. Thêm lệnh `npm run audit:catalog` và [bảng duyệt](qa/ADR-003-DOI-CHIEU-2026-12-12.md). Đã tách ID thiếu, giá và XP, giá trần, nội dung và hiệu ứng.
+- Đạt 7 bài kiểm đối chiếu, 546 Vitest, typecheck, build và kiểm tài liệu. Hai seed khớp code trên đĩa. Không kết nối DB thật, đổi luật, ghi seed hay triển khai.
+- Chờ PO duyệt trước khi cập nhật CSV và chuyển nguồn. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 12/12/2026 · ADR-003 · Chuyển nguồn · codex/vac-plan-20261212
+- PO duyệt QD-45 sau `15fe4e0`. [Quy trình CSV](adr/ADR-003-mot-nguon-du-lieu.md) sinh TypeScript, SQL và tài liệu. Đã thêm bước kiểm tệp cũ trong CI.
+- Đối chiếu trước và sau khớp 166 thực thể, 48 cây có mùa, 16 công thức, 38 dòng nguyên liệu. Hai seed giữ nguyên từng byte. Sinh từ thư mục trống đạt. Đổi thử lượng nguyên liệu bị phát hiện và không ghi đè.
+- Typecheck, build, 550 Vitest, 8 bài kiểm Python, kiểm tài liệu, 11 tệp Web và cầu nối Bếp–Kho đạt cục bộ. Chưa merge, deploy hoặc ghi DB thật. Tiếp theo rà Đợt 1 và Chương 2. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).

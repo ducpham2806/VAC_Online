@@ -58,5 +58,36 @@ Danh sách việc duy nhất. Xong thì `[x]` + gạch + ghi ngày, không xóa 
 - [x] ~~P1-12: PO gửi lời mời và mẫu phản hồi LT-13~~ (23/11, PO xác nhận đã gửi lời mời).
 - [ ] P1-12: thu mã, đối chiếu nhật ký, tính D1 và tổng hợp phản hồi ([phiếu P1-12](docs/GODOT-ONLINE.md#xuất-theo-mã-và-chốt-báo-cáo)).
 
+## E. Kế hoạch đề xuất ngày 12/12/2026
+
+- [x] ~~Đối chiếu main `3f9ca32` với bản thử và lập kế hoạch~~ (12/12). Phạm vi theo LT-01, LT-02 và AR-60. Giữ nguyên P1, URL chính và dữ liệu người chơi.
+
+### E1. Kiểm bản Web P2 hiện tại · DONE
+
+[Phiếu ngày 12/12](docs/qa/P2-WEB-2026-12-12.md)
+
+**Mục tiêu** — Người chơi thu hoạch, nấu ăn và mở lại Kho trên cùng trình duyệt mà không mất hay nhận trùng vật phẩm. [Preview tháng 11](docs/qa/P2-GOI-MAP-2026-11-30.md#vercel-preview-cho-điện-thoại) là mốc đối chiếu. Ghi rõ commit của bản mới trong phiếu QA.
+
+- [x] ~~Xuất Web cục bộ bằng Godot 4.7.2 theo [hướng dẫn](prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview). Chạy `check-web-export.mjs` và [kiểm WebGL2](prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/qa/check_web_browser.py). Lưu mã nguồn bản dựng, checksum và kết quả từng cỡ 1280×720, 844×390. Nếu thiếu WebGL2, ghi rõ chưa kiểm được.~~ (12/12)
+- [x] ~~Ở mỗi cỡ, dùng hồ sơ thử riêng. Chạm thu sớm phải bị từ chối, thu ô chín hai lần chỉ vào Kho một lần. Tải lại cùng địa chỉ và đối chiếu Kho. Thử tiếp Ao, Chuồng và giao phiếu HTX. Đối chiếu tồn trước và sau với biên nhận.~~ (12/12)
+- [x] ~~Nấu Cơm Trắng, rời Bếp rồi mở lại. Nhận và ăn một lần, tải lại rồi kiểm nguyên liệu và thành phẩm. Lưu ảnh có HUD, lỗi trình duyệt và bước tái hiện nếu sai. Đối chiếu với [ca mở lại Bếp](prototypes/vac-low-poly/integration/check_farm_kitchen_reentry.gd) và [ca Kho](prototypes/vac-low-poly/integration/check_farm_inventory_lifecycle.gd).~~ (12/12)
+
+### E2. Hai việc song song · WAITING
+
+- [ ] **P1-12** — Bắt đầu ngay khi có mã và phản hồi nhóm thật. Dùng [phiếu đối chiếu](docs/GODOT-ONLINE.md#xuất-theo-mã-và-chốt-báo-cáo), loại QA và xử lý mã trùng, thiếu. Ghi số bắt đầu, số ghép được, số hết ngày D1 theo giờ Việt Nam, khoảng D1 cả nhóm và bước rớt trong hướng dẫn. Nếu khoảng còn cắt ngưỡng LT-02, giữ trạng thái chờ. Nếu dưới ngưỡng, ưu tiên sửa điểm kẹt P1 và đo lại. Không đưa mã hay log vào Git.
+- [x] ~~Sửa lỗi hiển thị bảng Việc, kiểm lại và đưa P2 lên Preview riêng~~ (12/12, `b20deb9`).
+- [ ] **Thiết bị P2** — [Thử Preview E3 trên Safari iPhone và Chrome Android](docs/qa/P2-BEP-CUI-3D-2026-12-12.md). Ghi kết quả từng máy. Chặn tích hợp nếu còn lỗi mất vật phẩm hoặc không thể thao tác.
+
+### E3. Bếp Củi và dữ liệu Đợt 1 · IN PROGRESS
+
+- [x] ~~**AR-60** — Tích hợp [Bếp Củi 3D](docs/qa/P2-BEP-CUI-3D-2026-12-12.md) trên bản đồ và trong phòng, so ảnh trước và sau ở hai cỡ, kiểm chân cột, hũ, cửa lò, Nồi Đất, Mẹt Tre và hai món. Chạy lại E1.~~ (12/12, `9bf2a2f`, PO yêu cầu làm tiếp trước mốc thiết bị).
+- [ ] **Nghiệm thu Bếp** — Duyệt bố cục và thử cả hai món trên điện thoại theo E2 trước khi chốt.
+- [x] ~~**ADR-003** — Lập [bảng đối chiếu theo ID và trường](docs/qa/ADR-003-DOI-CHIEU-2026-12-12.md) giữa CSV, `GAME_CATALOG` và hai seed SQL. Tách ID thiếu, giá và XP, trần giá, chữ và năng lượng.~~ (12/12)
+- [x] ~~**ADR-003** — PO duyệt. Chuyển catalog và công thức sang CSV, giữ số trong code và hai trần Homestay theo mặc định SQL. Sinh TS, SQL và [bảng tổng hợp](docs/generated/catalog.md), kiểm tự động trong CI.~~ (12/12, QD-45)
+- [x] ~~[Đối chiếu 23 loài Đợt 1 và Chương 2](docs/qa/P2-DOT-1-CHUONG-2-2026-12-12.md) với engine, bảng Việc, Kho, mô hình và bài kiểm.~~ (12/12)
+- [x] ~~**Kho P2** — Hiện tồn Rau Muống, Ngô, Hành và Cải sau khi thu, nấu và mở lại. Kiểm ở cả hai cỡ.~~ ([12/12](docs/qa/P2-KHO-2026-12-12.md))
+- [x] ~~[Ngô, Cải và Gà Ri 3D](docs/qa/P2-LUONG-GA-RI-2026-12-13.md) theo ô, kiểm thu hoạch và mở lại.~~ (13/12)
+- [ ] **Trước khi mở rộng beta** — Chốt mốc Lễ Cơm Mới giữa LT-02, LT-05 và TG-50 với PO. Chỉ mở nội dung sau khi qua cổng P1 và chốt phạm vi. Giữ các luật còn chờ ở [bàn giao](docs/SESSION-HANDOFF.md).
+
 ## F. Nhật ký
 Nhật ký chính: [docs/WORKLOG.md](docs/WORKLOG.md) (≤ 3 mục). Việc đã xong: [docs/COMPLETED.md](docs/COMPLETED.md).

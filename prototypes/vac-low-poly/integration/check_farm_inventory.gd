@@ -34,6 +34,11 @@ func _run() -> void:
 	_check(view.snapshot.rice == 0 and view.snapshot.fish == 0 and view.snapshot.eggs == 0
 		and view.snapshot.cookedRice == 0 and view.snapshot.wallet == 0 and view.snapshot.stamina <= view.snapshot.maxStamina,
 		"Initial server balances and stamina are visible")
+	await process_frame
+	for crop in ["greens", "corn", "onion", "mustard"]:
+		var count: Label = view.values[crop]
+		_check(count.text == "0" and count.is_visible_in_tree() and root.get_visible_rect().encloses(count.get_global_rect()),
+			"Visible zero for " + crop)
 	var bounds: Rect2 = view.close_button.get_global_rect()
 	_check(bounds.size.y >= 44.0 and root.get_visible_rect().encloses(bounds), "Close button fits at both sizes")
 	_press(farm.tabs[3])
@@ -50,7 +55,7 @@ func _run() -> void:
 		_finish(key, "FARM_INVENTORY")
 		return
 	view = host.inventory_view
-	_check(view.snapshot.is_empty() and view.retry_button.visible and view.values.rice.text == "—",
+	_check(view.snapshot.is_empty() and view.retry_button.visible and view.values.values().all(func(label: Label) -> bool: return label.text == "—"),
 		"Read failure shows retry without fabricating balances")
 	_press(view.retry_button)
 	await _settle_inventory(view)

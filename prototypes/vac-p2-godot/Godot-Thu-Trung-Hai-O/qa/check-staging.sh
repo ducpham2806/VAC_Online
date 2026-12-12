@@ -13,6 +13,13 @@ check_stage() {
   mkdir "$dest"
   bash "$project/stage.sh" "$dest" "$@" || return 1
   local scene=LowPoly.tscn
+  cmp "$project/../Godot-Hoi-Bep-Cui/asset/steam-atlas.png" "$dest/art/steam-atlas.png" || return 1
+  for model in waxy_corn mustard_greens ga_ri_hen; do
+    test -s "$dest/art/$model.glb" || return 1
+  done
+  test -f "$dest/art/KitchenSet.tscn" || return 1
+  test -f "$dest/art/fish_soup_bowl.glb" || return 1
+  test -f "$dest/art/kitchen_clay_pot.glb" || return 1
   if [[ "$mode" == farm ]]; then
     scene=farm/integration/IntegratedFarm.tscn
     cmp "$project/../Godot-Dau-Phieu-HTX/asset/stamp-atlas.png" "$dest/htx/asset/stamp-atlas.png" || return 1

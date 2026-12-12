@@ -101,6 +101,10 @@ export function createFarmSession({ workFixture = false, fullStamina = false, pe
   function inventorySnapshot() {
     return {
       rice: save.inventory[regions.garden.species] ?? 0,
+      greens: save.inventory.CROP_02 ?? 0,
+      corn: save.inventory.CROP_03 ?? 0,
+      onion: save.inventory.CROP_04 ?? 0,
+      mustard: save.inventory.CROP_05 ?? 0,
       fish: save.inventory[regions.pond.species] ?? 0,
       eggs: save.inventory[regions.coop.species] ?? 0,
       cookedRice: save.inventory[STARTER_RECIPE_ID] ?? 0,
@@ -120,6 +124,7 @@ export function createFarmSession({ workFixture = false, fullStamina = false, pe
     return {
       ...inventorySnapshot(),
       riceCost,
+      isSoup: machine?.craftItemId === SOUP_ID,
       dishName: machine?.craftItemId ? findItem(machine.craftItemId)?.name : null,
       at: now,
       readyAt,
@@ -136,7 +141,6 @@ export function createFarmSession({ workFixture = false, fullStamina = false, pe
           itemId, qty, name: findItem(itemId)?.name ?? itemId, have: save.inventory[itemId] ?? 0,
         })),
       })),
-      greens: save.inventory.CROP_02 ?? 0,
       level: save.level,
       xp: save.xp,
     };
@@ -154,6 +158,13 @@ export function createFarmSession({ workFixture = false, fullStamina = false, pe
           cycles: tile?.harvestsLeft ?? 0, matureAt: tile?.matureAt ?? null,
         };
       }),
+      ...(region === 'garden' ? {
+        crops: save.tiles.filter(tile => tile.zoneType === 'LAND').flatMap((tile, index) =>
+          tile.itemId === 'CROP_03' || tile.itemId === 'CROP_05' ? [{
+            id: tile.id, number: index + 1, species: tile.itemId, stocked: true,
+            mature: isMature(tile, now), matureAt: tile.matureAt,
+          }] : []),
+      } : {}),
       ...(region === 'pond' ? { mud: save.pondMudCounter, mudCap: MAX_POND_MUD } : {}),
     };
   }

@@ -4,7 +4,7 @@ Webgame / PWA → Mobile App thể loại **Cozy Vietnamese Pixel Art Farm Tycoo
 (Phaser 3 + React 19 + Zustand + Supabase).
 
 - **Tài liệu thiết kế:** `docs/00_TONG_QUAN.md` → `docs/08_QUYET_DINH.md` (bắt đầu từ `00`: tầm nhìn, tham chiếu Green Farm 3 + Harvest Moon, bản đồ tài liệu). Lộ trình: `docs/07_LO_TRINH.md`. Hiện trạng code: `docs/04_KY_THUAT.md` KY-90. Bộ cũ `00 → 17`: `docs_archive_merged/v1-2026-11-10/`.
-- **Dữ liệu thực thể:** `data/catalog.csv` ↔ `src/data/masterData.ts`.
+- **Dữ liệu thực thể:** sửa [catalog](data/catalog.csv) và [công thức](data/recipes.csv), chạy `npm run data:gen` rồi `npm run data:check`. Xem [quy ước nhập liệu](docs/adr/ADR-003-mot-nguon-du-lieu.md) và [bảng tổng hợp](docs/generated/catalog.md).
 - Quy tắc cho AI agent: `AGENTS.md` (Claude Code nạp qua `CLAUDE.md`).
 - **Việc cần làm (PO + dev):** `VIEC_CAN_LAM.md`. Đánh giá dự án: `docs/REVIEW-2026-11-10.md`.
 - **Nhật ký / bàn giao:** `docs/WORKLOG.md`, `docs/COMPLETED.md`, `docs/SESSION-HANDOFF.md` (quy trình: `docs/WORKFLOW.md`).
@@ -45,7 +45,7 @@ npm run check:docs  # trần ký tự tài liệu, link, nhật ký, bản ghim 
    7. `supabase/migrations/0007_quest_objectives.sql` (mục tiêu nhiệm vụ đo được). Seed nhiệm vụ phải chạy **sau** file này.
    8. `supabase/migrations/0008_analytics.sql` (analytics phía server; xem bằng `npm run supabase -- report`).
    9. `supabase/seed/master_catalog_seed.sql` và `supabase/seed/quest_catalog_seed.sql`. Sinh lại 2 file này bằng
-      `npm run seed:catalog` mỗi khi sửa `src/data/masterData.ts` hoặc `src/data/quests.ts`.
+      `npm run seed:catalog` sau khi sửa CSV hoặc `src/data/quests.ts`. Seed công thức cần migration 0009 và seed catalog trước.
 
    Có thể chạy tự động qua Management API: đặt biến `SUPABASE_ACCESS_TOKEN` (Personal Access Token, **không commit**) rồi chạy
    ```bash

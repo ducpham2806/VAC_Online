@@ -115,11 +115,14 @@ func _layout() -> void:
 		board_button.position.x = (screen.x - board_button.size.x) * 0.5
 	queue_redraw()
 
+func _display_rows() -> Array:
+	return current.get("board", []) if board_open else []
+
 func _update_controls() -> void:
 	super._update_controls()
 	if farm_return_button != null:
 		farm_return_button.disabled = busy
-	var rows: Array = current.get("board", []) if board_open else []
+	var rows := _display_rows()
 	art.show_board(rows)
 	for slot in states.size():
 		states[slot].visible = not rows.is_empty()
@@ -141,12 +144,16 @@ func _draw() -> void:
 	if not board_open or current.is_empty():
 		return
 	var font := ThemeDB.fallback_font
+	var rows := _display_rows()
 	for slot in states.size():
+		if rows[slot].get("unused", false):
+			continue
 		var card := _card_position(slot)
 		draw_style_box(card_style, Rect2(card, Vector2(card_width, CARD_HEIGHT)))
 		var marker := art.project_slot(slot, marker_offset)
-		draw_style_box(marker_style, Rect2(marker - Vector2(22, 11), Vector2(44, 24)))
-		draw_string(font, marker + Vector2(-13, 7), "Ô %d" % (slot + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, CREAM)
+		var number := int(rows[slot].get("number", slot + 1))
+		draw_style_box(marker_style, Rect2(marker - Vector2(26, 11), Vector2(52, 24)))
+		draw_string(font, marker + Vector2(-26, 7), "Ô %d" % number, HORIZONTAL_ALIGNMENT_CENTER, 52, 15, CREAM)
 		if frame(slot) < 0:
 			continue
 		var center := cue_center(slot)
