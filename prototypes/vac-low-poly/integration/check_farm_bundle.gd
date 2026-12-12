@@ -13,6 +13,8 @@ func _open_work(host: Node) -> bool:
 	_check(opened, "Opens farm work from the map")
 	if opened:
 		await _wait_work(host.work_view)
+		opened = host.work_view.snapshot.has("fields")
+		_check(opened, "Work board loaded farm fields")
 	return opened
 
 func _select(view: CanvasLayer, id: String, prefix := false) -> bool:
@@ -62,15 +64,16 @@ func _stock(view: CanvasLayer, id: String) -> int:
 	return 0
 
 func _cook_inputs(view: CanvasLayer) -> void:
+	var pending := ["P7_7", "P8_7", "P5_8", "P6_8"]
 	for index in 18:
-		if _stock(view, "CROP_04") > 0 and _stock(view, "CROP_05") >= 2:
+		for tile in pending.duplicate():
+			if _select(view, "harvest:" + tile) and await _perform(view):
+				pending.erase(tile)
+		if pending.is_empty():
 			return
-		for tile in ["P7_7", "P8_7"]:
-			if _select(view, "harvest:" + tile):
-				await _perform(view)
 		if _select(view, "clock"):
 			await _perform(view)
-	_check(false, "Cannot collect vegetables before advancing through the available work")
+	_check(false, "Cannot collect all four crops")
 
 func _run() -> void:
 	var host = INTEGRATION.instantiate()
@@ -109,6 +112,8 @@ func _run() -> void:
 	await _job(view, "plant:P6_7:CROP_01")
 	await _job(view, "plant:P7_7:CROP_04")
 	await _job(view, "plant:P8_7:CROP_05")
+	await _job(view, "plant:P5_8:CROP_02")
+	await _job(view, "plant:P6_8:CROP_03")
 	await _job(view, "water-all")
 	var gold := int(view.snapshot.gold)
 	await _job(view, "sell:CROP_01")
@@ -161,6 +166,20 @@ func _run() -> void:
 	var claimed: Array = view.snapshot.claimed
 	_check(claimed.any(func(number: Variant) -> bool: return int(number) == 1) and not _select(view, "chapter:1"),
 		"Chapter 1 is claimed once")
+	_press(view.close)
+	await process_frame
+	if not await _open_inventory(host):
+		_finish(key, "FARM_BUNDLE")
+		return
+	var stock: Dictionary = host.inventory_view.snapshot
+	for crop in ["greens", "corn", "onion", "mustard"]:
+		_check(stock[crop] > 0 and host.inventory_view.values[crop].text == str(stock[crop]), "Harvest displayed for " + crop)
+	await _capture(key + "-kho-rau.png")
+	await _close_inventory(host)
+	if not await _open_work(host):
+		_finish(key, "FARM_BUNDLE")
+		return
+	view = host.work_view
 	await _job(view, "soup")
 	_press(view.close)
 	await process_frame
@@ -188,5 +207,8 @@ func _run() -> void:
 		_finish(key, "FARM_BUNDLE")
 		return
 	_check(host.inventory_view.snapshot.soup == 1 and host.inventory_view.values.soup.text == "1", "Inventory displays the soup")
+	for crop in ["greens", "corn", "onion", "mustard", "fish"]:
+		var cost := int({"onion": 1, "mustard": 2, "fish": 1}.get(crop, 0))
+		_check(host.inventory_view.values[crop].text == str(stock[crop] - cost), "Soup balance for " + crop)
 	await _capture(key + "-viec-kho-canh.png")
 	_finish(key, "FARM_BUNDLE")

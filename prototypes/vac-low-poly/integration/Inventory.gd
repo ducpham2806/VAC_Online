@@ -4,10 +4,15 @@ signal dismissed
 
 const INK := Color("#513321")
 const PAPER := Color("#fff0d1")
-const GOODS := {"rice": "Lúa", "fish": "Cá Rô Đồng", "eggs": "Trứng Gà Ri", "cookedRice": "Cơm Trắng", "soup": "Canh Cải Cá Rô", "wallet": "Vàng"}
+const GOODS := {
+	"rice": "Lúa", "fish": "Cá Rô Đồng",
+	"greens": "Rau Muống", "eggs": "Trứng Gà Ri",
+	"corn": "Ngô Nếp", "cookedRice": "Cơm Trắng",
+	"onion": "Hành Lá", "soup": "Canh Cải Cá Rô",
+	"mustard": "Cải Xanh", "wallet": "Vàng",
+}
 var request: Node
 var values: Dictionary[String, Label] = {}
-var soup_row: HBoxContainer
 var close_button: Button
 var eat_button: Button
 var stamina_label: Label
@@ -28,24 +33,34 @@ func _ready() -> void:
 	blocker.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size.x = 384.0
+	panel.custom_minimum_size.x = 536.0
 	panel.add_theme_stylebox_override("panel", _fill(PAPER, 16, 18))
 	center.add_child(panel)
 	var sheet := VBoxContainer.new()
 	sheet.add_theme_constant_override("separation", 5)
 	panel.add_child(sheet)
-	sheet.add_child(_label("Kho nông trại", 23))
+	var header := HBoxContainer.new()
+	sheet.add_child(header)
+	var title := _label("Kho nông trại", 23)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(title)
 	stamina_label = _label("Thể lực: —", 16)
-	sheet.add_child(stamina_label)
+	header.add_child(stamina_label)
+	sheet.add_child(HSeparator.new())
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 32)
+	grid.add_theme_constant_override("v_separation", 6)
+	sheet.add_child(grid)
 	for key in GOODS:
 		var row := HBoxContainer.new()
-		sheet.add_child(row)
-		if key == "soup":
-			soup_row = row
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(row)
 		var name_label := _label(GOODS[key], 17)
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(name_label)
 		values[key] = _label("—", 18)
+		values[key].add_theme_color_override("font_color", Color("#326140"))
 		row.add_child(values[key])
 	status = _label("", 14)
 	status.custom_minimum_size.y = 22
@@ -151,7 +166,6 @@ func _receive(result: int, http_status: int, _headers: PackedStringArray, body: 
 func _update_controls() -> void:
 	eat_button.disabled = busy or int(snapshot.get("cookedRice", 0)) < 1
 	close_button.disabled = eating
-	soup_row.visible = int(snapshot.get("soup", 0)) > 0
 	for key in GOODS:
 		values[key].text = str(snapshot.get(key, "—"))
 	stamina_label.text = "Thể lực: —" if snapshot.is_empty() else "Thể lực: %d/%d" % [snapshot.stamina, snapshot.maxStamina]

@@ -119,4 +119,18 @@ it.each(board)('Bảng Việc · %s giữ đúng tồn kho qua hai lần mở l�
   session = createFarmSession({...options, persisted: snapshot(session)});
   expect(run(collect)).toMatchObject({ok: false});
   expect(snapshot(session).save.inventory[id]).toBe(stock);
+  const field: Record<string, string> = {
+    CROP_01: 'rice', CROP_02: 'greens', CROP_03: 'corn', CROP_04: 'onion',
+    CROP_05: 'mustard', ANI_01: 'eggs', AQUA_01: 'fish',
+  };
+  expect(session.dispatch('GET', '/inventory', '').payload).toMatchObject({[field[id]]: stock});
+});
+
+it('Kho và HTX cùng đọc tồn rau củ từ bản lưu', () => {
+  const persisted = snapshot(createFarmSession());
+  Object.assign(persisted.save.inventory, {CROP_02: 7, CROP_03: 3, CROP_04: 2, CROP_05: 9});
+  const session = createFarmSession({persisted});
+  const counts = {greens: 7, corn: 3, onion: 2, mustard: 9};
+  expect(session.dispatch('GET', '/inventory', '').payload).toMatchObject(counts);
+  expect(session.dispatch('GET', '/htx/board', '').payload).toMatchObject(counts);
 });
