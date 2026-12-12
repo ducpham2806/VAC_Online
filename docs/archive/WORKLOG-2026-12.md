@@ -11,3 +11,8 @@
 ## 03/12/2026 · AR-60 · Gộp sáu mẫu 3D đã duyệt · mooncat/vac-reviewed-batch-20261203-2126
 - Theo yêu cầu PO, gộp #31 Cỏ bờ ao lay gió, #32 Khóm tre, #33 Bụi hoa, #34 Cải Xanh, #36 Ngô Nếp và Mẹt Tre từ `84e8662`. Giữ nguyên GLB, nguồn Blender và phiếu QA.
 - Chỉ thêm asset rời và bằng chứng. Không sửa cảnh Godot, luật chơi hay cơ sở dữ liệu. [Nhật ký sáu nguồn](archive/WORKLOG-2026-12-03-P2-SIX-ASSET-BATCH.md).
+
+## 12/12/2026 · Lập kế hoạch từ main · codex/vac-plan-20261212
+- Đối chiếu `3f9ca32` với gói Preview, script xuất Web, kiểm trình duyệt, phiếu QA và cổng P1-12. Bài kiểm quà bị ghét trên nhánh local trùng nội dung trên main.
+- [Kế hoạch E1–E3](../VIEC_CAN_LAM.md#e1-kiểm-bản-web-p2-hiện-tại--done) ưu tiên kiểm thao tác Web và Kho sau khi tải lại. Đối chiếu D1 riêng khi có mã thật. Bản Windows dùng CRLF làm lệch kiểm tra bản ghim, kiểm lại trên bản LF từ Git.
+- Chỉ lập kế hoạch. Chưa chạy game, thu số liệu, đổi luật, áp DB hay triển khai. Điểm tiếp tục là E1. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).

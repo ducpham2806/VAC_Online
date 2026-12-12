@@ -76,11 +76,12 @@ Danh sách việc duy nhất. Xong thì `[x]` + gạch + ghi ngày, không xóa 
 
 - [ ] **P1-12** — Bắt đầu ngay khi có mã và phản hồi nhóm thật. Dùng [phiếu đối chiếu](docs/GODOT-ONLINE.md#xuất-theo-mã-và-chốt-báo-cáo), loại QA và xử lý mã trùng, thiếu. Ghi số bắt đầu, số ghép được, số hết ngày D1 theo giờ Việt Nam, khoảng D1 cả nhóm và bước rớt trong hướng dẫn. Nếu khoảng còn cắt ngưỡng LT-02, giữ trạng thái chờ. Nếu dưới ngưỡng, ưu tiên sửa điểm kẹt P1 và đo lại. Không đưa mã hay log vào Git.
 - [x] ~~Sửa lỗi hiển thị bảng Việc, kiểm lại và đưa P2 lên Preview riêng~~ (12/12, `b20deb9`).
-- [ ] **Thiết bị P2** — [Thử Preview trên Safari iPhone và Chrome Android](docs/qa/P2-WEB-E2-2026-12-12.md). Ghi kết quả từng máy. Chặn tích hợp nếu còn lỗi mất vật phẩm hoặc không thể thao tác.
+- [ ] **Thiết bị P2** — [Thử Preview E3 trên Safari iPhone và Chrome Android](docs/qa/P2-BEP-CUI-3D-2026-12-12.md). Ghi kết quả từng máy. Chặn tích hợp nếu còn lỗi mất vật phẩm hoặc không thể thao tác.
 
-### E3. Bếp Củi và dữ liệu Đợt 1 · BACKLOG
+### E3. Bếp Củi và dữ liệu Đợt 1 · IN PROGRESS
 
-- [ ] **AR-60** — Sau E1, thử mái, sàn và mẹt trong [cảnh duyệt Bếp](docs/qa/P2-KITCHEN-ASSET-REVIEW.md). So ảnh trước và sau ở cả hai cỡ, kiểm chân cột, hũ bị bàn che, cửa lò và tầm nhìn Nồi Đất. Chỉ nối vào [Bếp chơi được](prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/KitchenArt.gd) sau khi duyệt bố cục và có mốc thiết bị. Chạy lại E1 và kiểm thiết bị sau tích hợp.
+- [x] ~~**AR-60** — Tích hợp [Bếp Củi 3D](docs/qa/P2-BEP-CUI-3D-2026-12-12.md) trên bản đồ và trong phòng, so ảnh trước và sau ở hai cỡ, kiểm chân cột, hũ, cửa lò, Nồi Đất, Mẹt Tre và hai món. Chạy lại E1.~~ (12/12, `9bf2a2f`, PO yêu cầu làm tiếp trước mốc thiết bị).
+- [ ] **Nghiệm thu Bếp** — Duyệt bố cục và thử cả hai món trên điện thoại theo E2 trước khi chốt.
 - [ ] **ADR-003** — Lập bảng chênh lệch theo ID và trường giữa CSV, `GAME_CATALOG` và seed SQL, tách ID thiếu khỏi giá lệch. Giữ nguồn đang chạy theo KY-20. Trình PO duyệt bảng trước khi chuyển nguồn theo [quyết định dữ liệu](docs/adr/ADR-003-mot-nguon-du-lieu.md).
 - [ ] **Trước khi mở rộng beta** — Đối chiếu từng loài Đợt 1 và Chương 2 với engine, giao diện và bài kiểm. Làm rõ với PO mốc lễ hội giữa LT-02 và LT-05. Chỉ mở nội dung sau khi qua cổng P1 và chốt phạm vi. Giữ các luật còn chờ ở [bàn giao](docs/SESSION-HANDOFF.md).
 

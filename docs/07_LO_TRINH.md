@@ -1,7 +1,7 @@
 # 07 · Lộ trình
 
-**Sở hữu:** các pha phát triển, cổng kiểm chứng, nội dung mỗi pha, thẻ việc đang chạy. **Không chứa:** luật chơi (`01`), con số (`03`), lý do chiến lược dài (`docs/REVIEW-2026-11-10.md`).
-Trạng thái: PO duyệt lộ trình này (QD-18, QD-20). Đang chạy P1 (LT-12). Việc tài liệu (LT-11) đã được PO cho làm trước (QD-17).
+Các pha, nội dung, cổng kiểm chứng và thẻ việc. Xem luật ở `01`, số liệu ở `03`, chiến lược ở `docs/REVIEW-2026-11-10.md`.
+PO duyệt lộ trình (QD-18, QD-20) và cho làm LT-11 trước (QD-17). Đang chạy P1 (LT-12).
 
 ### LT-01 · Nguyên tắc
 1. Mỗi pha kết thúc bằng cổng đo được trên người chơi thật. Chưa qua cổng thì không mở nội dung mới.
@@ -17,6 +17,8 @@ Trạng thái: PO duyệt lộ trình này (QD-18, QD-20). Đang chạy P1 (LT-1
 | **P3 Soft launch PWA** | 2–3 tuần | Hiệu năng di động, tài khoản an toàn, kiểm pháp lý (QD-32) | 2 tuần không lỗi lệch tiền |
 | **P4 Các Đợt nội dung** | 4–6 tuần/Đợt | LT-05 | Mỗi Đợt: kiểm cân bằng trên số liệu thật, D7 không giảm |
 | **Sau 1.0** | — | Miền thứ 2 và 3; Sảnh Chung (GP-80); app Capacitor | Cộng đồng đủ đông |
+
+- [x] ~~[P2 · Bếp 3D](qa/P2-BEP-CUI-3D-2026-12-12.md)~~ · Chờ máy thật.
 
 ### LT-03 · Vertical slice (P1)
 - **Miền:** Bắc Bộ (QD-15, QD-21).

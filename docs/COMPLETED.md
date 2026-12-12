@@ -2,6 +2,12 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 12/12/2026 · E3 · Bếp Củi 3D
+- `9bf2a2f` dùng chung mô hình ở bản đồ và trong phòng.
+- Hơi và nắp nồi có chế độ giảm chuyển động.
+- Mẹt hiện đúng cơm hoặc canh. Nhận xong, tải lại Kho khớp.
+- [Bằng chứng và Preview](qa/P2-BEP-CUI-3D-2026-12-12.md). Chờ máy thật và duyệt bố cục.
+
 ## 12/12/2026 · E2 · Bảng Việc và Preview P2
 - `b20deb9` sửa chữ chi phí và thông báo trên Web.
 - 33/33 kiểm xác nhận mỗi cỡ. Hồi quy đạt sau chạy lại.
@@ -15,12 +21,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Kho sau tải lại khớp hai lượt thử mỗi cỡ.
 - Godot có đồ họa đạt 26/26 lượt.
 - Lỗi biểu tượng sửa Bếp trên Web còn mở. Chưa deploy. Chờ E2.
-
-## 12/12/2026 · Kế hoạch từ main `3f9ca32`
-- Đã đối chiếu QD-42 đến QD-44 với mã xuất Web và phiếu QA.
-- [Việc tiếp theo](../VIEC_CAN_LAM.md#e1-kiểm-bản-web-p2-hiện-tại--done) gồm kiểm thao tác và mở lại Kho.
-- Tách kết quả P1-12 khỏi bản thử P2.
-- Chưa thử thiết bị hay triển khai bản mới.
 
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.

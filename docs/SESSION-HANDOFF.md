@@ -1,12 +1,11 @@
 # Bàn giao · 12/12/2026 · P2 Đợt 1
 
 ## Tiếp theo
-- [E2 · Đã sửa biểu tượng và đưa P2 lên Preview](qa/P2-WEB-E2-2026-12-12.md) từ `b20deb9`. Chờ thử Safari iPhone và Chrome Android thật theo phiếu. Production P1 giữ nguyên.
-- Sáu mẫu 3D rời đã gom; [phiếu nghiệm thu](COMPLETED.md#03122026--sáu-mẫu-3d-p2). Chưa đặt vào cảnh hoặc thử thiết bị.
-- [Mái](qa/P2-KITCHEN-CLAY-ROOF.md) và [sàn Bếp](qa/P2-KITCHEN-EARTHEN-FLOOR.md) là GLB rời, chờ duyệt lắp vào cảnh.
+- [E3 · Bếp Củi 3D](qa/P2-BEP-CUI-3D-2026-12-12.md) từ `9bf2a2f`. Nối mái, sàn, khung, lò, bàn, hũ, mẹt, nắp nồi, hơi và bát canh vào P2. Đã kiểm trên máy tính. Chờ duyệt bố cục và thử Safari iPhone, Chrome Android trên Preview mới.
+- [E2](qa/P2-WEB-E2-2026-12-12.md) giữ phiếu thử chung. Năm mẫu còn lại trong [lô ngày 03/12](COMPLETED.md#03122026--sáu-mẫu-3d-p2) vẫn là mẫu rời. Việc dữ liệu tiếp theo là đối chiếu ADR-003.
 - [Bàn giao P2 ngày 03/12](qa/P2-REVIEWED-ADDENDUM-2026-12-03.md) gom thêm mẫu rời và công cụ QA. [Kiểm gói Web](../prototypes/vac-low-poly/README.md#xuất-web-cho-vercel-preview).
 - Theo quyết định PO ngày 30/11, dừng vòng hourly của VAC. [Bàn giao P2 và cách kiểm](archive/VAC-P2-BAN-GIAO-2026-11-30.md); [nhật ký từng lượt](archive/WORKLOG-2026-11-30-P2-BAN-GIAO.md). Các mẫu rời không được tuyến P1 import, không phải điều kiện phát hành.
-- [Cảnh Godot P2 tách rời](../prototypes/vac-p2-godot/README.md) và QA dispatcher cục bộ đã được gom để nối việc; [bàn giao đầy đủ các lượt](archive/SESSION-HANDOFF-2026-11-29-P2-LOOP.md). Mốc mới: dấu phiếu HTX, hoạt ảnh quà hàng xóm, hơi Bếp Củi; những hiệu ứng này chưa tích hợp vào tuyến chơi chính.
+- [Cảnh Godot P2 tách rời](../prototypes/vac-p2-godot/README.md) và QA dispatcher cục bộ đã được gom để nối việc; [bàn giao đầy đủ các lượt](archive/SESSION-HANDOFF-2026-11-29-P2-LOOP.md). Hơi Bếp Củi dùng lại atlas từ mẫu rời trong phòng Bếp P2.
 - Luồng giao phiếu HTX đã chạy qua nút thật trên nhánh `codex/p2-htx-local-flow-20261130`. [Cách chạy P2 cục bộ](../prototypes/vac-p2-godot/README.md#giao-phiếu-htx-trên-p2-cục-bộ). PO đã nghiệm thu và duyệt đưa vào main.
 - Tiếp tục LT-02/LT-05/LT-14, chọn một ca P2 có hợp đồng và bằng chứng. Chưa tự quyết lịch cho ăn, bùn khi thu Vịt Cỏ, vụ ra quả Đu Đủ, thêm nguồn đơn Rau Bắc hay ngày lễ. Xem phần bàn giao lịch sử để giữ đúng ranh giới quy tắc.
 - Xem [nhật ký](WORKLOG.md) và [việc đã hoàn tất](COMPLETED.md). Dùng dữ liệu giả, không lưu nhật ký người chơi hoặc thông tin truy cập trong Git.

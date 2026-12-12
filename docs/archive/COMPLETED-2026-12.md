@@ -31,3 +31,9 @@
 - Mở lại offline, đồng bộ hàng chờ qua Phaser, 317 test và build qua.
 - PO thử `d325444` trên iPhone/Android thật, đạt 5/5 mỗi máy. Safari và icon tách phiên.
 - URL chính P1 đã sang Godot. [Phiếu nghiệm thu](../qa/GODOT-PWA-STAGING-2026-11-19.md).
+
+## 12/12/2026 · Kế hoạch từ main `3f9ca32`
+- Đã đối chiếu QD-42 đến QD-44 với mã xuất Web và phiếu QA.
+- [Việc tiếp theo](../../VIEC_CAN_LAM.md#e1-kiểm-bản-web-p2-hiện-tại--done) gồm kiểm thao tác và mở lại Kho.
+- Tách kết quả P1-12 khỏi bản thử P2.
+- Chưa thử thiết bị hay triển khai bản mới.
