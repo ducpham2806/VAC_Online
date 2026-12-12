@@ -4,11 +4,11 @@ import { OBSTACLES, plotId, reclaimCost, RECLAIM_REGIONS, REPAIRS, STRUCTURE_IDS
 import { findItem, growMs, isMature, MAX_POND_MUD, MUD_ITEM_ID, withRegen } from '../../../../src/domain/farm';
 import { boardOf, makeOrder } from '../../../../src/domain/orders';
 import { SEASON_EPOCH_MS } from '../../../../src/domain/season';
-import { serverApply } from '../../../../src/engine/sliceServer';
+import { applyChapterTwoBatch, loadChapterTwoSave, serverApply } from '../../../../src/engine/sliceServer';
 import { newSliceSave, reconcileSliceSave } from '../../../../src/game/slice/sliceSave';
 import { performWork, SOUP_ID, workGroups, workIngredients, workState } from './farm-jobs';
 
-import { chapterTwo, runChapterTwo } from './chapter-two';
+import { chapterTwo } from './chapter-two';
 import type { StoryPath } from '../../../../src/domain/story';
 
 const start = SEASON_EPOCH_MS + 86_400_000;
@@ -176,8 +176,17 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
 
   let choice: StoryPath | null = null;
   const profile = chapter2Fixture ? 'chapter2' : undefined;
-  const storedSave = persisted && persisted.profile === profile && reconcileSliceSave(persisted.save);
-  if (persisted && storedSave && typeof persisted.now === 'number' &&
+  const matching = persisted && persisted.profile === profile;
+  const storedSave = matching && reconcileSliceSave(persisted.save);
+  // v1 stores the chapter choice beside the farm. Join it only on the trusted side.
+  const rawSave = persisted?.save;
+  const invalidSave = chapter2Fixture && matching && (
+    !Number.isSafeInteger(persisted.now) || Number(persisted.now) < now ||
+    !storedSave || storedSave.staminaUpdatedAt > Number(persisted.now) ||
+    !rawSave || typeof rawSave !== 'object' || 'chapter2Choice' in rawSave ||
+    !loadChapterTwoSave({ ...rawSave, chapter2Choice: persisted.chapter2Choice ?? undefined })
+  );
+  if (!invalidSave && persisted && storedSave && typeof persisted.now === 'number' &&
       Number.isFinite(persisted.now) && persisted.now >= now) {
     save = storedSave;
     now = persisted.now;
@@ -199,10 +208,12 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
 
   return {
     dispatch,
+    invalidSave: Boolean(invalidSave),
     serialize: () => JSON.stringify(chapter2Fixture ? { save, now, profile, chapter2Choice: choice } : { save, now }),
   };
 
   function dispatch(method: string, path: string, raw: string): FarmResponse {
+    if (invalidSave) return reply(409, { ok: false, message: 'Bản lưu Chương 2 không hợp lệ, đã dừng ghi.' });
     if (method === 'GET' && path === '/work') return reply(200, boardState());
     if (method === 'GET' && path === '/inventory') return reply(200, inventorySnapshot());
     if (method === 'GET' && path === '/htx/board') return reply(200, htxSnapshot());
@@ -261,10 +272,19 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
           !ingredients.every((item): item is string => typeof item === 'string' && workIngredients.includes(item))) {
         return reply(400, invalid);
       }
-      if (chapter2Fixture && (id === 'chapter:2' || id.startsWith('path:2:'))) {
-        const result = runChapterTwo(save, choice, id);
-        save = result.save;
-        choice = result.choice;
+      if (chapter2Fixture && (id === 'chapter:2' || id.startsWith('path:2:') || id === 'dredge' || id.startsWith('mud:'))) {
+        const action = id === 'chapter:2' ? { type: 'CLAIM_CHAPTER', chapterNo: 2 }
+          : id === 'dredge' ? { type: 'DREDGE' }
+          : id.startsWith('mud:') ? { type: 'APPLY_MUD', tileId: id.slice(4) }
+          : { type: 'CHOOSE_CHAPTER_TWO', path: id.slice(7) };
+        const out = applyChapterTwoBatch({ ...save, chapter2Choice: choice ?? undefined }, [action], now, () => 0);
+        if (!out) return reply(400, { ...boardState(), ok: false, message: invalid.message });
+        const result = out.results[0];
+        if (result.ok) {
+          const { chapter2Choice, ...next } = out.save;
+          save = next;
+          choice = chapter2Choice ?? null;
+        }
         return reply(200, { ...boardState(), ok: result.ok, message: result.message });
       }
       const job = workGroups(save, now, regions.garden.ids).flatMap(({ jobs }) => jobs).find((candidate) => candidate.id === id);

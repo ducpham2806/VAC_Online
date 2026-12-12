@@ -68,15 +68,37 @@ export function choosePath(save: FarmSave, path: string): FarmResult {
   };
 }
 
+/** Shared by the P2 board and the server. The opening path belongs to Chapter 1. */
+export function chapterTwoProgress(save: FarmSave) {
+  const chapter = chapterQuest(2);
+  if (!chapter?.objectives?.length) throw new Error('Thiếu mục tiêu Q_CH2');
+  const story = storyOf(save);
+  const goals = questProgress(chapter.objectives, save.counters);
+  const done = goals.filter(goal => goal.done).length;
+  const lock = !story.claimed.includes(1) || !story.path ? 'Cần nhận Chương 1'
+    : save.level < chapter.minLevel ? 'Cần đạt cấp ' + chapter.minLevel
+    : done < goals.length ? 'Chưa đủ mục tiêu' : '';
+  return { goals, done, lock, claimed: story.claimed.includes(2), minLevel: chapter.minLevel };
+}
+
+export function chooseChapterTwo(save: FarmSave, path: StoryPath): FarmResult {
+  const { claimed, lock } = chapterTwoProgress(save);
+  if (claimed || save.chapter2Choice) return fail('Đã chọn hướng Chương 2');
+  if (lock) return fail(lock);
+  if (path !== 'EMP' && path !== 'PRAG') return fail('Lựa chọn không hợp lệ');
+  return { ok: true, save: { ...save, chapter2Choice: path }, message: 'Đã chọn hướng Chương 2. Có thể nhận thưởng.' };
+}
+
 /** Nhận thưởng chương: đủ mục tiêu, chưa nhận. Thưởng = vàng/ngọc chương + XP + phần thưởng theo hướng đã chọn. */
-export function claimChapter(save: FarmSave, no: number): FarmResult {
+export function claimChapter(save: FarmSave, no: number, chapter2Trial = false): FarmResult {
   const q = chapterQuest(no);
-  if (!q || !SLICE_CHAPTERS.includes(no)) return fail('⚠️ Chương này chưa mở ở bản thử!');
+  if (!q || !(no === 2 ? chapter2Trial : SLICE_CHAPTERS.includes(no))) return fail('⚠️ Chương này chưa mở ở bản thử!');
   const story = storyOf(save);
   if (story.claimed.includes(no)) return fail('⚠️ Đã nhận thưởng chương này rồi!');
-  const missing = chapterGoals(save, no).find((g) => !g.done);
-  if (missing || !story.path) return fail(`📜 Chưa xong: ${missing?.label ?? 'chọn hướng'}`);
-  const branch = QUEST_BRANCH_REWARDS[story.path];
+  const reason = no === 2 ? chapterTwoProgress(save).lock : chapterGoals(save, no).find(g => !g.done)?.label;
+  const path = no === 2 ? save.chapter2Choice : story.path;
+  if (reason || (path !== 'EMP' && path !== 'PRAG')) return fail(`📜 Chưa xong: ${reason || 'chọn hướng'}`);
+  const branch = QUEST_BRANCH_REWARDS[path];
   const progress = applyXp(save.level, save.xp, QUEST_XP_REWARD);
   const gold = q.rewardGold + branch.gold;
   return {
@@ -90,6 +112,8 @@ export function claimChapter(save: FarmSave, no: number): FarmResult {
       fengShuiScore: save.fengShuiScore + branch.fengShui,
       story: { ...story, claimed: [...story.claimed, no], neighbor: story.neighbor + branch.neighbor },
     },
-    message: `📜 Xong Chương ${no}: +${gold} 🪙, +${q.rewardGems} 💎, +${QUEST_XP_REWARD} XP, +${branch.fengShui} Phong Thủy`,
+    message: no === 2
+      ? `Chương 2 · +${gold} vàng · +${q.rewardGems} ngọc · +${QUEST_XP_REWARD} XP · +${branch.fengShui} Phong Thủy · +${branch.neighbor} Nghĩa Xóm`
+      : `📜 Xong Chương ${no}: +${gold} 🪙, +${q.rewardGems} 💎, +${QUEST_XP_REWARD} XP, +${branch.fengShui} Phong Thủy`,
   };
 }
