@@ -84,7 +84,9 @@ Danh sách việc duy nhất. Xong thì `[x]` + gạch + ghi ngày, không xóa 
 - [ ] **Nghiệm thu Bếp** — Duyệt bố cục và thử cả hai món trên điện thoại theo E2 trước khi chốt.
 - [x] ~~**ADR-003** — Lập [bảng đối chiếu theo ID và trường](docs/qa/ADR-003-DOI-CHIEU-2026-12-12.md) giữa CSV, `GAME_CATALOG` và hai seed SQL. Tách ID thiếu, giá và XP, trần giá, chữ và năng lượng.~~ (12/12)
 - [x] ~~**ADR-003** — PO duyệt. Chuyển catalog và công thức sang CSV, giữ số trong code và hai trần Homestay theo mặc định SQL. Sinh TS, SQL và [bảng tổng hợp](docs/generated/catalog.md), kiểm tự động trong CI.~~ (12/12, QD-45)
-- [ ] **Trước khi mở rộng beta** — Đối chiếu từng loài Đợt 1 và Chương 2 với engine, giao diện và bài kiểm. Làm rõ với PO mốc lễ hội giữa LT-02 và LT-05. Chỉ mở nội dung sau khi qua cổng P1 và chốt phạm vi. Giữ các luật còn chờ ở [bàn giao](docs/SESSION-HANDOFF.md).
+- [x] ~~[Đối chiếu 23 loài Đợt 1 và Chương 2](docs/qa/P2-DOT-1-CHUONG-2-2026-12-12.md) với engine, bảng Việc, Kho, mô hình và bài kiểm.~~ (12/12)
+- [ ] **Kho P2** — Hiện tồn Rau Muống, Ngô, Hành và Cải sau khi thu, nấu và mở lại. Kiểm ở cả hai cỡ.
+- [ ] **Trước khi mở rộng beta** — Chốt mốc Lễ Cơm Mới giữa LT-02, LT-05 và TG-50 với PO. Chỉ mở nội dung sau khi qua cổng P1 và chốt phạm vi. Giữ các luật còn chờ ở [bàn giao](docs/SESSION-HANDOFF.md).
 
 ## F. Nhật ký
 Nhật ký chính: [docs/WORKLOG.md](docs/WORKLOG.md) (≤ 3 mục). Việc đã xong: [docs/COMPLETED.md](docs/COMPLETED.md).

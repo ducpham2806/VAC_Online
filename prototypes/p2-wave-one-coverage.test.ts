@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest';
+import { GAME_CATALOG } from '../src/data/masterData';
+import { CROP_SEASONS } from '../src/data/seasons';
+import { SEASON_EPOCH_MS, SEASON_ORDER, seasonAt } from '../src/domain/season';
+import { chapterQuest } from '../src/domain/story';
+import { questProgress } from '../src/domain/quests';
+import type { FarmSave } from '../src/domain/farm';
+import { applyActions } from '../src/engine/applyActions';
+import { serverApply } from '../src/engine/sliceServer';
+import { createFarmSession } from './vac-p2-godot/Godot-Thu-Trung-Hai-O/qa/farm-session';
+import { workGroups } from './vac-p2-godot/Godot-Thu-Trung-Hai-O/qa/farm-jobs';
+
+const wave = GAME_CATALOG.filter(i => i.unlockWave === 1 && /^(CROP|ANI|AQUA)_/.test(i.id));
+// Preview coverage at ADR-003. Change this expectation only when the release scope changes.
+const board = ['CROP_01', 'CROP_02', 'CROP_03', 'CROP_04', 'CROP_05', 'ANI_01', 'AQUA_01'];
+const rng = () => 0.5;
+type Session = ReturnType<typeof createFarmSession>;
+const snapshot = (s: Session): {save: FarmSave; now: number} => JSON.parse(s.serialize());
+
+describe('LT-05 · Đợt 1 trong engine chung, server bản thử và bảng Việc', () => {
+  it('23 loài, 21 phù hợp miền Bắc', () => {
+    expect(wave).toHaveLength(23);
+    expect(wave.filter(i => ['NORTH', 'ALL'].includes(i.region))).toHaveLength(21);
+  });
+
+  it.each(wave)('$id · gieo/thả, thu lứa đầu, giới hạn bản thử', item => {
+    const {save} = snapshot(createFarmSession({fullStamina: true}));
+    save.level = 8;
+    save.gold = 10000;
+    // Use a vacant slot in the right zone. The general engine does not assign species to slots.
+    const tileId = item.id === 'ANI_03' ? 'P24_6' : item.id.startsWith('ANI_') ? 'P20_14'
+      : item.id.startsWith('AQUA_') ? 'P27_8' : 'P7_7';
+    const plant = {type: 'PLANT' as const, tileId, itemId: item.id};
+    const times = [SEASON_EPOCH_MS];
+    for (let i = 1; i < SEASON_ORDER.length; i++) times.push(seasonAt(times[i - 1]).nextSeasonAt);
+    const now = times.find(t => CROP_SEASONS[item.id]?.includes(seasonAt(t).season) ?? true);
+    if (now === undefined) throw new Error(item.id + ' thiếu mùa gieo');
+    const ctx = {gameStage: 1, now, rng};
+    if (item.region === 'CENTRAL' || item.region === 'SOUTH') {
+      expect(applyActions(save, [plant], ctx).results[0].ok).toBe(false);
+    }
+    const region = item.region === 'ALL' ? 'NORTH' : item.region;
+    const planted = applyActions({...save, region}, [plant], ctx);
+    expect(planted.results[0].ok).toBe(true);
+    expect(planted.save.gold).toBe(save.gold - item.buyCostGold);
+    const mature = planted.save.tiles.find(t => t.id === tileId)?.matureAt;
+    if (!mature || mature <= now) throw new Error(item.id);
+    const harvest = {type: 'HARVEST' as const, tileId};
+    const result = applyActions(planted.save, [harvest], {...ctx, now: mature});
+    expect(result.results[0].ok).toBe(true);
+    expect(result.save.inventory[item.id]).toBeGreaterThan(save.inventory[item.id] ?? 0);
+    expect(applyActions(result.save, [harvest], {...ctx, now: mature}).results[0].ok).toBe(false);
+
+    const allowed = board.includes(item.id) || item.id === 'ANI_03';
+    const preview = serverApply(save, [plant], now, rng);
+    expect(preview.results[0].ok).toBe(allowed);
+    if (allowed) {
+      const at = preview.save.tiles.find(t => t.id === tileId)!.matureAt!;
+      const picked = serverApply(preview.save, [harvest], at, rng);
+      expect(picked.results[0].ok).toBe(true);
+      expect(picked.save.inventory[item.id]).toBeGreaterThan(0);
+    } else {
+      expect(preview.results[0].message).toContain('chưa có trong bản thử');
+    }
+    for (const time of times) {
+      const season = seasonAt(time).season;
+      const jobs = workGroups(save, time, ['P5_7', 'P6_7']).flatMap(g => g.jobs);
+      const listed = jobs.some(({action}) => action.type === 'PLANT' && action.itemId === item.id);
+      const inSeason = CROP_SEASONS[item.id]?.includes(season) ?? true;
+      expect(listed, season).toBe(board.includes(item.id) && inSeason);
+    }
+  });
+});
+
+it('TG-30 · hoàn thành hai mục tiêu bằng Việc, tải lại vẫn khóa nhận Chương 2', () => {
+  const options = {workFixture: true, fullStamina: true};
+  let session = createFarmSession(options);
+  const run = (id: string) => session.dispatch('POST', '/work/run', JSON.stringify({id, confirmed: true})).payload;
+  const goals = chapterQuest(2)!.objectives!;
+  const progress = () => questProgress(goals, snapshot(session).save.counters).map(g => g.done);
+  for (const id of ['repair:HOUSE', 'path:EMP', 'water:P6_7', 'harvest:P5_7', 'chapter:1', 'plant:P7_7:CROP_01']) {
+    expect(run(id), id).toMatchObject({ok: true});
+  }
+  expect(progress()).toEqual([false, false]);
+  expect(run('dredge')).toMatchObject({ok: true});
+  expect(progress()).toEqual([true, false]);
+  expect(run('mud:P7_7')).toMatchObject({ok: true});
+  const saved = session.serialize();
+  session = createFarmSession({...options, persisted: snapshot(session)});
+  expect(progress()).toEqual([true, true]);
+  expect(run('chapter:2')).toMatchObject({ok: false, claimed: [1]});
+  expect(session.serialize()).toBe(saved);
+});
+
+it.each(board)('Bảng Việc · %s giữ đúng tồn kho qua hai lần mở lại', id => {
+  const options = {workFixture: true, fullStamina: true};
+  let session = createFarmSession(options);
+  const run = (job: string) => session.dispatch('POST', '/work/run', JSON.stringify({id: job, confirmed: true})).payload;
+  const tileId = id === 'ANI_01' ? 'P20_13' : id === 'AQUA_01' ? 'P27_8' : 'P7_7';
+  if (id === 'ANI_01') expect(run('repair:COOP')).toMatchObject({ok: true});
+  const job = 'plant:' + tileId + (id.startsWith('CROP_') ? ':' + id : '');
+  expect(run(job)).toMatchObject({ok: true});
+  const planted = snapshot(session);
+  const tile = planted.save.tiles.find(t => t.id === tileId);
+  expect(tile?.itemId).toBe(id);
+  if (!tile?.matureAt) throw new Error(id);
+  session = createFarmSession({...options, persisted: planted});
+  const collect = 'harvest:' + tileId;
+  expect(run(collect)).toMatchObject({ok: false});
+  // Each clock job advances to the earliest future tile, machine or order deadline.
+  while (snapshot(session).now < tile.matureAt) {
+    const before = snapshot(session).now;
+    expect(run('clock')).toMatchObject({ok: true});
+    expect(snapshot(session).now).toBeGreaterThan(before);
+  }
+  expect(run(collect)).toMatchObject({ok: true});
+  const stock = snapshot(session).save.inventory[id];
+  expect(stock).toBeGreaterThan(planted.save.inventory[id] ?? 0);
+  session = createFarmSession({...options, persisted: snapshot(session)});
+  expect(run(collect)).toMatchObject({ok: false});
+  expect(snapshot(session).save.inventory[id]).toBe(stock);
+});

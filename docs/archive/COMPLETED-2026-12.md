@@ -51,3 +51,9 @@
 - [Phiếu và bản dựng](../qa/P2-WEB-E2-2026-12-12.md) đã đối chiếu với Vercel.
 - Production P1 giữ nguyên.
 - Chờ thử trên hai điện thoại thật.
+
+## 12/12/2026 · ADR-003 · Đối chiếu catalog
+- [Bảng duyệt](../qa/ADR-003-DOI-CHIEU-2026-12-12.md) tách 20 ID thiếu và 43 ô giá hoặc XP.
+- Phân loại riêng 34 trần giá, văn bản và năng lượng.
+- Hai seed khớp code. Đạt 7 bài kiểm đối chiếu.
+- Chưa đổi nguồn. Chờ PO duyệt.
