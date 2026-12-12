@@ -44,6 +44,9 @@ func _case(board: CanvasLayer, id: String, other: String, gold: int, stamina: in
 	if not _check(_select(board, id), "Offers " + id):
 		return
 	_check(board.detail.visible and "Chi phí" in board.detail.text, "Cost visible before press: " + id)
+	if id.begins_with("repair:"):
+		_check(("%d vàng" % gold) in board.detail.text and ("%d Đá" % stone) in board.detail.text,
+			"Repair preview shows the gold and stone units as text")
 	var before: Dictionary = board.snapshot.duplicate(true)
 	if not _preview(board, id, before):
 		await _idle(board)
@@ -68,7 +71,12 @@ func _run() -> void:
 	var board := BOARD.instantiate() as CanvasLayer
 	root.add_child(board)
 	if _check(await _idle(board), "Reads the real estate fixture from loopback"):
+		if _check(_select(board, "repair:KITCHEN"), "Offers kitchen repair"):
+			_check("vàng" in board.detail.text and "Gỗ" in board.detail.text and "Đá" in board.detail.text
+				and "🪙" not in board.detail.text and "🪵" not in board.detail.text and "🪨" not in board.detail.text,
+				"Kitchen costs keep all three units without emoji")
 		await _case(board, "repair:WELL", "reclaim:0", 300, 0, 4, 0, 0)
+		_check(board.feedback.text.begins_with("Đã sửa Giếng"), "Repair result has no leading hammer")
 		await _case(board, "reclaim:0", "repair:HOUSE", 500, 5, 0, 8, 1)
 	board.queue_free()
 	print("WORK_CONFIRMATION_SIGNAL %d/%d" % [checks - failures, checks])

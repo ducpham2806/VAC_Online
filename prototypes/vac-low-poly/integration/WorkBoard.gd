@@ -4,6 +4,8 @@ signal dismissed
 
 const PAPER := Color("#fff0d1")
 const INK := Color("#513321")
+# Font Web thiếu emoji trong thông báo dùng chung với Phaser.
+var result_icons := RegEx.create_from_string("[\\x{1F000}-\\x{1FAFF}\\x{2600}-\\x{27BF}\\x{FE0F}]")
 var request: Node
 var summary: Label
 var feedback: Label
@@ -19,6 +21,12 @@ var pending_confirm := ""
 var snapshot: Dictionary = {}
 var last_ok := false
 var busy := false
+
+func _plain(text: String) -> String:
+	# Giữ đơn vị khi biểu tượng đứng một mình. Tên vật liệu đã có trong chi phí.
+	var message := text.replace("🪙", "vàng").replace("⚡", "thể lực").replace("💎", "ngọc")
+	message = message.replace("🪵 Gỗ", "Gỗ").replace("🪨 Đá", "Đá").replace("🪵", "gỗ").replace("🪨", "đá")
+	return result_icons.sub(message, "", true).replace("  ", " ").strip_edges()
 
 func _ready() -> void:
 	var shade := ColorRect.new()
@@ -141,7 +149,7 @@ func _receive(result: int, code: int, _headers: PackedStringArray, content: Pack
 		_build_mix_slots(int(snapshot.potMax))
 	busy = false
 	last_ok = snapshot.get("ok", false)
-	feedback.text = snapshot.get("message", "")
+	feedback.text = _plain(snapshot.get("message", ""))
 	feedback.visible = not feedback.text.is_empty()
 	summary.text = "%d ô ruộng · %d vàng · %d thể lực · Gỗ %d · Đá %d · Bùn %d" % [
 		snapshot.fields, snapshot.gold, snapshot.stamina, snapshot.wood, snapshot.stone, snapshot.mud,
@@ -173,7 +181,7 @@ func _show_job() -> void:
 	var job := selected_job()
 	pending_confirm = ""
 	run.text = "Thực hiện"
-	detail.text = str(job.get("confirm", ""))
+	detail.text = _plain(str(job.get("confirm", "")))
 	mixes.visible = job.get("pot", false)
 	if mixes.visible:
 		detail.text = "Canh Cải đã có trong sổ tay." if snapshot.potKnown else "Chọn các nguyên liệu đang có để thử."
