@@ -44,3 +44,10 @@
 - Kho sau tải lại khớp hai lượt thử mỗi cỡ.
 - Godot có đồ họa đạt 26/26 lượt.
 - Lỗi biểu tượng sửa Bếp trên Web còn mở. Chưa deploy. Chờ E2.
+
+## 12/12/2026 · E2 · Bảng Việc và Preview P2
+- `b20deb9` sửa chữ chi phí và thông báo trên Web.
+- 33/33 kiểm xác nhận mỗi cỡ. Hồi quy đạt sau chạy lại.
+- [Phiếu và bản dựng](../qa/P2-WEB-E2-2026-12-12.md) đã đối chiếu với Vercel.
+- Production P1 giữ nguyên.
+- Chờ thử trên hai điện thoại thật.

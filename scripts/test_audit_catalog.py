@@ -14,7 +14,8 @@ class CatalogAuditTest(unittest.TestCase):
         result = audit(self.runtime, self.csv, self.catalog, self.recipes)
         self.assertTrue(all(result['seedsMatch'].values()))
         self.assertEqual(result['sqlDifferences'], [])
-        self.assertFalse(any(r['group'] == 'season' for r in result['differences']))
+        self.assertEqual(result['differences'], [])
+        self.assertEqual(result['missing'], [])
 
     def test_missing_id_is_not_a_price(self):
         lines = self.csv.splitlines()
@@ -31,6 +32,11 @@ class CatalogAuditTest(unittest.TestCase):
         for extra in (self.csv.splitlines()[1], 'Crop_Common,CROP_BAD'):
             with self.assertRaises(ValueError):
                 read_csv(self.csv + '\n' + extra)
+
+    def test_detects_stale_recipe(self):
+        runtime = dict(self.runtime, recipeCsv=self.runtime['recipeCsv'].replace('CROP_01,3', 'CROP_01,4', 1))
+        report = audit(runtime, self.csv, self.catalog, self.recipes)
+        self.assertEqual(report['differences'][0]['field'], 'recipe.CROP_01')
 
     def test_energy_and_region(self):
         self.assertEqual(normalize('region', 'North_Recipe'), 'NORTH')

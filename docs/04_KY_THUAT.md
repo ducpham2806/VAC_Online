@@ -27,8 +27,8 @@ Lý do và phương án: [ADR-001](adr/ADR-001-mot-ban-luat.md) (một bản lu�
 6. **Thử nghiệm P0-4** (`prototypes/p0-4-edge/README.md`) chạy được ở máy cục bộ; **P1-8 (11/11)** đã chạy thật trên project VAC: Edge Function `apply-actions` (`supabase/functions/apply-actions/`, luật đóng gói từ `src/engine/sliceServer.ts`). Function phải chạy cùng vùng DB (`ap-southeast-1`, client gửi `x-region`): xử lý p95 11 ms; để vùng mặc định (gần người gọi) thì ~900 ms vì mỗi truy vấn DB đi xa.
 
 ### KY-20 · Một nguồn dữ liệu
-- **Đích:** `data/catalog.csv` (và các bảng dữ liệu sau này) → script sinh `src/data/*.generated.ts` + `supabase/seed/*.sql` + bảng tóm tắt cho tài liệu. Không ai sửa tay file sinh ra.
-- **Hiện trạng:** `GAME_CATALOG` (`src/data/masterData.ts`, 166 mục) là nguồn chuẩn. `data/catalog.csv` (146 dòng, thiếu `MAC_`, `FASH_`) phải khớp ID và Đợt (`catalog.test.ts`). [Đối chiếu ADR-003](qa/ADR-003-DOI-CHIEU-2026-12-12.md) tách 43 ô giá mua, giá bán gốc và XP khỏi giá trần và các ID thiếu. Hai seed khớp bộ sinh. Chờ PO duyệt trước khi gộp.
+- **Nguồn chuẩn** gồm [catalog.csv](../data/catalog.csv) và [recipes.csv](../data/recipes.csv). Theo QD-45 và [ADR-003](adr/ADR-003-mot-nguon-du-lieu.md), chạy `npm run data:gen` để sinh [TypeScript](../src/data/generated/catalog.ts), hai seed SQL và [bảng tổng hợp](generated/catalog.md). CI kiểm bằng `npm run data:check`.
+- Giữ đường dẫn import `masterData.ts` và `seasons.ts`. Không sửa tay đầu ra. Đối chiếu lịch sử ở [phiếu trước chuyển nguồn](qa/ADR-003-DOI-CHIEU-2026-12-12.md).
 - **Cột cho hướng mới:** `Seasons` đã thêm 10/11 (mùa gieo được, GP-20; khớp `src/data/seasons.ts`, test khóa). Sẽ thêm ở P1: `toolAction` (công cụ dùng cho ô), `fruitSeasons` (mùa ra quả của cây lâu năm, QD-29).
 
 ### KY-30 · Quy tắc code

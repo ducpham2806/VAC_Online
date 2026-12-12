@@ -22,6 +22,8 @@ console.log(JSON.stringify({items, seasons, catalog: buildCatalogSeedSql(),
 # CSV header, TypeScript property, SQL column. CSV Category is the subgroup.
 FIELDS = [
     ('Category', 'subGroup', 'sub_group'),
+    ('Entity_Category', 'category', 'category'),
+    ('Emoji', 'emoji', 'emoji'),
     ('Name_VN', 'name', 'name_vn'),
     ('Region', 'region', 'region'),
     ('Unlock_Level', 'unlockLevel', 'unlock_level'),
@@ -36,8 +38,8 @@ FIELDS = [
     ('Notes', 'description', 'description'),
     ('Unlock_Wave', 'unlockWave', 'unlock_wave'),
 ]
-TEXT = {'name', 'description', 'inputIngredients'}
-CSV_ONLY = {'Net_Profit_Base', 'Net_Profit_Max_Market', 'GPM_Max_Market', 'Stealable_Max_Per_Batch'}
+TEXT = {'name', 'description', 'inputIngredients', 'category', 'emoji'}
+CSV_EXTRA = {'Tags', 'Machine_ID', 'Design_Notes', 'Effect_Notes', 'Stealable_Max_Per_Batch'}
 
 
 def index(rows, key, source):
@@ -52,7 +54,7 @@ def index(rows, key, source):
 
 def read_csv(text):
     rows = csv.DictReader(io.StringIO(text.lstrip('\ufeff')), strict=True)
-    expected = {'ID', 'Seasons', *CSV_ONLY, *(c for c, _, _ in FIELDS)}
+    expected = {'ID', 'Seasons', *CSV_EXTRA, *(c for c, _, _ in FIELDS)}
     names = rows.fieldnames or []
     if set(names) != expected or len(names) != len(expected):
         raise ValueError(f'CSV · kiểm tra cột trùng, thiếu hoặc mới {set(names) ^ expected}')
@@ -135,6 +137,8 @@ def sql_differences(expected, actual):
 
 
 def normalize(prop, raw):
+    if not raw and prop in ('inputIngredients', 'yieldCount', 'maxMarketGold'):
+        return None
     if prop in TEXT or prop == 'subGroup':
         return raw
     if prop == 'region':
@@ -170,6 +174,8 @@ def audit(runtime, csv_text, catalog, recipes):
             value = item.get(prop)
             # Expose both the raw value and the seed fallback. Never infer a gameplay rule from it.
             target = expected['master_catalog'][key][column] if value is None else value
+            if parsed is None and value is None:
+                continue
             if prop == 'staminaDelta' and parsed is None:
                 group = 'unparsed'
             elif parsed == target:
@@ -182,12 +188,28 @@ def audit(runtime, csv_text, catalog, recipes):
                 group = 'direct'
             differences.append(dict(group=group, id=key, field=prop, column=header, csv=raw, ts=value,
                                     sql=seed[column] if seed else None, target=target))
+        for header, prop, value in [('Tags', 'tags', '|'.join(item['tags'])),
+                                    ('Machine_ID', 'machineId', item.get('machineId', ''))]:
+            if row[header] != value:
+                differences.append(dict(group='direct', id=key, field=prop, column=header, csv=row[header], ts=value,
+                                        sql=actual['machine_id'].get(key, {}).get('machine_id') if prop == 'machineId' else None,
+                                        target=value))
     seasons = {k: '|'.join(v) for k, v in runtime['seasons'].items()}
     for key in sorted(rows.keys() & items.keys()):
         raw = rows[key]['Seasons']
         if raw != seasons.get(key, ''):
             differences.append(dict(group='season', id=key, field='CROP_SEASONS', column='Seasons',
                                     csv=raw, ts=seasons.get(key), sql=None, target=seasons.get(key)))
+    recipe_rows = csv.DictReader(io.StringIO(runtime['recipeCsv']), strict=True)
+    quantities = index(recipe_rows, lambda r: (r['Product_ID'], r['Item_ID']), 'recipes.csv')
+    wanted = expected['recipe_ingredients']
+    for key in sorted(quantities.keys() | wanted.keys()):
+        raw = quantities.get(key, {}).get('Qty')
+        target = wanted.get(key, {}).get('qty')
+        if raw != str(target):
+            differences.append(dict(group='recipe', id=key[0], field='recipe.' + key[1], column='Qty',
+                                    csv=raw, ts=target, sql=actual['recipe_ingredients'].get(key, {}).get('qty'),
+                                    target=target))
     return dict(counts={'csv': len(rows), 'ts': len(items), 'seasons': len(seasons),
                         **{k: len(v) for k, v in actual.items()}},
                 seedsMatch={'master': runtime['catalog'] == catalog, 'recipe': runtime['recipes'] == recipes},
@@ -197,6 +219,7 @@ def audit(runtime, csv_text, catalog, recipes):
 def load_sources():
     runtime = json.loads(subprocess.check_output(
         ['node', '--import', 'tsx', '--input-type=module', '-e', EXPORT], cwd=ROOT))
+    runtime['recipeCsv'] = (ROOT / 'data/recipes.csv').read_text(encoding='utf-8-sig')
     return (runtime, *((ROOT / path).read_text(encoding='utf-8') for path in
                        ('data/catalog.csv', runtime['catalogPath'], runtime['recipePath'])))
 
@@ -218,7 +241,7 @@ def main():
         for (group, field), count in sorted(Counter((r['group'], r['field']) for r in report['differences']).items()):
             print(group, field, count)
         print('Dùng --json để xem từng ID, trường và giá trị.')
-    if not all(report['seedsMatch'].values()) or report['sqlDifferences']:
+    if report['missing'] or report['differences'] or not all(report['seedsMatch'].values()) or report['sqlDifferences']:
         sys.exit(1)
 
 

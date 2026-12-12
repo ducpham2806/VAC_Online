@@ -2,6 +2,12 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 12/12/2026 · ADR-003 · CSV làm nguồn chuẩn
+- PO duyệt QD-45. Đã sinh [catalog](generated/catalog.md) và công thức từ CSV.
+- Dữ liệu game và hai seed khớp bản trước.
+- Thêm kiểm tự động khi CSV và đầu ra lệch nhau.
+- Đạt 550 Vitest và 8 bài kiểm Python. Chưa triển khai.
+
 ## 12/12/2026 · ADR-003 · Đối chiếu catalog
 - [Bảng duyệt](qa/ADR-003-DOI-CHIEU-2026-12-12.md) tách 20 ID thiếu và 43 ô giá hoặc XP.
 - Phân loại riêng 34 trần giá, văn bản và năng lượng.
@@ -13,13 +19,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Hơi và nắp nồi có chế độ giảm chuyển động.
 - Mẹt hiện đúng cơm hoặc canh. Nhận xong, tải lại Kho khớp.
 - [Bằng chứng và Preview](qa/P2-BEP-CUI-3D-2026-12-12.md). Chờ máy thật và duyệt bố cục.
-
-## 12/12/2026 · E2 · Bảng Việc và Preview P2
-- `b20deb9` sửa chữ chi phí và thông báo trên Web.
-- 33/33 kiểm xác nhận mỗi cỡ. Hồi quy đạt sau chạy lại.
-- [Phiếu và bản dựng](qa/P2-WEB-E2-2026-12-12.md) đã đối chiếu với Vercel.
-- Production P1 giữ nguyên.
-- Chờ thử trên hai điện thoại thật.
 
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.

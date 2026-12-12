@@ -11,6 +11,8 @@
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "test": "vitest run",
+    "data:gen": "tsx scripts/generate-data.ts",
+    "data:check": "tsx scripts/generate-data.ts --check",
     "audit:catalog": "python3 scripts/audit_catalog.py",
     "seed:catalog": "tsx scripts/generate-catalog-seed.ts",
     "test:sql": "bash scripts/test-sql.sh",
