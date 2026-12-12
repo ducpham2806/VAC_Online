@@ -2,6 +2,13 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 12/12/2026 · E2 · Bảng Việc và Preview P2
+- `b20deb9` sửa chữ chi phí và thông báo trên Web.
+- 33/33 kiểm xác nhận mỗi cỡ. Hồi quy đạt sau chạy lại.
+- [Phiếu và bản dựng](qa/P2-WEB-E2-2026-12-12.md) đã đối chiếu với Vercel.
+- Production P1 giữ nguyên.
+- Chờ thử trên hai điện thoại thật.
+
 ## 12/12/2026 · E1 · Kiểm P2 từ main `3f9ca32`
 - [Phiếu Web](qa/P2-WEB-2026-12-12.md) kèm mã băm 11 tệp.
 - Chrome mở và vẽ WebGL2 ở hai cỡ.
