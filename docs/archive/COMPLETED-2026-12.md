@@ -63,3 +63,9 @@
 - Dữ liệu game và hai seed khớp bản trước.
 - Thêm kiểm tự động khi CSV và đầu ra lệch nhau.
 - Đạt 550 Vitest và 8 bài kiểm Python. Chưa triển khai.
+
+## 12/12/2026 · Rà Đợt 1
+- [Bảng 23 loài](../qa/P2-DOT-1-CHUONG-2-2026-12-12.md) phân biệt 21 loài phù hợp Bắc Bộ.
+- Bảy vòng qua Việc giữ tồn khi mở lại.
+- Hai mục tiêu Chương 2 đạt, nhận thưởng vẫn khóa.
+- 32 ca mới đạt. Chưa mở nội dung.

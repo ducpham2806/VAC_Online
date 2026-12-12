@@ -86,6 +86,7 @@ Danh sách việc duy nhất. Xong thì `[x]` + gạch + ghi ngày, không xóa 
 - [x] ~~**ADR-003** — PO duyệt. Chuyển catalog và công thức sang CSV, giữ số trong code và hai trần Homestay theo mặc định SQL. Sinh TS, SQL và [bảng tổng hợp](docs/generated/catalog.md), kiểm tự động trong CI.~~ (12/12, QD-45)
 - [x] ~~[Đối chiếu 23 loài Đợt 1 và Chương 2](docs/qa/P2-DOT-1-CHUONG-2-2026-12-12.md) với engine, bảng Việc, Kho, mô hình và bài kiểm.~~ (12/12)
 - [x] ~~**Kho P2** — Hiện tồn Rau Muống, Ngô, Hành và Cải sau khi thu, nấu và mở lại. Kiểm ở cả hai cỡ.~~ ([12/12](docs/qa/P2-KHO-2026-12-12.md))
+- [x] ~~[Ngô, Cải và Gà Ri 3D](docs/qa/P2-LUONG-GA-RI-2026-12-13.md) theo ô, kiểm thu hoạch và mở lại.~~ (13/12)
 - [ ] **Trước khi mở rộng beta** — Chốt mốc Lễ Cơm Mới giữa LT-02, LT-05 và TG-50 với PO. Chỉ mở nội dung sau khi qua cổng P1 và chốt phạm vi. Giữ các luật còn chờ ở [bàn giao](docs/SESSION-HANDOFF.md).
 
 ## F. Nhật ký

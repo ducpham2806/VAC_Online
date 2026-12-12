@@ -9,8 +9,9 @@ bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm --resolut
 ```
 
 - Bấm **Vườn** hoặc bấm ruộng để mở hai ô lúa. Ô 1 đã chín, ô 2 đang lớn. Thu xong, ô hiện đất trống. Nút **Tới mốc lúa chín** chỉ dịch đồng hồ của hồ sơ thử.
+- Trên hồ sơ Điền trang, vào **Việc**, gieo Ngô Nếp hoặc Cải Xanh ở ô đất ngoài hai ô lúa. Mở **Vườn → Ngô và Cải**. Số ô trùng với Việc. Dùng **Luống tiếp** nếu có hơn hai luống. Bấm **Tới mốc kế tiếp (thử)** đến khi cây chín, thu từng ô rồi xem Kho. [Ảnh kiểm Vườn và Chuồng](../../docs/qa/P2-LUONG-GA-RI-2026-12-13.md).
 - Bấm **Ao** hoặc mặt ao để mở ba ô Cá Rô Đồng. Lúc mới mở, ô 1 đủ lứa, ô 2 đang chờ và ô 3 chưa thả. Thử thu sớm ở ô 2, sau đó thu ô 1 để xem lượng cá vào kho và bùn ao. Nút **Tới mốc cá đủ lứa** chỉ dịch đồng hồ của hồ sơ thử.
-- Bấm **Chuồng** hoặc công trình để mở hai ô Gà Ri. Dùng **Về nông trại** để quay lại map vuông. Vào lại một khu sẽ đọc kho, lịch lứa và bùn ao từ hồ sơ trong phiên launcher.
+- Bấm **Chuồng** hoặc công trình để mở hai ô Gà Ri. Ô đã thả hiện gà, ổ có trứng khi đủ lứa. Dùng **Về nông trại** để quay lại map vuông. Vào lại một khu sẽ đọc kho, lịch lứa và bùn ao từ hồ sơ trong phiên launcher.
 - Bấm **HTX** hoặc quầy trên map. Phiếu đọc hàng đã thu từ Vườn, Ao và Chuồng. Để thử phiếu lúa, thu cả hai ô Vườn rồi quay lại HTX giao. Giao thành công trừ đúng số hàng, trả thưởng và thay phiếu.
 - Bấm **Kho** trên map để xem lúa, Rau Muống, Ngô Nếp, Hành Lá, Cải Xanh, cá, trứng, Cơm Trắng, Canh Cải Cá Rô và vàng sau khi thu hoạch, giao hoặc nấu. Mỗi lần mở sẽ đọc số dư mới từ dispatcher.
 - Bấm **Bếp Củi** hoặc công trình Bếp trên map. Thu lúa ở Vườn rồi chọn **Nấu Cơm Trắng**. **Tới mốc nấu xong (thử)** đưa đồng hồ hồ sơ đến đúng mốc engine trả về. Bấm **Nhận cơm** để đưa món vào Kho. Bếp đã được sửa trong hồ sơ thử.
