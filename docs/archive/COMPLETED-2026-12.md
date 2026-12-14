@@ -112,3 +112,10 @@
 - Kho và Chuồng có huy hiệu riêng.
 - Nông dân bước, dừng, vẫy tay và quay đầu.
 - Giảm chuyển động giữ tư thế đứng.
+
+## 14/12/2026 · Đo nhịp khung hình P2
+- [Phiếu đo trên trình duyệt](qa/P2-FRAMES-2026-12-14.md).
+- Bật theo URL và bấm đo trên bản Web.
+- Ghi FPS, P95 và số khoảng khung hình dài.
+- Hủy mẫu khi đổi tab hoặc đổi kích thước.
+- Mẫu chỉ ở trong bộ nhớ.
