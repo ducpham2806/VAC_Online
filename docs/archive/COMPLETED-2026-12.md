@@ -87,3 +87,15 @@
 - Luống có số ô, lịch chín và nút thu. Hai ô lúa giữ nguyên.
 - Trứng theo lứa, gà theo ô đã thả.
 - Đã kiểm ở hai cỡ trên máy tính. Chờ điện thoại thật.
+
+## 13/12/2026 · Server và lưu Chương 2
+- [Luật thưởng](qa/P2-SERVER-CH2-2026-12-13.md) dùng chung cho hồ sơ thử và máy chủ P2 cục bộ.
+- Giữ khóa P1 và tách hồ sơ.
+- Ba lần khởi động lại, một lần trả thưởng khi nhận đồng thời.
+- 20 mốc lưu cũ giữ nguyên tiến độ. Chưa thử trên DB thật.
+
+## 13/12/2026 · Chương 2 thử riêng
+- [Gia Phả](qa/P2-CHUONG-2-2026-12-13.md) hiện tiến độ vét và bón bùn.
+- Đủ cấp 3, đã nhận Chương 1 và đủ hai mục tiêu mới chọn hướng.
+- Giữ lựa chọn từng chương, không trả thưởng trùng sau mở lại.
+- Bản thường vẫn khóa. Không thay P1 hoặc DB.

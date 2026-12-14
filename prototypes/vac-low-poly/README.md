@@ -1,5 +1,7 @@
 # Mẫu Godot low-poly của VAC
 
+[Ảnh và kiểm tra vật liệu, công trình, dáng đi](../../docs/qa/P2-HARVEST-2026-12-14.md). Bật giảm chuyển động để giữ người nông dân đứng yên.
+
 ## Chạy P2 cục bộ
 
 Kéo nền để di chuyển, dùng con lăn, chụm hai ngón hoặc nút + và − để thu phóng. Nút **1×** trở về toàn cảnh. Bấm **Mua đất** trên viền đứt để xem lô tiếp theo. Đọc giá và thể lực trước khi xác nhận. Chạm ô mới để chọn việc. [Ảnh và kiểm thử](../../docs/qa/P2-VALLEY-2026-12-14.md).

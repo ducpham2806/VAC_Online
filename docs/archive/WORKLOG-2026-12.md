@@ -62,3 +62,8 @@
 - Từ main `eafae0a`, thêm [hồ sơ thử riêng](qa/P2-CHUONG-2-2026-12-13.md) ở `6e2632a`. Đếm vét và bón bùn, kiểm cấp 3, Chương 1, lựa chọn riêng và nhận một lần.
 - Đạt 588 Vitest, typecheck, build, kiểm dữ liệu, 28 lượt Godot và hai ca Chương 2 trên Chrome. Bản thường vẫn khóa. Chưa merge, triển khai hoặc ghi DB.
 - Tiếp theo kiểm tương thích lưu và luật phía server trước khi đề xuất mở thật. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 13/12/2026 · Server thử Chương 2 · codex/p2-chapter2-fixture
+- `58a8b0f` dùng chung luật chọn hướng, nhận thưởng và sổ giao dịch. [Phiếu kiểm](qa/P2-SERVER-CH2-2026-12-13.md). PO yêu cầu commit và push sau mỗi lượt làm việc.
+- Đạt 593 Vitest, typecheck, build, 28 lượt Godot, 10 lượt Chrome, CI, kiểm 20 bản lưu cũ và ba lần khởi động lại. Hai yêu cầu đồng thời chỉ nhận một lần trên cùng server thử.
+- Còn kiểm tài khoản và giao dịch trên staging. Chưa merge, deploy hay ghi DB thật. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).

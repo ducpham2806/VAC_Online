@@ -2,6 +2,13 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 14/12/2026 · Chi tiết nông trại
+- [Ảnh và bài kiểm](qa/P2-HARVEST-2026-12-14.md).
+- Ngói, gỗ, đá và vải có vân riêng.
+- Kho và Chuồng có huy hiệu riêng.
+- Nông dân bước, dừng, vẫy tay và quay đầu.
+- Giảm chuyển động giữ tư thế đứng.
+
 ## 14/12/2026 · Mở rộng đất P2
 - [Nông trại](qa/P2-VALLEY-2026-12-14.md) có camera kéo, thu phóng và nút 1×.
 - Mái ngói, đất, cỏ, nước và nhân vật có hình mới.
@@ -14,18 +21,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Chạm công trình để đổi thao tác cùng camera.
 - Ô đất theo bản lưu, vàng và thể lực theo phiên.
 - Hồ sơ mẫu riêng có sẵn vật nuôi và cây trồng.
-
-## 13/12/2026 · Server và lưu Chương 2
-- [Luật thưởng](qa/P2-SERVER-CH2-2026-12-13.md) dùng chung cho hồ sơ thử và máy chủ P2 cục bộ.
-- Giữ khóa P1 và tách hồ sơ.
-- Ba lần khởi động lại, một lần trả thưởng khi nhận đồng thời.
-- 20 mốc lưu cũ giữ nguyên tiến độ. Chưa thử trên DB thật.
-
-## 13/12/2026 · Chương 2 thử riêng
-- [Gia Phả](qa/P2-CHUONG-2-2026-12-13.md) hiện tiến độ vét và bón bùn.
-- Đủ cấp 3, đã nhận Chương 1 và đủ hai mục tiêu mới chọn hướng.
-- Giữ lựa chọn từng chương, không trả thưởng trùng sau mở lại.
-- Bản thường vẫn khóa. Không thay P1 hoặc DB.
 
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.
