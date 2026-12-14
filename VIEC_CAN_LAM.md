@@ -76,6 +76,7 @@ Danh sách việc duy nhất. Xong thì `[x]` + gạch + ghi ngày, không xóa 
 
 - [ ] **P1-12** — Bắt đầu ngay khi có mã và phản hồi nhóm thật. Dùng [phiếu đối chiếu](docs/GODOT-ONLINE.md#xuất-theo-mã-và-chốt-báo-cáo), loại QA và xử lý mã trùng, thiếu. Ghi số bắt đầu, số ghép được, số hết ngày D1 theo giờ Việt Nam, khoảng D1 cả nhóm và bước rớt trong hướng dẫn. Nếu khoảng còn cắt ngưỡng LT-02, giữ trạng thái chờ. Nếu dưới ngưỡng, ưu tiên sửa điểm kẹt P1 và đo lại. Không đưa mã hay log vào Git.
 - [x] ~~Sửa lỗi hiển thị bảng Việc, kiểm lại và đưa P2 lên Preview riêng~~ (12/12, `b20deb9`).
+- [x] ~~[P2 · Thêm bảng đo trên Web](docs/qa/P2-FRAMES-2026-12-14.md).~~ (14/12)
 - [ ] **Thiết bị P2** — [Thử Preview E3 trên Safari iPhone và Chrome Android](docs/qa/P2-BEP-CUI-3D-2026-12-12.md). Ghi kết quả từng máy. Chặn tích hợp nếu còn lỗi mất vật phẩm hoặc không thể thao tác.
 
 ### E3. Bếp Củi và dữ liệu Đợt 1 · IN PROGRESS

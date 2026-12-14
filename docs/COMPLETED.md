@@ -2,6 +2,13 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 14/12/2026 · Đo nhịp khung hình P2
+- [Phiếu đo trên trình duyệt](qa/P2-FRAMES-2026-12-14.md).
+- Bật theo URL và bấm đo trên bản Web.
+- Ghi FPS, P95 và số khoảng khung hình dài.
+- Hủy mẫu khi đổi tab hoặc đổi kích thước.
+- Mẫu chỉ ở trong bộ nhớ.
+
 ## 14/12/2026 · Chi tiết nông trại
 - [Ảnh và bài kiểm](qa/P2-HARVEST-2026-12-14.md).
 - Ngói, gỗ, đá và vải có vân riêng.
@@ -15,12 +22,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Biển báo đọc sản lượng sẵn sàng từ phiên.
 - Mua lô liền kề, giữ nguyên vị trí ruộng cũ.
 - Đã kiểm trên máy tính.
-
-## 14/12/2026 · Nông trại liền cảnh
-- [Ảnh P2](qa/P2-LAND-2026-12-14.md) trên máy tính.
-- Chạm công trình để đổi thao tác cùng camera.
-- Ô đất theo bản lưu, vàng và thể lực theo phiên.
-- Hồ sơ mẫu riêng có sẵn vật nuôi và cây trồng.
 
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.
