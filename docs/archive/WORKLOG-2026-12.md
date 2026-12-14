@@ -97,3 +97,7 @@
 ## 14/12/2026 · Chạm ô ruộng · codex/p2-garden-greens
 - Từ `a7de6c0`, [bảng theo ô](qa/P2-PLOT-2026-12-14.md) hiển thị giá giống, vàng còn lại và thao tác chăm hoặc thu theo tình trạng cây.
 - Đã sửa vùng bấm giữa hai hàng, cạnh lô mua và đường từ Chuồng sang Vườn. Kiểm kiểu, build, 596 Vitest đạt. Còn thử cảm ứng trên máy thật. Chưa merge hoặc đổi production.
+
+## 14/12/2026 · Ao, Chuồng và di chuyển · codex/p2-garden-greens
+- Từ `b35a339`, [thao tác trực tiếp](qa/P2-ANIMALS-2026-12-14.md) ở `12c7503` dùng lại lệnh của bảng Việc. Nhân vật đi đến ô sau khi lệnh thành công.
+- Kiểm kiểu, build, 597 Vitest và Chrome hai kích thước đạt. Đã dời nhãn khỏi cá và cửa chuồng. Còn thử điện thoại thật. Chưa merge hoặc triển khai.

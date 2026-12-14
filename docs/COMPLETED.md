@@ -2,6 +2,13 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 15/12 · [Rà P2](qa/P2-PLAN-2026-12-15.md)
+- Main 6c49767.
+- LT-02, LT-05.
+- Soát loài.
+- 598 test đạt.
+- Chỉ tài liệu.
+
 ## 14/12/2026 · Làm theo lượt
 - [Thử giữ và kéo](qa/P2-QUEUE-2026-12-14.md).
 - Đánh số thứ tự ô cùng công cụ.

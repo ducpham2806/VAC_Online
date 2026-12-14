@@ -1,6 +1,7 @@
-# Bàn giao · 14/12/2026 · P2 Đợt 1
+# Bàn giao · 15/12/2026 · P2 Đợt 1
 
 ## Tiếp theo
+- [Kế hoạch P2](qa/P2-PLAN-2026-12-15.md). Ưu tiên máy thật.
 - Thử [kéo qua luống và hủy phần còn lại](qa/P2-QUEUE-2026-12-14.md) trên điện thoại.
 - [E3 · Bếp Củi 3D](qa/P2-BEP-CUI-3D-2026-12-12.md) từ `9bf2a2f`. Đã kiểm trên máy tính. Chờ duyệt bố cục và thử Safari iPhone, Chrome Android trên Preview mới.
 - [E2](qa/P2-WEB-E2-2026-12-12.md) giữ phiếu thử chung. Năm mẫu còn lại trong [lô ngày 03/12](COMPLETED.md#03122026--sáu-mẫu-3d-p2) vẫn là mẫu rời. PO duyệt ADR-003 theo QD-45. [Catalog và công thức](adr/ADR-003-mot-nguon-du-lieu.md) chuyển sang CSV. Chạy `npm run data:gen` sau khi sửa và `npm run data:check` trước khi commit.
