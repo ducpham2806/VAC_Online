@@ -69,6 +69,8 @@ func _light() -> void:
 	camera.look_at(Vector3(0.0, -0.17, 0.0))
 	# Leave room for the schedule cards on the bottom edge.
 	camera.v_offset = -0.81
+	if get_parent() is Node2D and not get_parent().visible:
+		return
 	var world := WorldEnvironment.new()
 	world.environment = Environment.new()
 	world.environment.background_mode = Environment.BG_COLOR

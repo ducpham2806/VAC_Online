@@ -74,6 +74,8 @@ export interface FarmSave {
   npcs?: Partial<Record<NpcId, NpcState>>;
   /** Gia Phả bản thử (TG-30, P1-11): hướng đã chọn, chương đã nhận. */
   story?: StoryState;
+  /** Hồ sơ thử P2. Không dùng hướng mở đầu để trả thưởng Chương 2. */
+  chapter2Choice?: 'EMP' | 'PRAG';
   /** Xưởng đã có (P1-9: Bếp Củi `MAC_02` mở khi sửa hạng mục Bếp). Thiếu = chưa có. */
   machines?: Record<string, MachineState>;
   /** Món đã tìm ra ở Nồi Đất (GP-30). Thiếu = rỗng. */

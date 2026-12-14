@@ -83,6 +83,8 @@ func _card_origin(slot: int) -> Vector2:
 	return Vector2((get_viewport_rect().size.x - width) * 0.5 + (CARD_WIDTH + CARD_GAP) * slot, 156.0)
 
 func _layout() -> void:
+	if not visible:
+		return
 	title.position = Vector2(25, 16)
 	inventory_label.position = Vector2(25, 116)
 	caption.position = Vector2(68 if board_snapshot.get("ok", false) else 25, 386)

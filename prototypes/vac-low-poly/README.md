@@ -1,6 +1,10 @@
 # Mẫu Godot low-poly của VAC
 
+[Ảnh và kiểm tra vật liệu, công trình, dáng đi](../../docs/qa/P2-HARVEST-2026-12-14.md). Bật giảm chuyển động để giữ người nông dân đứng yên.
+
 ## Chạy P2 cục bộ
+
+Kéo nền để di chuyển, dùng con lăn, chụm hai ngón hoặc nút + và − để thu phóng. Nút **1×** trở về toàn cảnh. Bấm **Mua đất** trên viền đứt để xem lô tiếp theo. Đọc giá và thể lực trước khi xác nhận. Chạm ô mới để chọn việc. [Ảnh và kiểm thử](../../docs/qa/P2-VALLEY-2026-12-14.md).
 
 Chạy `npm ci` một lần trong repo, rồi mở từ thư mục gốc bằng Godot 4.7.2. Dùng biến `GODOT_BIN` nếu Godot chưa có trong PATH.
 
@@ -11,8 +15,10 @@ bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm --resolut
 - Bấm **Vườn** hoặc bấm ruộng để mở hai ô lúa. Ô 1 đã chín, ô 2 đang lớn. Thu xong, ô hiện đất trống. Nút **Tới mốc lúa chín** chỉ dịch đồng hồ của hồ sơ thử.
 - Trên hồ sơ Điền trang, vào **Việc**, gieo Ngô Nếp hoặc Cải Xanh ở ô đất ngoài hai ô lúa. Mở **Vườn → Ngô và Cải**. Số ô trùng với Việc. Dùng **Luống tiếp** nếu có hơn hai luống. Bấm **Tới mốc kế tiếp (thử)** đến khi cây chín, thu từng ô rồi xem Kho. [Ảnh kiểm Vườn và Chuồng](../../docs/qa/P2-LUONG-GA-RI-2026-12-13.md).
 - Bấm **Ao** hoặc mặt ao để mở ba ô Cá Rô Đồng. Lúc mới mở, ô 1 đủ lứa, ô 2 đang chờ và ô 3 chưa thả. Thử thu sớm ở ô 2, sau đó thu ô 1 để xem lượng cá vào kho và bùn ao. Nút **Tới mốc cá đủ lứa** chỉ dịch đồng hồ của hồ sơ thử.
-- Bấm **Chuồng** hoặc công trình để mở hai ô Gà Ri. Ô đã thả hiện gà, ổ có trứng khi đủ lứa. Dùng **Về nông trại** để quay lại map vuông. Vào lại một khu sẽ đọc kho, lịch lứa và bùn ao từ hồ sơ trong phiên launcher.
+- Bấm **Chuồng** hoặc công trình để mở hai ô Gà Ri. Ô đã thả hiện gà, ổ có trứng khi đủ lứa. Chạm thẳng công trình kế tiếp hoặc **Đóng** để thu bảng. Nhà mái cam mở Kho, giếng mở Việc. [Ảnh và cách tạo hồ sơ mẫu](../../docs/qa/P2-LAND-2026-12-14.md).
 - Bấm **HTX** hoặc quầy trên map. Phiếu đọc hàng đã thu từ Vườn, Ao và Chuồng. Để thử phiếu lúa, thu cả hai ô Vườn rồi quay lại HTX giao. Giao thành công trừ đúng số hàng, trả thưởng và thay phiếu.
+- **Chương 2 thử riêng**. Từ thư mục gốc, chạy `VAC_P2_WORK_FIXTURE=chapter2 bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/run-local.sh --farm` hoặc xuất Web vào thư mục riêng bằng `VAC_P2_WORK_FIXTURE=chapter2 bash prototypes/vac-p2-godot/Godot-Thu-Trung-Hai-O/build-web.sh /tmp/vac-p2-ch2`. Vào **Việc → Gia Phả**. [Cách chơi và nhận thưởng](../../docs/qa/P2-CHUONG-2-2026-12-13.md). Không đặt biến này khi xuất bản thường.
+- Để giữ Chương 2 qua lần khởi động lại server cục bộ, đặt thêm `VAC_P2_CHAPTER2_SAVE` trỏ tới tệp JSON riêng ngoài repo. Dùng một tiến trình cho mỗi tệp. Không đặt biến thì chỉ lưu trong phiên. [Kiểm khởi động lại và nhận đồng thời](../../docs/qa/P2-SERVER-CH2-2026-12-13.md).
 - Bấm **Kho** trên map để xem lúa, Rau Muống, Ngô Nếp, Hành Lá, Cải Xanh, cá, trứng, Cơm Trắng, Canh Cải Cá Rô và vàng sau khi thu hoạch, giao hoặc nấu. Mỗi lần mở sẽ đọc số dư mới từ dispatcher.
 - Bấm **Bếp Củi** hoặc công trình Bếp trên map. Thu lúa ở Vườn rồi chọn **Nấu Cơm Trắng**. **Tới mốc nấu xong (thử)** đưa đồng hồ hồ sơ đến đúng mốc engine trả về. Bấm **Nhận cơm** để đưa món vào Kho. Bếp đã được sửa trong hồ sơ thử.
 - Mở **Kho**, chọn **Ăn Cơm Trắng** và đọc lượng hồi. Hồ sơ mặc định bắt đầu sau một lượt dọn gốc cây qua engine. Khởi động với `VAC_P2_EAT_FIXTURE=full` để thử giữ món khi thể lực đầy.

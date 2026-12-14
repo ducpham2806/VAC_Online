@@ -41,3 +41,29 @@
 - PO duyệt QD-45 sau `15fe4e0`. [Quy trình CSV](adr/ADR-003-mot-nguon-du-lieu.md) sinh TypeScript, SQL và tài liệu. Đã thêm bước kiểm tệp cũ trong CI.
 - Đối chiếu trước và sau khớp 166 thực thể, 48 cây có mùa, 16 công thức, 38 dòng nguyên liệu. Hai seed giữ nguyên từng byte. Sinh từ thư mục trống đạt. Đổi thử lượng nguyên liệu bị phát hiện và không ghi đè.
 - Typecheck, build, 550 Vitest, 8 bài kiểm Python, kiểm tài liệu, 11 tệp Web và cầu nối Bếp–Kho đạt cục bộ. Chưa merge, deploy hoặc ghi DB thật. Tiếp theo rà Đợt 1 và Chương 2. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 12/12/2026 · Rà Đợt 1 và Chương 2 · codex/vac-plan-20261212
+- Từ `40851a4`, [rà 23 ID và mục tiêu Gia Phả](qa/P2-DOT-1-CHUONG-2-2026-12-12.md). Thêm 32 ca cho engine, Việc và mở lại. Bảy loài có đường gieo hoặc thả qua Việc, ba loài có dòng Kho.
+- Đạt 582 Vitest, typecheck, build, kiểm dữ liệu và tài liệu. Đọc mã giao diện, chưa chơi trên máy thật. Không thay luật, mở khóa, triển khai hay ghi DB.
+- Tiếp theo bổ sung Kho. Chờ chốt lễ hội và cổng P1. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 12/12/2026 · Kho P2 · codex/vac-plan-20261212
+- `1e609fd` bổ sung Rau Muống, Ngô, Hành và Cải. [Phiếu và ảnh](qa/P2-KHO-2026-12-12.md). Kho và HTX lấy số từ cùng bản lưu.
+- Đạt 583 Vitest, typecheck, build, kiểm dữ liệu, 26 lượt Godot và 6 lượt Chrome. Bổ sung kiểm tra bảng Việc đã tải trước khi đọc số ô sau một lượt quá hạn.
+- Tiếp theo nối mô hình cây và Gà Ri. Chờ thử máy thật. Chưa merge, deploy hay ghi DB. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 13/12/2026 · Ngô, Cải và Gà Ri 3D · codex/vac-plan-20261212
+- `3424141` dùng ba GLB sẵn có trong Vườn và Chuồng. [Phiếu và ảnh](qa/P2-LUONG-GA-RI-2026-12-13.md). Thu từng luống qua Việc, giữ số ô và hai ô lúa.
+- Đạt 583 Vitest, typecheck, build, kiểm dữ liệu, 310 kiểm mô hình, 26 lượt Godot và 8 lượt Chrome. Chưa thử điện thoại thật hay ghi DB.
+- PO duyệt gộp toàn bộ 13 commit từ nhánh P2 đến `a91a4dc` vào `main`, gồm Web, Bếp, ADR-003, Kho, Vườn và Chuồng. CI nhánh đã đạt cả verify và SQL.
+- Tiếp theo rà Chương 2 trên hồ sơ riêng. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 13/12/2026 · Gia Phả Chương 2 · codex/p2-chapter2-fixture
+- Từ main `eafae0a`, thêm [hồ sơ thử riêng](qa/P2-CHUONG-2-2026-12-13.md) ở `6e2632a`. Đếm vét và bón bùn, kiểm cấp 3, Chương 1, lựa chọn riêng và nhận một lần.
+- Đạt 588 Vitest, typecheck, build, kiểm dữ liệu, 28 lượt Godot và hai ca Chương 2 trên Chrome. Bản thường vẫn khóa. Chưa merge, triển khai hoặc ghi DB.
+- Tiếp theo kiểm tương thích lưu và luật phía server trước khi đề xuất mở thật. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).
+
+## 13/12/2026 · Server thử Chương 2 · codex/p2-chapter2-fixture
+- `58a8b0f` dùng chung luật chọn hướng, nhận thưởng và sổ giao dịch. [Phiếu kiểm](qa/P2-SERVER-CH2-2026-12-13.md). PO yêu cầu commit và push sau mỗi lượt làm việc.
+- Đạt 593 Vitest, typecheck, build, 28 lượt Godot, 10 lượt Chrome, CI, kiểm 20 bản lưu cũ và ba lần khởi động lại. Hai yêu cầu đồng thời chỉ nhận một lần trên cùng server thử.
+- Còn kiểm tài khoản và giao dịch trên staging. Chưa merge, deploy hay ghi DB thật. [Mục cũ nguyên văn](archive/WORKLOG-2026-12.md).

@@ -15,7 +15,9 @@ cp "$project/web/P2Web.gd" "$stage/"
 cp "$project/web/export_presets.cfg" "$stage/"
 printf '\n[autoload]\nP2Web="*res://P2Web.gd"\n' >> "$stage/project.godot"
 
-"$repo/node_modules/.bin/esbuild" "$project/web/preview.ts" --bundle --platform=browser \
+chapter2=false
+if [[ "${VAC_P2_WORK_FIXTURE:-}" == "chapter2" ]]; then chapter2=true; fi
+"$repo/node_modules/.bin/esbuild" --define:VAC_CHAPTER2_FIXTURE="$chapter2" "$project/web/preview.ts" --bundle --platform=browser \
   --format=iife --minify --outfile="$output/p2-engine.js"
 "$godot_bin" --headless --path "$stage" --editor --import
 "$godot_bin" --headless --path "$stage" --export-release Web "$output/index.html"

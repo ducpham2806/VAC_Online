@@ -80,10 +80,40 @@ function checkKitchenBridge(bundle) {
   }
 
   let call = reopen();
+  const initial = call('GET', '/land');
+  assert.equal(call('POST', '/work/run', { id: 'reclaim:1', confirmed: true }).ok, false);
+  assert.deepEqual(call('GET', '/land'), initial);
+  for (const count of [14, 28]) {
+    const before = call('GET', '/land');
+    const { id, gold, stamina, tiles } = before.expansion;
+    assert.equal(call('POST', '/work/run', { id }).ok, false);
+    assert.deepEqual(call('GET', '/land'), before);
+    assert.equal(call('POST', '/work/run', { id, confirmed: true }).ok, true);
+    call = reopen();
+    const after = call('GET', '/land');
+    assert.equal(after.plots.length, count);
+    assert.equal(after.gold, before.gold - gold);
+    assert.equal(after.stamina, before.stamina - stamina);
+    assert.deepEqual(after.plots.slice(0, before.plots.length), before.plots);
+    assert.deepEqual(after.plots.slice(before.plots.length).map(({ x, z }) => ({ x, z })), tiles);
+    assert.equal(call('POST', '/work/run', { id, confirmed: true }).ok, false);
+    assert.deepEqual(call('GET', '/land'), after);
+  }
+  assert.equal(call('GET', '/land').expansion, null);
+  saved.clear();
+  call = reopen();
   assert.equal(call('POST', '/work/run', { id: 'repair:KITCHEN', confirmed: true }).ok, true);
+  const land = call('GET', '/land');
+  assert.equal(new Set(land.plots.map(plot => plot.x + ',' + plot.z)).size, land.plots.length);
+  assert.deepEqual(land.pond, call('GET', '/pond').board);
+  assert.deepEqual(land.coop, call('GET', '/coop').board);
+  assert.deepEqual(land.kitchen, call('GET', '/kitchen'));
+  assert.deepEqual(call('GET', '/land'), land);
   const { board } = call('POST', '/garden/advance');
   for (const { id } of board) {
+    assert.equal(call('GET', '/land').plots.find(plot => plot.id === id).mature, true);
     assert.deepEqual(call('POST', '/garden/harvest', { id }).results, [true]);
+    assert.equal(call('GET', '/land').plots.find(plot => plot.id === id).species, null);
   }
   const before = call('GET', '/inventory');
   const cooking = call('POST', '/kitchen/cook');
@@ -105,6 +135,54 @@ function checkKitchenBridge(bundle) {
   });
 }
 
+function checkTrialStorage(bundle) {
+  const key = 'vac_p2_chapter2_fixture_v1';
+  let stored = null;
+  let writeError = false;
+  const localStorage = {
+    getItem: name => name === key ? stored : null,
+    setItem(name, value) {
+      assert.equal(name, key);
+      if (writeError) throw new Error('Quota exceeded');
+      stored = value;
+    },
+  };
+  function open() {
+    const window = { addEventListener() {} }; // Deliberately delay storage events.
+    runInNewContext(bundle, { window, localStorage }, { timeout: 5000 });
+    return id => JSON.parse(window.vacP2Request(id ? 'POST' : 'GET', id ? '/work/run' : '/work',
+      JSON.stringify({ id, confirmed: true })));
+  }
+  const first = open();
+  if (!first().payload.chapter2) {
+    assert.equal(first('chapter:2').payload.ok, false);
+    return;
+  }
+  for (const id of ['repair:HOUSE', 'path:EMP', 'water:P6_7', 'harvest:P5_7', 'chapter:1',
+    'plant:P7_7:CROP_01', 'dredge', 'mud:P7_7', 'path:2:PRAG']) {
+    assert.equal(first(id).payload.ok, true, id);
+  }
+  const before = stored;
+  const stale = open();
+  writeError = true;
+  assert.equal(first('chapter:2').status, 409);
+  assert.equal(stored, before);
+  assert.deepEqual(first().payload.claimed, [1]);
+  writeError = false;
+  assert.equal(first('chapter:2').payload.ok, true);
+  const paid = stored;
+  assert.equal(stale('chapter:2').payload.ok, false);
+  assert.equal(stored, paid);
+  const damaged = JSON.parse(paid);
+  damaged.save.story.claimed = [1];
+  for (const invalid of ['{', JSON.stringify(damaged), JSON.stringify({ profile: 'wrong' })]) {
+    stored = invalid;
+    assert.equal(open()('chapter:2').status, 409);
+    assert.equal(stored, invalid);
+  }
+  console.log('PASS Chapter 2: write failure, stale tab, duplicate claim and damaged saves');
+}
+
 async function main() {
   const [directory, option, manifest, ...extra] = process.argv.slice(2);
   assert(directory && (option === undefined || option === '--manifest' && manifest) && extra.length === 0,
@@ -116,6 +194,7 @@ async function main() {
     if (reference) assert.equal(digest, reference.get(name), 'SHA-256 mismatch: ' + name);
     console.log(digest + '  ' + name);
   }
+  checkTrialStorage(files.get('p2-engine.js').toString('utf8'));
   checkKitchenBridge(files.get('p2-engine.js').toString('utf8'));
   console.log('PASS Web export ' + files.size + '/' + required.length + ' files; Kitchen/Inventory bridge (Node VM)');
 }

@@ -1,12 +1,15 @@
 import { ANIMAL_SLOTS, SLICE_CROPS, SLICE_KITCHEN_ID, SLOT_SPECIES, sliceUnlockLevel } from '../../../../src/data/sliceContent';
 import { POT_MAX_INGREDIENTS, STARTER_RECIPE_ID } from '../../../../src/domain/cooking';
-import { OBSTACLES, plotId, reclaimCost, RECLAIM_REGIONS, REPAIRS, STRUCTURE_IDS } from '../../../../src/domain/estate';
-import { findItem, growMs, isMature, MAX_POND_MUD, MUD_ITEM_ID, withRegen } from '../../../../src/domain/farm';
+import { estateOf, OBSTACLES, plotId, reclaimCost, RECLAIM_REGIONS, REPAIRS, STRUCTURE_IDS } from '../../../../src/domain/estate';
+import { EXPAND_STAMINA, findItem, growMs, isMature, MAX_POND_MUD, MUD_ITEM_ID, withRegen } from '../../../../src/domain/farm';
 import { boardOf, makeOrder } from '../../../../src/domain/orders';
 import { SEASON_EPOCH_MS } from '../../../../src/domain/season';
-import { serverApply } from '../../../../src/engine/sliceServer';
+import { applyChapterTwoBatch, loadChapterTwoSave, serverApply } from '../../../../src/engine/sliceServer';
 import { newSliceSave, reconcileSliceSave } from '../../../../src/game/slice/sliceSave';
 import { performWork, SOUP_ID, workGroups, workIngredients, workState } from './farm-jobs';
+
+import { chapterTwo } from './chapter-two';
+import type { StoryPath } from '../../../../src/domain/story';
 
 const start = SEASON_EPOCH_MS + 86_400_000;
 const random = () => 0.5;
@@ -22,14 +25,16 @@ const buildingRepairs = ['COOP', 'KITCHEN'] as const;
 type Region = keyof typeof regions;
 type FarmResponse = { status: number; payload: unknown };
 type FarmSessionOptions = {
+  chapter2Fixture?: boolean;
   workFixture?: boolean;
   fullStamina?: boolean;
-  persisted?: { save?: unknown; now?: unknown };
+  persisted?: { save?: unknown; now?: unknown; profile?: unknown; chapter2Choice?: unknown };
 };
 
 const reply = (status: number, payload: unknown): FarmResponse => ({ status, payload });
 
-export function createFarmSession({ workFixture = false, fullStamina = false, persisted }: FarmSessionOptions = {}) {
+export function createFarmSession({ chapter2Fixture = false, workFixture = false, fullStamina = false, persisted }: FarmSessionOptions = {}) {
+  workFixture = workFixture || chapter2Fixture;
   const hen = findItem(regions.coop.species);
   const fish = findItem(regions.pond.species);
   const rice = findItem(regions.garden.species);
@@ -169,20 +174,68 @@ export function createFarmSession({ workFixture = false, fullStamina = false, pe
     };
   }
 
-  const storedSave = persisted && reconcileSliceSave(persisted.save);
-  if (persisted && storedSave && typeof persisted.now === 'number' &&
+  let choice: StoryPath | null = null;
+  const profile = chapter2Fixture ? 'chapter2' : undefined;
+  const matching = persisted && persisted.profile === profile;
+  const storedSave = matching && reconcileSliceSave(persisted.save);
+  // v1 stores the chapter choice beside the farm. Join it only on the trusted side.
+  const rawSave = persisted?.save;
+  const invalidSave = chapter2Fixture && matching && (
+    !Number.isSafeInteger(persisted.now) || Number(persisted.now) < now ||
+    !storedSave || storedSave.staminaUpdatedAt > Number(persisted.now) ||
+    !rawSave || typeof rawSave !== 'object' || 'chapter2Choice' in rawSave ||
+    !loadChapterTwoSave({ ...rawSave, chapter2Choice: persisted.chapter2Choice ?? undefined })
+  );
+  if (!invalidSave && persisted && storedSave && typeof persisted.now === 'number' &&
       Number.isFinite(persisted.now) && persisted.now >= now) {
     save = storedSave;
     now = persisted.now;
+    if (chapter2Fixture && (persisted.chapter2Choice === 'EMP' || persisted.chapter2Choice === 'PRAG')) {
+      choice = persisted.chapter2Choice;
+    }
+  }
+
+  function boardState() {
+    const board = workState(save, now, regions.garden.ids);
+    if (!chapter2Fixture) return board;
+    const trial = chapterTwo(save, choice);
+    const genealogy = board.groups.find(group => group.name === 'Gia Phả');
+    if (genealogy) {
+      for (const job of trial.jobs) genealogy.jobs.push({ ...job, confirm: undefined, pot: false });
+    }
+    return { ...board, chapter2: trial.state };
   }
 
   return {
     dispatch,
-    serialize: () => JSON.stringify({ save, now }),
+    invalidSave: Boolean(invalidSave),
+    serialize: () => JSON.stringify(chapter2Fixture ? { save, now, profile, chapter2Choice: choice } : { save, now }),
   };
 
   function dispatch(method: string, path: string, raw: string): FarmResponse {
-    if (method === 'GET' && path === '/work') return reply(200, workState(save, now, regions.garden.ids));
+    if (invalidSave) return reply(409, { ok: false, message: 'Bản lưu Chương 2 không hợp lệ, đã dừng ghi.' });
+    // One read-only view at the session clock. No fixture initialization or writes.
+    if (method === 'GET' && path === '/land') {
+      const next = estateOf(save).reclaimed;
+      const region = RECLAIM_REGIONS[next];
+      const fields = save.tiles.filter(tile => tile.zoneType === 'LAND');
+      const left = Math.min(...fields.map(tile => tile.tileX));
+      const top = Math.min(...fields.map(tile => tile.tileY));
+      return reply(200, {
+        expansion: region ? {
+          id: `reclaim:${next}`, gold: reclaimCost(next), stamina: EXPAND_STAMINA,
+          tiles: region.map(tile => ({ x: tile.x - left, z: tile.y - top })),
+        } : null,
+        riceSlots: regions.garden.ids,
+        plots: fields.map(tile => ({
+          x: tile.tileX - left, z: tile.tileY - top,
+          id: tile.id, species: tile.itemId, mature: Boolean(tile.itemId && isMature(tile, now)),
+        })),
+        pond: snapshot('pond').board, coop: snapshot('coop').board,
+        kitchen: kitchenSnapshot(), gold: save.gold, stamina: withRegen(save, now).stamina,
+      });
+    }
+    if (method === 'GET' && path === '/work') return reply(200, boardState());
     if (method === 'GET' && path === '/inventory') return reply(200, inventorySnapshot());
     if (method === 'GET' && path === '/htx/board') return reply(200, htxSnapshot());
     if (method === 'GET' && path === '/kitchen') return reply(200, kitchenSnapshot());
@@ -240,15 +293,30 @@ export function createFarmSession({ workFixture = false, fullStamina = false, pe
           !ingredients.every((item): item is string => typeof item === 'string' && workIngredients.includes(item))) {
         return reply(400, invalid);
       }
+      if (chapter2Fixture && (id === 'chapter:2' || id.startsWith('path:2:') || id === 'dredge' || id.startsWith('mud:'))) {
+        const action = id === 'chapter:2' ? { type: 'CLAIM_CHAPTER', chapterNo: 2 }
+          : id === 'dredge' ? { type: 'DREDGE' }
+          : id.startsWith('mud:') ? { type: 'APPLY_MUD', tileId: id.slice(4) }
+          : { type: 'CHOOSE_CHAPTER_TWO', path: id.slice(7) };
+        const out = applyChapterTwoBatch({ ...save, chapter2Choice: choice ?? undefined }, [action], now, () => 0);
+        if (!out) return reply(400, { ...boardState(), ok: false, message: invalid.message });
+        const result = out.results[0];
+        if (result.ok) {
+          const { chapter2Choice, ...next } = out.save;
+          save = next;
+          choice = chapter2Choice ?? null;
+        }
+        return reply(200, { ...boardState(), ok: result.ok, message: result.message });
+      }
       const job = workGroups(save, now, regions.garden.ids).flatMap(({ jobs }) => jobs).find((candidate) => candidate.id === id);
-      if (!job) return reply(200, { ...workState(save, now, regions.garden.ids), ok: false, message: 'Việc đã đổi. Chọn lại từ bảng.' });
+      if (!job) return reply(200, { ...boardState(), ok: false, message: 'Việc đã đổi. Chọn lại từ bảng.' });
       if (job.confirm && (!('confirmed' in payload) || payload.confirmed !== true)) {
-        return reply(200, { ...workState(save, now, regions.garden.ids), ok: false, message: 'Hãy xác nhận trước khi thực hiện.' });
+        return reply(200, { ...boardState(), ok: false, message: 'Hãy xác nhận trước khi thực hiện.' });
       }
       const out = performWork(save, now, job, ingredients, workFixture ? () => 0 : Math.random);
       save = out.save;
       now = out.now;
-      return reply(200, { ...workState(save, now, regions.garden.ids), ok: out.ok, message: out.message });
+      return reply(200, { ...boardState(), ok: out.ok, message: out.message });
     }
     if (delivery) {
       if (!payload || typeof payload !== 'object' || !('slot' in payload) || !('id' in payload) ||

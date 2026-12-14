@@ -1,6 +1,6 @@
 # 07 · Lộ trình
 
-Các pha, nội dung, cổng kiểm chứng và thẻ việc. Xem luật ở `01`, số liệu ở `03`, chiến lược ở `docs/REVIEW-2026-11-10.md`.
+Luật ở `01`, số liệu ở `03`, chiến lược ở `docs/REVIEW-2026-11-10.md`.
 PO duyệt lộ trình (QD-18, QD-20) và cho làm LT-11 trước (QD-17). Đang chạy P1 (LT-12).
 
 ### LT-01 · Nguyên tắc
@@ -18,11 +18,12 @@ PO duyệt lộ trình (QD-18, QD-20) và cho làm LT-11 trước (QD-17). Đang
 | **P4 Các Đợt nội dung** | 4–6 tuần/Đợt | LT-05 | Mỗi Đợt: kiểm cân bằng trên số liệu thật, D7 không giảm |
 | **Sau 1.0** | — | Miền thứ 2 và 3; Sảnh Chung (GP-80); app Capacitor | Cộng đồng đủ đông |
 
+- [x] ~~P2 · Đất, vật liệu, dáng đi, Ch.2, server và lưu.~~
 - [x] ~~P2 [Vườn, Chuồng](qa/P2-LUONG-GA-RI-2026-12-13.md), [Bếp](qa/P2-BEP-CUI-3D-2026-12-12.md)~~ · Chờ máy thật.
 
 ### LT-03 · Vertical slice (P1)
 - **Miền:** Bắc Bộ (QD-15, QD-21).
-- **Bản đồ:** điền trang đổ nát với 3 hạng mục sửa được (nhà, giếng, chuồng gà).
+- **Bản đồ:** điền trang đổ nát, sửa nhà, giếng và chuồng gà.
 - **Nhân vật:** đi lại có công cụ cuốc / tưới / liềm; chạm nhanh vào ô (GP-02).
 - **Nội dung:** ~8 loài trải 2 mùa (5 cây, 2 vật nuôi, 1 cá); 1 xưởng (Bếp Củi); bảng đơn HTX.
 - **Làng và cốt truyện:** 2 NPC có tim; Chương 1; 15 phút đầu có hướng dẫn.

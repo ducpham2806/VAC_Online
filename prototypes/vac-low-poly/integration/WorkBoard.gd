@@ -7,6 +7,7 @@ const INK := Color("#513321")
 # Font Web thiếu emoji trong thông báo dùng chung với Phaser.
 var result_icons := RegEx.create_from_string("[\\x{1F000}-\\x{1FAFF}\\x{2600}-\\x{27BF}\\x{FE0F}]")
 var request: Node
+var heading: Label
 var summary: Label
 var feedback: Label
 var group_select: OptionButton
@@ -17,6 +18,7 @@ var detail: Label
 var run: Button
 var close: Button
 var retry: Button
+var requested_job := ""
 var pending_confirm := ""
 var snapshot: Dictionary = {}
 var last_ok := false
@@ -44,7 +46,8 @@ func _ready() -> void:
 	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 6)
 	panel.add_child(body)
-	body.add_child(_label("Việc nông trại", 22))
+	heading = _label("Việc nông trại", 22)
+	body.add_child(heading)
 	summary = _label("", 15)
 	body.add_child(summary)
 	group_select = OptionButton.new()
@@ -154,11 +157,43 @@ func _receive(result: int, code: int, _headers: PackedStringArray, content: Pack
 	summary.text = "%d ô ruộng · %d vàng · %d thể lực · Gỗ %d · Đá %d · Bùn %d" % [
 		snapshot.fields, snapshot.gold, snapshot.stamina, snapshot.wood, snapshot.stone, snapshot.mud,
 	]
+	heading.text = "Việc nông trại · Thử Chương 2" if snapshot.has("chapter2") else "Việc nông trại"
 	group_select.clear()
 	for group in snapshot.groups:
 		group_select.add_item(group.name)
 	group_select.select(previous)
 	_update_jobs()
+	if not requested_job.is_empty():
+		var target := requested_job
+		requested_job = ""
+		if target.begins_with("plot:"):
+			var tile := target.trim_prefix("plot:")
+			# Only select a suggested action. The player can change it or close.
+			target = _plot_action(tile)
+		for group in snapshot.groups.size():
+			var jobs: Array = snapshot.groups[group].jobs
+			for index in jobs.size():
+				if jobs[index].id == target:
+					group_select.select(group)
+					_update_jobs()
+					job_select.select(index)
+					_show_job()
+					if target.begins_with("reclaim:") and jobs[index].get("confirm") != null:
+						pending_confirm = target
+						run.text = "Xác nhận mua"
+					return
+		feedback.text = "Ô đất đã thay đổi. Đóng bảng để cập nhật."
+		feedback.show()
+		run.hide()
+
+func _plot_action(tile: String) -> String:
+	for action in ["plant:", "water:", "harvest:"]:
+		for group in snapshot.groups:
+			for job in group.jobs:
+				var id: String = job.id
+				if id == action + tile or id.begins_with(action + tile + ":"):
+					return id
+	return ""
 
 func _failed() -> void:
 	busy = false
@@ -171,7 +206,7 @@ func _failed() -> void:
 func _update_jobs() -> void:
 	job_select.clear()
 	for job in snapshot.groups[group_select.selected].jobs:
-		job_select.add_item(job.label)
+		job_select.add_item(_plain(job.label) if str(job.id).begins_with("path:2:") else job.label)
 		job_select.set_item_metadata(job_select.item_count - 1, job)
 	if job_select.item_count > 0:
 		job_select.select(0)
@@ -192,6 +227,24 @@ func _show_job() -> void:
 				choice.add_item("%s (%d)" % [ingredient.name, int(ingredient.have)])
 				choice.set_item_metadata(choice.item_count - 1, ingredient.id)
 			choice.select(0)
+	job_select.show()
+	run.show()
+	if snapshot.has("chapter2") and snapshot.groups[group_select.selected].name == "Gia Phả":
+		var chapter: Dictionary = snapshot.chapter2
+		var counts: PackedStringArray = []
+		for goal in chapter.goals:
+			counts.append("%s %d/%d" % [_plain(goal.label), goal.have, goal.target])
+		var hint: String = chapter.lock
+		if chapter.claimed:
+			hint = "Đã nhận thưởng"
+		elif chapter.choice != null:
+			hint = "Đã chọn biếu" if chapter.choice == "EMP" else "Đã chọn bán"
+		elif hint.is_empty():
+			hint = "Chọn hướng riêng cho Chương 2"
+		job_select.visible = job_select.item_count > 0
+		run.visible = job_select.visible
+		detail.text = "Chương 2 · Cấp %d (cần %d) · %d/%d mục tiêu · %s\n%s" % [
+			chapter.level, chapter.minLevel, chapter.done, chapter.goals.size(), hint, "   ·   ".join(counts)]
 	detail.visible = not detail.text.is_empty()
 	_controls()
 

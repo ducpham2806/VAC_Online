@@ -2,23 +2,25 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
-## 13/12/2026 · Vườn và Chuồng 3D
-- [Ngô, Cải và Gà Ri](qa/P2-LUONG-GA-RI-2026-12-13.md) dùng GLB theo từng ô.
-- Luống có số ô, lịch chín và nút thu. Hai ô lúa giữ nguyên.
-- Trứng theo lứa, gà theo ô đã thả.
-- Đã kiểm ở hai cỡ trên máy tính. Chờ điện thoại thật.
+## 14/12/2026 · Chi tiết nông trại
+- [Ảnh và bài kiểm](qa/P2-HARVEST-2026-12-14.md).
+- Ngói, gỗ, đá và vải có vân riêng.
+- Kho và Chuồng có huy hiệu riêng.
+- Nông dân bước, dừng, vẫy tay và quay đầu.
+- Giảm chuyển động giữ tư thế đứng.
 
-## 12/12/2026 · Kho P2
-- [Kho](qa/P2-KHO-2026-12-12.md) hiện đủ bảy loài đã thu qua Việc.
-- Hai cột vừa màn hình ngang, giữ số 0 khi hết hàng.
-- Nấu canh trừ đúng cá, cải và hành. Rau Muống và Ngô giữ nguyên.
-- Đã kiểm bản lưu sau khi mở lại. Chờ điện thoại thật.
+## 14/12/2026 · Mở rộng đất P2
+- [Nông trại](qa/P2-VALLEY-2026-12-14.md) có camera kéo, thu phóng và nút 1×.
+- Mái ngói, đất, cỏ, nước và nhân vật có hình mới.
+- Biển báo đọc sản lượng sẵn sàng từ phiên.
+- Mua lô liền kề, giữ nguyên vị trí ruộng cũ.
+- Đã kiểm trên máy tính.
 
-## 12/12/2026 · E3 · Bếp Củi 3D
-- `9bf2a2f` dùng chung mô hình ở bản đồ và trong phòng.
-- Hơi và nắp nồi có chế độ giảm chuyển động.
-- Mẹt hiện đúng cơm hoặc canh. Nhận xong, tải lại Kho khớp.
-- [Bằng chứng và Preview](qa/P2-BEP-CUI-3D-2026-12-12.md). Chờ máy thật và duyệt bố cục.
+## 14/12/2026 · Nông trại liền cảnh
+- [Ảnh P2](qa/P2-LAND-2026-12-14.md) trên máy tính.
+- Chạm công trình để đổi thao tác cùng camera.
+- Ô đất theo bản lưu, vàng và thể lực theo phiên.
+- Hồ sơ mẫu riêng có sẵn vật nuôi và cây trồng.
 
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.

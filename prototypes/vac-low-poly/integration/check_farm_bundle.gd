@@ -80,10 +80,35 @@ func _run() -> void:
 	root.add_child(host)
 	await process_frame
 	var key := "%dx%d" % [root.size.x, root.size.y]
+	var farm = host.farm_view
+	var deadline := Time.get_ticks_msec() + 5500
+	while farm.last_crops.is_empty() and Time.get_ticks_msec() < deadline:
+		await process_frame
+	_check(farm.last_crops.size() == 6, "Six original plots")
+	if farm.last_crops.is_empty():
+		_finish(key, "FARM_BUNDLE")
+		return
+	var first: Vector3 = farm.plot_position(farm.last_crops[0])
+	var sign: Button = farm.life.notices[4]
+	_check(sign.is_visible_in_tree() and sign.size.y >= 44, "Expansion sign is accessible")
+	_press(sign)
+	await process_frame
+	if host.work_view == null:
+		_check(false, "Open offer from the field")
+		_finish(key, "FARM_BUNDLE")
+		return
+	await _wait_work(host.work_view)
+	var quote = host.work_view
+	_check(quote.pending_confirm == "reclaim:0" and quote.snapshot.reclaimed == 0 and quote.detail.visible,
+		"Opening the sign quotes the next plot without charging")
+	var balance := int(quote.snapshot.gold)
+	_press(quote.close)
+	await process_frame
 	if not await _open_work(host):
 		_finish(key, "FARM_BUNDLE")
 		return
 	var view = host.work_view
+	_check(view.snapshot.gold == balance and view.snapshot.reclaimed == 0, "Cancel keeps the original land and gold")
 	var initial_fields := int(view.snapshot.fields)
 	var bounds: Rect2 = view.run.get_global_rect()
 	_check(bounds.size.y >= 44.0 and root.get_visible_rect().encloses(bounds), "Farm work fits in the window")
@@ -120,6 +145,15 @@ func _run() -> void:
 	if not await _enter(host, 0):
 		_finish(key, "FARM_BUNDLE")
 		return
+	deadline = Time.get_ticks_msec() + 5500
+	while farm.last_crops.size() < 28 and Time.get_ticks_msec() < deadline:
+		await process_frame
+	_check(farm.last_crops.size() == 28 and farm.life.offer.is_empty(), "Both new regions are on the map")
+	_check(first == farm.plot_position(farm.last_crops[0]), "Original plot stays fixed")
+	var outer: Dictionary = farm.last_crops.back()
+	var at: Vector2 = farm.camera.unproject_position(farm.plot_position(outer))
+	_check(root.get_visible_rect().has_point(at), "Outer plot remains in the playable viewport")
+	_check(host.work_view == null, "No pending purchase after opening Garden")
 	var young = host.room_view
 	_press(young.switch_beds)
 	await process_frame

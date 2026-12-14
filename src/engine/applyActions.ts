@@ -5,11 +5,11 @@
  */
 import { CROP_SEASONS } from '../data/seasons';
 import type { FarmTileEntity, RegionType, Season } from '../data/types';
-import { type FarmResult, type FarmSave, findItem, harvest, plant, sellToHtx, water, withRegen } from '../domain/farm';
+import { type FarmResult, type FarmSave, applyMud, dredgePond, findItem, harvest, plant, sellToHtx, water, withRegen } from '../domain/farm';
 import { canSowInSeason, seasonAt } from '../domain/season';
 import { type StructureId, clearObstacle, isRepaired, reclaimRegion, repairStructure } from '../domain/estate';
 import { giftItem, talk } from '../domain/npc';
-import { choosePath, claimChapter } from '../domain/story';
+import { chooseChapterTwo, choosePath, claimChapter } from '../domain/story';
 import { type KitchenRules, type KitchenSave, collectCraft, discoverRecipe, eatDish, startCraft } from '../domain/cooking';
 import { deliverOrder, refreshOrders, skipOrder } from '../domain/orders';
 import { SLICE_KITCHEN_ID, SLICE_RECIPES, SLICE_SPECIES, SLOT_SPECIES, slotAt, sliceUnlockLevel } from '../data/sliceContent';
@@ -27,6 +27,9 @@ export type Action =
   | { type: 'RECLAIM'; regionIndex: number }
   | { type: 'TALK'; npcId: string }
   | { type: 'GIFT'; npcId: string; itemId: string }
+  | { type: 'DREDGE' }
+  | { type: 'APPLY_MUD'; tileId: string }
+  | { type: 'CHOOSE_CHAPTER_TWO'; path: 'EMP' | 'PRAG' }
   | { type: 'CHOOSE_PATH'; path: string }
   | { type: 'CLAIM_CHAPTER'; chapterNo: number }
   | { type: 'COOK'; productId: string }
@@ -65,6 +68,7 @@ export interface EngineContext {
    * Bếp Củi mở ở Giai đoạn 1 với 2 món. Server đặt theo chế độ chơi, không đọc từ người chơi.
    */
   slice?: boolean;
+  chapter2Trial?: boolean;
 }
 
 export interface ApplyOutput {
@@ -115,6 +119,10 @@ function ref(action: Action): string {
       return action.npcId;
     case 'GIFT':
       return `${action.npcId}:${action.itemId}`;
+    case 'DREDGE':
+      return 'POND';
+    case 'CHOOSE_CHAPTER_TWO':
+      return 'CH2:' + action.path;
     case 'CHOOSE_PATH':
       return action.path;
     case 'CLAIM_CHAPTER':
@@ -203,8 +211,18 @@ function step(save: FarmSave, action: Action, ctx: EngineContext): FarmResult {
       return giftItem(save, action.npcId, action.itemId, ctx.now);
     case 'CHOOSE_PATH':
       return choosePath(save, action.path);
+    case 'DREDGE':
+    case 'APPLY_MUD':
+    case 'CHOOSE_CHAPTER_TWO':
+      if (!ctx.chapter2Trial) return { ok: false, message: 'Chưa mở Chương 2' };
+      if (action.type === 'DREDGE') return dredgePond(save, ctx.now);
+      if (action.type === 'CHOOSE_CHAPTER_TWO') return chooseChapterTwo(save, action.path);
+      if (!save.tiles.some(t => t.id === action.tileId && t.zoneType === 'LAND')) {
+        return { ok: false, message: 'Cần bón bùn trên đất trồng' };
+      }
+      return applyMud(save, action.tileId, ctx.now, ctx.rng);
     case 'CLAIM_CHAPTER':
-      return claimChapter(save, action.chapterNo);
+      return claimChapter(save, action.chapterNo, ctx.chapter2Trial);
     case 'COOK':
       return kitchen(save, (k) => startCraft(k, SLICE_KITCHEN_ID, action.productId, ctx.gameStage, ctx.now, rules));
     case 'COLLECT_DISH':
