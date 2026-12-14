@@ -133,3 +133,10 @@
 - Cây lớn theo trạng thái ô.
 - Thu theo số ô, giữ ô bên cạnh.
 - Mở lại kiểm tồn Kho.
+
+## 14/12/2026 · Chạm ô
+- [Bảng theo ô](qa/P2-PLOT-2026-12-14.md).
+- Chọn giống theo ô và mùa.
+- Xem vàng còn lại trước khi gieo.
+- Tưới hoặc bón khi đủ điều kiện.
+- Thu cây chín theo ô.
