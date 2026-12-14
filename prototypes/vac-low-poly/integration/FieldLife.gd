@@ -31,8 +31,7 @@ func _notification(what: int) -> void:
 var elapsed := 0.0
 var birds: Array[Vector3] = []
 var perch: Array[Vector3] = []
-var walker := Node3D.new()
-var limbs: Array[Node3D] = []
+var walker := preload("./Farmer.gd").new()
 var crowns: Array[Node3D] = []
 
 func _ready() -> void:
@@ -63,7 +62,8 @@ func _ready() -> void:
 		birds.append(hen.position)
 	for fish in farm.fish:
 		perch.append(fish.position)
-	_make_walker()
+	add_child(walker)
+	walker.build(farm.meshes)
 
 func _button(text: String) -> Button:
 	var b := Button.new()
@@ -276,41 +276,12 @@ func _part(parent: Node3D, shape: String, pos: Vector3, size: Vector3, tint: Col
 	parent.add_child(part)
 	return part
 
-func _make_walker() -> void:
-	add_child(walker)
-	var skin := Color("#ed9c61")
-	var cloth := Color("#ce3e25")
-	var dark := Color("#442735")
-	_part(walker,"facets",Vector3(0,0.52,0),Vector3(0.52,0.54,0.39),cloth)
-	_part(walker,"facets",Vector3(0,0.88,0),Vector3(0.55,0.54,0.49),skin)
-	_part(walker,"facets",Vector3(0,0.94,-0.065),Vector3(0.58,0.57,0.45),dark)
-	for side in [-1,1]:
-		_part(walker,"facets",Vector3(side*0.11,0.91,0.225),Vector3(0.052,0.083,0.047),dark)
-		for arm in [false,true]:
-			var joint := Node3D.new()
-			walker.add_child(joint)
-			joint.position = Vector3(side * (0.26 if arm else 0.115),0.67 if arm else 0.39,0)
-			limbs.append(joint)
-			_part(joint,"facets",Vector3(0,-0.145,0),Vector3(0.18,0.36,0.19),cloth if arm else dark)
-			_part(joint,"facets",Vector3(0,-0.30,0.045),Vector3(0.16,0.16,0.17) if arm else Vector3(0.21,0.15,0.32),skin if arm else Color("#743916"))
-	_part(walker,"cone",Vector3.UP*1.23,Vector3(0.93,0.40,0.93),Color("#f1b344"))
-	_part(walker,"prism",Vector3.UP*1.045,Vector3(0.92,0.045,0.92),Color("#ffda77"))
-	_walk()
-
-func _walk() -> void:
-	var phase := elapsed * 0.52
-	var stride := sin(elapsed * 7) * cos(phase)
-	walker.position = Vector3(0,0.17+absf(stride)*0.045,0.51+sin(phase)*2.52)
-	walker.rotation.y = PI * 0.5 * (1-smoothstep(-0.25,0.25,cos(phase)))
-	for k in limbs.size():
-		limbs[k].rotation.x = stride * (0.66 if k in [0,3] else -0.66)
-
 func _process(delta: float) -> void:
 	if reduced:
 		return
 	elapsed += minf(delta,0.1)
 	farm.water.set_shader_parameter("clock",elapsed)
-	_walk()
+	walker.pose(elapsed)
 	for k in birds.size():
 		var t := elapsed * 1.5 + k * 2.7
 		var bird: Node3D = farm.hens[k]

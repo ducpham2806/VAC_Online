@@ -56,6 +56,21 @@ func _run() -> void:
 	await process_frame
 	var key := "%dx%d" % [root.size.x, root.size.y]
 	var farm = host.farm_view
+	var actor = farm.life.walker
+	var greeted := false
+	var grounded := true
+	for sample in 180:
+		actor.pose(sample / 12.0)
+		greeted = greeted or actor.arms[1].rotation.z > 1.5
+		var sole := minf(actor.feet[0].global_position.y, actor.feet[1].global_position.y)
+		grounded = grounded and absf(sole - .232) < .006
+	_check(grounded and greeted, "Foot contact and greeting across a complete walk")
+	actor.pose(farm.life.elapsed)
+	farm.life.reduced = true
+	var paused: Transform3D = actor.transform
+	await process_frame
+	_check(actor.transform == paused, "Reduced motion holds the farmer in place")
+	farm.life.reduced = false
 	_check(farm != null and host.room_view == null and root.content_scale_size == Vector2i.ZERO,
 		"Launcher opens the farm")
 	if farm == null:

@@ -38,5 +38,16 @@ void fragment() {
 	float shade=min(yard(p,vec2(-2.65,-2.8),vec2(1.34,1.05)),yard(p,vec2(3.15,-2.97),vec2(1.02,0.78)));
 	shade=min(shade,yard(p,vec2(5.14,-0.03),vec2(0.68,0.55)));
 	shade=min(shade,length((p-vec2(2.65,2.3))*vec2(.75,1.0))-1.64);
+	shade=min(shade,yard(p,vec2(-5.04,-.58),vec2(.87,.72)));
+	shade=min(shade,length(p-vec2(0,-3.31))-.65);
+	// Short tapered brush marks in the turf and curved rake marks along the path.
+	vec2 tuft = p*vec2(7.0,4.5);
+	vec2 stem = fract(tuft)-.5;
+	float offset = hash(floor(tuft));
+	float blade = abs(stem.x+.38*stem.y + (offset-.5)*.37);
+	float brush = (1.0-smoothstep(.02,.105,blade))*(1.0-smoothstep(.12,.38,abs(stem.y)));
+	base += smoothstep(.10,.45,d)*brush*(offset-.52)*.15;
+	float rake = sin(p.x*17.0+sin(p.y*2.4)*1.6+patch*7.0);
+	base += (1.0-smoothstep(-.35,.0,d))*.031*rake;
 	ALBEDO=base*(0.64+0.36*smoothstep(-0.15,0.39,shade))*(0.93+0.07*grain);
 }

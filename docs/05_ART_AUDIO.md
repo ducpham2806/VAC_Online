@@ -88,6 +88,8 @@ Hậu kỳ bắt buộc: `tools/art/recolor_outline.py --check` phải ra 0 pixe
 
 ### AR-60 · Chuyển hệ đồ họa low-poly theo từng lớp
 
+P2 · Dùng vân gỗ, đá, ngói và bóng tiếp xúc theo vật liệu. Người làm vườn đội nón lá, bước theo quãng đường, dừng và vẫy chào. Chế độ giảm chuyển động giữ nguyên tư thế.
+
 P2 · Mua từng lô kế bên qua lệnh khai hoang hiện có. Giữ kích thước luống, đánh dấu lô mở tiếp, có thu phóng và nút về toàn cảnh. Cử động trang trí không thay đổi giờ chơi.
 
 P2 · Thử một thửa đất liên tục theo yêu cầu ngày 14/12/2026. Vườn, Ao, Chuồng, Bếp và HTX cùng camera. Chạm công trình để đổi bảng thao tác ngay tại chỗ. Mái ngói cong, tán cây tròn, nền cỏ sáng và lối đất ấm. Dựng hình riêng cho VAC từ ảnh tham khảo của PO.
