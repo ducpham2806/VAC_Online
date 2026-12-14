@@ -18,7 +18,7 @@ PO duyệt lộ trình (QD-18, QD-20) và cho làm LT-11 trước (QD-17). Đang
 | **P4 Các Đợt nội dung** | 4–6 tuần/Đợt | LT-05 | Mỗi Đợt: kiểm cân bằng trên số liệu thật, D7 không giảm |
 | **Sau 1.0** | — | Miền thứ 2 và 3; Sảnh Chung (GP-80); app Capacitor | Cộng đồng đủ đông |
 
-- [x] ~~P2 · Đất, vật liệu, dáng đi, Ch.2, server và lưu.~~
+- [x] ~~P2 · Đất, art, FPS, cảm ứng, Bếp, Ch.2, lưu và server.~~
 - [x] ~~P2 [Vườn, Chuồng](qa/P2-LUONG-GA-RI-2026-12-13.md), [Bếp](qa/P2-BEP-CUI-3D-2026-12-12.md)~~ · Chờ máy thật.
 
 ### LT-03 · Vertical slice (P1)

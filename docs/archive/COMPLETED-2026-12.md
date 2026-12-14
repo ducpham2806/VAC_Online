@@ -99,3 +99,9 @@
 - Đủ cấp 3, đã nhận Chương 1 và đủ hai mục tiêu mới chọn hướng.
 - Giữ lựa chọn từng chương, không trả thưởng trùng sau mở lại.
 - Bản thường vẫn khóa. Không thay P1 hoặc DB.
+
+## 14/12/2026 · Nông trại liền cảnh
+- [Ảnh P2](qa/P2-LAND-2026-12-14.md) trên máy tính.
+- Chạm công trình để đổi thao tác cùng camera.
+- Ô đất theo bản lưu, vàng và thể lực theo phiên.
+- Hồ sơ mẫu riêng có sẵn vật nuôi và cây trồng.

@@ -196,6 +196,8 @@ var hens: Array[Node3D] = []
 var eggs: Array[Node3D] = []
 var beds := Node3D.new()
 var last_crops: Array = []
+var plot_nodes := {}
+var leaf_paints := {}
 var steam := Node3D.new()
 var meal: Node3D
 var kitchen_selected := false
@@ -244,10 +246,21 @@ func sync_land(data: Dictionary) -> void:
 	life.update(data)
 	if last_crops == data.plots:
 		return
-	last_crops = data.plots
-	for child in beds.get_children():
-		child.queue_free()
+	# A harvest should not reinstantiate all 28 plots and their GLBs.
+	last_crops = data.plots.duplicate(true)
+	var remaining := plot_nodes.duplicate()
 	for plot in last_crops:
+		remaining.erase(plot.id)
+		var tile: Node3D = plot_nodes.get(plot.id)
+		if tile != null:
+			if tile.get_meta("plot") == plot:
+				continue
+			_remove_plot(plot.id)
+		tile = Node3D.new()
+		tile.name = plot.id
+		tile.set_meta("plot", plot)
+		plot_nodes[plot.id] = tile
+		beds.add_child(tile)
 		var at := plot_position(plot)
 		var soil := MeshInstance3D.new()
 		soil.mesh = meshes["tile"]
@@ -261,15 +274,24 @@ func sync_land(data: Dictionary) -> void:
 			paint.set_shader_parameter("planted",planted)
 			soil_paints[planted] = paint
 		soil.material_override = soil_paints[planted]
-		beds.add_child(soil)
+		tile.add_child(soil)
 		if plot.species:
-			_plant(plot, at + Vector3.UP * 0.06, minf(CELL.x,CELL.z))
+			_plant(tile, plot, at + Vector3.UP * 0.06, minf(CELL.x,CELL.z))
+
+	for id in remaining:
+		_remove_plot(id)
+
+func _remove_plot(id: String) -> void:
+	var tile: Node3D = plot_nodes[id]
+	beds.remove_child(tile)
+	tile.queue_free()
+	plot_nodes.erase(id)
 
 var soup: Node3D
-func _plant(plot: Dictionary, at: Vector3, width: float) -> void:
+func _plant(tile: Node3D, plot: Dictionary, at: Vector3, width: float) -> void:
 	if plot.species == "CROP_01":
 		var asset := "lua-chin" if plot.mature else "lua-dang-lon"
-		_attach(load("res://asset/" + asset + ".glb"), at, width * 0.32, beds)
+		_attach(load("res://asset/" + asset + ".glb"), at, width * 0.32, tile)
 		return
 	var size := width * (1.0 if plot.mature else 0.55)
 	for j in 4:
@@ -277,7 +299,7 @@ func _plant(plot: Dictionary, at: Vector3, width: float) -> void:
 		if plot.species in ["CROP_03", "CROP_05"]:
 			var corn: bool = plot.species == "CROP_03"
 			var model := load("res://art/waxy_corn.glb") if corn else load("res://art/mustard_greens.glb")
-			_attach(model, pos, size * (0.43 if corn else 0.61), beds)
+			_attach(model, pos, size * (0.43 if corn else 0.61), tile)
 		else:
 			var onion: bool = plot.species == "CROP_04"
 			for side in [-1, 0, 1]:
@@ -286,10 +308,12 @@ func _plant(plot: Dictionary, at: Vector3, width: float) -> void:
 				leaf.scale = (Vector3(0.078,0.48,0.078) if onion else Vector3(0.15,0.34,0.19)) * size
 				leaf.rotation.z = side * (0.33 if onion else 0.84)
 				leaf.position = pos + Vector3(-side * 0.09,0.16,0) * size
-				var paint := StandardMaterial3D.new()
-				paint.albedo_color = Color("#8cc54a") if onion else Color("#2b9841")
-				leaf.material_override = paint
-				beds.add_child(leaf)
+				if not leaf_paints.has(onion):
+					var paint := StandardMaterial3D.new()
+					paint.albedo_color = Color("#8cc54a") if onion else Color("#2b9841")
+					leaf_paints[onion] = paint
+				leaf.material_override = leaf_paints[onion]
+				tile.add_child(leaf)
 
 func _meadow() -> void:
 	_piece("box", Vector3(0, 0.088, 0), Vector3(60, 0.104, 60), GRASS)
