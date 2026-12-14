@@ -2,6 +2,13 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 14/12/2026 · Cảm ứng P2
+- [Kiểm Bếp](qa/P2-TOUCH-2026-12-14.md).
+- Giữ ô không đổi.
+- Thu phóng theo tâm hai ngón.
+- Nhấc một ngón để kéo tiếp.
+- Kiểm cơm và canh sau tải lại.
+
 ## 14/12/2026 · Đo nhịp khung hình P2
 - [Phiếu đo trên trình duyệt](qa/P2-FRAMES-2026-12-14.md).
 - Bật theo URL và bấm đo trên bản Web.

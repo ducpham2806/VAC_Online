@@ -72,3 +72,8 @@
 - PO muốn thấy các công trình trên cùng đất và đổi kiểu model. `c037910` dựng mái ngói, giếng, vườn, cây và bảng thao tác liền cảnh. [Ảnh và kiểm thử](qa/P2-LAND-2026-12-14.md).
 - Đã kiểm 28 lượt Godot, chuyển công trình trên Chrome ở hai kích thước, lưu và mở lại bản mẫu. Mẫu cục bộ tách cổng khỏi lượt mới.
 - Chưa thử máy di động thật, đồng bộ staging hoặc phát hành. Chờ đánh giá bố cục và độ dễ đọc khi mở hết đất.
+
+## 14/12/2026 · Mua đất và thao tác trên bản đồ · codex/p2-chapter2-fixture
+- PO ưu tiên model, địa hình, kéo và thu phóng, báo thu hoạch, cử động và mở rộng bằng mua đất. `cb1565f` dùng lệnh khai hoang cùng mức phí hiện hành. [Ảnh và phiếu kiểm](qa/P2-VALLEY-2026-12-14.md).
+- 593 Vitest, kiểm kiểu, build và 28 lượt Godot đạt. Chrome đã mua cả hai lô, gieo và tải lại ở hai cỡ. Lỗi nối nút mở đất phát hiện trong lượt đầu đã sửa.
+- Chờ thử cảm ứng và tốc độ trên thiết bị thật. Chưa merge, đưa lên staging, production hay đổi DB.
