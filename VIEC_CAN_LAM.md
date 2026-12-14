@@ -88,6 +88,7 @@ Danh sách việc duy nhất. Xong thì `[x]` + gạch + ghi ngày, không xóa 
 - [x] ~~**Kho P2** — Hiện tồn Rau Muống, Ngô, Hành và Cải sau khi thu, nấu và mở lại. Kiểm ở cả hai cỡ.~~ ([12/12](docs/qa/P2-KHO-2026-12-12.md))
 - [x] ~~[Ngô, Cải và Gà Ri 3D](docs/qa/P2-LUONG-GA-RI-2026-12-13.md) theo ô, kiểm thu hoạch và mở lại.~~ (13/12)
 - [x] ~~[Chương 2 trên hồ sơ thử riêng](docs/qa/P2-CHUONG-2-2026-12-13.md) · Kiểm bộ đếm, cấp, thứ tự, lựa chọn và thưởng một lần. Giữ khóa ở bản thường.~~ (13/12)
+- [x] ~~[P2 · Model, địa hình, camera, chuyển động, báo thu hoạch và mua đất](docs/qa/P2-VALLEY-2026-12-14.md).~~ (14/12)
 - [x] ~~[Đưa các công trình P2 lên cùng thửa đất và thử model mới](docs/qa/P2-LAND-2026-12-14.md).~~ (14/12)
 - [x] ~~[Đồng bộ luật thưởng Chương 2 với server thử và kiểm toàn vẹn bản lưu](docs/qa/P2-SERVER-CH2-2026-12-13.md).~~ (13/12)
 - [ ] **Trước khi mở rộng beta** — Chốt mốc Lễ Cơm Mới giữa LT-02, LT-05 và TG-50 với PO. Chỉ mở nội dung sau khi qua cổng P1 và chốt phạm vi. Giữ các luật còn chờ ở [bàn giao](docs/SESSION-HANDOFF.md).

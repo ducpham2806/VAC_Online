@@ -2,6 +2,8 @@
 
 ## Chạy P2 cục bộ
 
+Kéo nền để di chuyển, dùng con lăn, chụm hai ngón hoặc nút + và − để thu phóng. Nút **1×** trở về toàn cảnh. Bấm **Mua đất** trên viền đứt để xem lô tiếp theo. Đọc giá và thể lực trước khi xác nhận. Chạm ô mới để chọn việc. [Ảnh và kiểm thử](../../docs/qa/P2-VALLEY-2026-12-14.md).
+
 Chạy `npm ci` một lần trong repo, rồi mở từ thư mục gốc bằng Godot 4.7.2. Dùng biến `GODOT_BIN` nếu Godot chưa có trong PATH.
 
 ```sh

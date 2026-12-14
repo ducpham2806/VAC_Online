@@ -1,7 +1,7 @@
 # Bàn giao · 14/12/2026 · P2 Đợt 1
 
 ## Tiếp theo
-- [Đất P2](qa/P2-LAND-2026-12-14.md) `c037910`. Thử máy thật với đủ ô.
+- [Đất P2](qa/P2-VALLEY-2026-12-14.md) `cb1565f`. Thử kéo, chụm ngón và đo tốc độ khi mua đủ đất trên máy thật.
 - [E3 · Bếp Củi 3D](qa/P2-BEP-CUI-3D-2026-12-12.md) từ `9bf2a2f`. Đã kiểm trên máy tính. Chờ duyệt bố cục và thử Safari iPhone, Chrome Android trên Preview mới.
 - [E2](qa/P2-WEB-E2-2026-12-12.md) giữ phiếu thử chung. Năm mẫu còn lại trong [lô ngày 03/12](COMPLETED.md#03122026--sáu-mẫu-3d-p2) vẫn là mẫu rời. PO duyệt ADR-003 theo QD-45. [Catalog và công thức](adr/ADR-003-mot-nguon-du-lieu.md) chuyển sang CSV. Chạy `npm run data:gen` sau khi sửa và `npm run data:check` trước khi commit.
 - [Đã rà Đợt 1 và Chương 2](qa/P2-DOT-1-CHUONG-2-2026-12-12.md). [Kho đủ bảy loài](qa/P2-KHO-2026-12-12.md) trên nhánh tại `1e609fd`. [Ngô, Cải và Gà Ri 3D](qa/P2-LUONG-GA-RI-2026-12-13.md) đã nối tại `3424141`. [Chương 2 thử riêng](qa/P2-CHUONG-2-2026-12-13.md) tại `6e2632a`. Giữ khóa bản thường. [Server thử và lưu](qa/P2-SERVER-CH2-2026-12-13.md) đã kiểm tại `58a8b0f`. Còn kiểm đồng bộ tài khoản trên staging trước mở thật. Mốc Lễ Cơm Mới còn chờ chốt giữa TG-50 và LT-05.

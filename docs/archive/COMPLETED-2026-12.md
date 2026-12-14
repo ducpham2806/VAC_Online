@@ -81,3 +81,9 @@
 - Hai cột vừa màn hình ngang, giữ số 0 khi hết hàng.
 - Nấu canh trừ đúng cá, cải và hành. Rau Muống và Ngô giữ nguyên.
 - Đã kiểm bản lưu sau khi mở lại. Chờ điện thoại thật.
+
+## 13/12/2026 · Vườn và Chuồng 3D
+- [Ngô, Cải và Gà Ri](qa/P2-LUONG-GA-RI-2026-12-13.md) dùng GLB theo từng ô.
+- Luống có số ô, lịch chín và nút thu. Hai ô lúa giữ nguyên.
+- Trứng theo lứa, gà theo ô đã thả.
+- Đã kiểm ở hai cỡ trên máy tính. Chờ điện thoại thật.

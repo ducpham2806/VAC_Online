@@ -2,6 +2,13 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 14/12/2026 · Mở rộng đất P2
+- [Nông trại](qa/P2-VALLEY-2026-12-14.md) có camera kéo, thu phóng và nút 1×.
+- Mái ngói, đất, cỏ, nước và nhân vật có hình mới.
+- Biển báo đọc sản lượng sẵn sàng từ phiên.
+- Mua lô liền kề, giữ nguyên vị trí ruộng cũ.
+- Đã kiểm trên máy tính.
+
 ## 14/12/2026 · Nông trại liền cảnh
 - [Ảnh P2](qa/P2-LAND-2026-12-14.md) trên máy tính.
 - Chạm công trình để đổi thao tác cùng camera.
@@ -19,12 +26,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Đủ cấp 3, đã nhận Chương 1 và đủ hai mục tiêu mới chọn hướng.
 - Giữ lựa chọn từng chương, không trả thưởng trùng sau mở lại.
 - Bản thường vẫn khóa. Không thay P1 hoặc DB.
-
-## 13/12/2026 · Vườn và Chuồng 3D
-- [Ngô, Cải và Gà Ri](qa/P2-LUONG-GA-RI-2026-12-13.md) dùng GLB theo từng ô.
-- Luống có số ô, lịch chín và nút thu. Hai ô lúa giữ nguyên.
-- Trứng theo lứa, gà theo ô đã thả.
-- Đã kiểm ở hai cỡ trên máy tính. Chờ điện thoại thật.
 
 ## 03/12/2026 · Sáu mẫu 3D P2
 - [Cỏ lay gió](qa/P2-POND-REED-WIND-3D.md) giữ riêng mẫu tĩnh.
