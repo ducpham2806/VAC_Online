@@ -98,6 +98,8 @@ func _card_position(slot: int) -> Vector2:
 	return Vector2((screen.x - total) * 0.5 + stride * slot, screen.y - 170.0)
 
 func _layout() -> void:
+	if not visible:
+		return
 	var screen := get_viewport_rect().size
 	title.position = Vector2(25, 16)
 	status.position = Vector2(screen.x - status.size.x - 25, 22)

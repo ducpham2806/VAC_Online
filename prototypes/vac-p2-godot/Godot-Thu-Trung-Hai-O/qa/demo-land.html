@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>VAC · Nông trại mẫu</title>
+<p id="status">Đang chuẩn bị nông trại mẫu…</p>
+<script src="p2-engine.js"></script>
+<script>
+// Local QA entry point beside a chapter2 export on its own port.
+// Only use the normal dispatcher. Never replace an existing profile.
+function read(path, job) {
+  const raw = window.vacP2Request(job ? 'POST' : 'GET', path,
+    job ? JSON.stringify({ id: job, confirmed: true }) : '');
+  const { status, payload } = JSON.parse(raw);
+  if (status !== 200 || (job && !payload.ok)) throw Error(job || path);
+  return payload;
+}
+try {
+  if (!['127.0.0.1', 'localhost'].includes(location.hostname) || !read('/work').chapter2) {
+    throw Error('Cần bản thử Chương 2 cục bộ');
+  }
+  if (localStorage.getItem('vac_p2_chapter2_fixture_v1') === null) {
+    for (const job of [
+      'repair:COOP', 'plant:P20_13', 'plant:P7_7:CROP_03', 'plant:P5_8:CROP_05',
+      'plant:P6_8:CROP_02', 'plant:P7_8:CROP_04', 'repair:KITCHEN',
+    ]) read('/work/run', job);
+    for (let step = 0; step < 15 && read('/land').plots.some(plot => !plot.mature); step++) {
+      read('/work/run', 'clock');
+    }
+  }
+  location.replace('index.html');
+} catch (error) {
+  document.getElementById('status').textContent = 'Không thể mở nông trại mẫu. ' + error.message;
+}
+</script>
+</html>

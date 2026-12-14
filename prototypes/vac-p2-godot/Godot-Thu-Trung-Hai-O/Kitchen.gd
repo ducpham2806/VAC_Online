@@ -85,6 +85,8 @@ func _exit_tree() -> void:
 	get_viewport().size_changed.disconnect(_layout)
 
 func _layout() -> void:
+	if not visible:
+		return
 	motion_button.position = Vector2(20, get_viewport_rect().size.y - 63)
 	panel.position = Vector2(get_viewport_rect().size.x * 0.5 + 31.0, 76.0)
 

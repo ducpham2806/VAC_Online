@@ -19,19 +19,19 @@ const HTX_HITBOX := AABB(HTX_ORIGIN + Vector3(-0.71, 0, -0.59), Vector3(1.42, 1.
 const KITCHEN_ORIGIN := Vector3(-5.02, 0.14, -0.62)
 const KITCHEN_HITBOX := AABB(KITCHEN_ORIGIN + Vector3(-0.77, 0, -0.62), Vector3(1.54, 1.62, 1.24))
 
-const GRASS := Color("#899154")
-const EARTH := Color("#a15c43")
-const PATH := Color("#d2ad77")
+const GRASS := Color("#73ba45")
+const EARTH := Color("#ac6439")
+const PATH := Color("#d7a55e")
 const BAMBOO := Color("#ba854d")
 const DARK_WOOD := Color("#694931")
 const RICE := Color("#a8ae53")
-const STONE := Color("#938574")
+const STONE := Color("#a69681")
 const REGIONS := [Vector3(-3.2, 0.21, 2.4), Vector3(2.65, 0.21, 2.3), Vector3(3.2, 0.21, -2.2), HTX_ORIGIN, KITCHEN_ORIGIN]
 const POND_HITBOX := AABB(Vector3(0.48, 0.04, 0.71), Vector3(4.34, 0.48, 3.18))
 const GARDEN_HITBOX := AABB(Vector3(-5.51, 0.14, 0.66), Vector3(4.20, 0.57, 3.25))
 const TITLES := ["Vườn", "Ao", "Chuồng", "HTX", "Bếp Củi"]
 const DESCRIPTIONS := ["Ruộng lúa", "Ao sen", "Chuồng Gà Ri", "Hợp tác xã", "Bếp Củi"]
-const CAMERA_OFFSET := Vector3(10.0, 10.0, 13.5)
+const CAMERA_OFFSET := Vector3(6.2, 12.6, 15.5)
 
 var camera: Camera3D
 var marker: MeshInstance3D
@@ -72,7 +72,9 @@ func _make_meshes() -> void:
 	cone.top_radius = 0.0
 	cone.radial_segments = 8
 	meshes["cone"] = cone
-	meshes["facets"] = _faceted_ball(12, 7)
+	meshes["facets"] = SphereMesh.new()
+	meshes["facets"].radial_segments = 12
+	meshes["facets"].rings = 7
 	meshes["detail"] = _faceted_ball(8, 4)
 	var ring := TorusMesh.new()
 	ring.inner_radius = 0.488
@@ -126,6 +128,18 @@ func _flush_batches() -> void:
 		var paint := StandardMaterial3D.new()
 		paint.albedo_color = Color.html(key.get_slice(":", 1))
 		paint.roughness = 0.92
+		if paint.albedo_color.to_html(false) == GRASS.to_html(false):
+			var noise := FastNoiseLite.new()
+			noise.frequency = 0.087
+			noise.fractal_octaves = 4
+			var gradient := Gradient.new()
+			gradient.colors = PackedColorArray([Color("#9fb893"), Color.WHITE])
+			var texture := NoiseTexture2D.new()
+			texture.noise = noise
+			texture.color_ramp = gradient
+			texture.width = 512
+			texture.height = 512
+			paint.albedo_texture = texture
 		group.material_override = paint
 		add_child(group)
 	batches.clear()
@@ -141,41 +155,214 @@ func _make_lighting() -> void:
 	sky.environment.background_mode = Environment.BG_COLOR
 	sky.environment.background_color = Color("#e9d5b4")
 	sky.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	sky.environment.ambient_light_color = Color("#f4e9d7")
-	sky.environment.ambient_light_energy = 0.48
+	sky.environment.ambient_light_color = Color("#fffbf2")
+	sky.environment.ambient_light_energy = 0.47
 	add_child(sky)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55.0, -36.0, 0.0)
-	sun.light_color = Color("#ffe9c4")
-	sun.light_energy = 0.58
+	sun.light_color = Color("#fff4dc")
+	sun.light_energy = 0.51
 	sun.shadow_enabled = true
 	add_child(sun)
 
+var sidebar := 0.0
+var resources := Label.new()
+var fish: Array[Node3D] = []
+var hens: Array[Node3D] = []
+var eggs: Array[Node3D] = []
+var beds := Node3D.new()
+var last_crops: Array = []
+var steam := Node3D.new()
+var meal: Node3D
+var kitchen_selected := false
+const STORE := Vector3(-2.65, 0.14, -2.8)
+
+func set_sidebar(width: float) -> void:
+	sidebar = width
+	resources.get_parent().offset_right = -16 - sidebar
+	resources.get_parent().offset_left = -16 - sidebar - resources.get_parent().get_combined_minimum_size().x
+	_fit_camera()
+
 func _fit_camera() -> void:
 	var viewport := get_viewport().get_visible_rect().size
-	var height := maxf(viewport.y, 1.0)
-	var aspect := maxf(viewport.x / height, 0.01)
-	# A shallow window reserves more vertical room for the unscaled HUD.
-	camera.size = maxf(lerpf(12.3, 13.8, 1.0 - smoothstep(390.0, 540.0, viewport.y)), 18.8 / aspect)
-	camera.v_offset = 0.0
-	var front := camera.unproject_position(Vector3(MAP_SIDE * 0.5, -1.02, MAP_SIDE * 0.5))
-	# Fit the visible front corner above the tab bar.
-	camera.v_offset = minf(0.0, (viewport.y - 74.0 - front.y) * camera.size / height)
+	var height := maxf(viewport.y, 1)
+	if not show_inventory:
+		camera.size = maxf(14.7 * height / maxf(height - 84, 1), 18.8 * height / viewport.x)
+		camera.v_offset = -1.80
+		return
+	camera.size = maxf(9.4 * height / maxf(height - 68, 1), 14.9 * height / maxf(viewport.x - sidebar, 1))
+	camera.h_offset = sidebar * camera.size / (2 * height)
+	camera.v_offset = -0.19
+
+func _attach(scene: PackedScene, at: Vector3, amount: float, parent: Node3D = self) -> Node3D:
+	var item := scene.instantiate() as Node3D
+	item.position = at
+	item.scale = Vector3.ONE * amount
+	parent.add_child(item)
+	return item
+
+func sync_land(data: Dictionary) -> void:
+	resources.text = "%d vàng   •   %d thể lực" % [data.gold, data.stamina]
+	for k in mini(data.pond.size(), fish.size()):
+		fish[k].visible = data.pond[k].stocked
+		fish[k].scale = Vector3.ONE * (0.54 if data.pond[k].mature else 0.37)
+	for k in mini(data.coop.size(), hens.size()):
+		hens[k].visible = data.coop[k].stocked
+		eggs[k].visible = data.coop[k].stocked and data.coop[k].mature
+	steam.visible = not kitchen_selected and data.kitchen.state == "cooking"
+	meal.visible = not kitchen_selected and data.kitchen.state == "ready"
+	soup.visible = meal.visible and data.kitchen.isSoup
+	meal.visible = meal.visible and not soup.visible
+	if last_crops == data.plots:
+		return
+	last_crops = data.plots
+	for child in beds.get_children():
+		child.queue_free()
+	var columns := 1
+	var rows := 1
+	for plot in last_crops:
+		columns = maxi(columns, int(plot.x) + 1)
+		rows = maxi(rows, int(plot.z) + 1)
+	var cell := Vector3(4.17 / columns, 0.105, 3.24 / rows)
+	for plot in last_crops:
+		# The fixture appends reclaimed plots. Tile coordinates keep rows stable.
+		var x := int(plot.x)
+		var z := int(plot.z)
+		var at := Vector3(-5.49 + (x + 0.5) * cell.x, 0.20, 0.68 + (z + 0.5) * cell.z)
+		var soil := MeshInstance3D.new()
+		soil.mesh = meshes["box"]
+		soil.scale = cell * 0.945
+		soil.position = at
+		soil.name = plot.id
+		var paint := StandardMaterial3D.new()
+		paint.albedo_color = Color("#99552e") if plot.species else Color("#b57745")
+		soil.material_override = paint
+		beds.add_child(soil)
+		if plot.species:
+			_plant(plot, at + Vector3.UP * 0.06, minf(cell.x,cell.z))
+
+var soup: Node3D
+func _plant(plot: Dictionary, at: Vector3, width: float) -> void:
+	if plot.species == "CROP_01":
+		var asset := "lua-chin" if plot.mature else "lua-dang-lon"
+		_attach(load("res://asset/" + asset + ".glb"), at, width * 0.32, beds)
+		return
+	var size := width * (1.0 if plot.mature else 0.55)
+	for j in 4:
+		var pos := at + Vector3((j % 2) - 0.5, 0, floori(j / 2.0) - 0.5) * width * 0.42
+		if plot.species in ["CROP_03", "CROP_05"]:
+			var corn: bool = plot.species == "CROP_03"
+			var model := load("res://art/waxy_corn.glb") if corn else load("res://art/mustard_greens.glb")
+			_attach(model, pos, size * (0.43 if corn else 0.61), beds)
+		else:
+			var onion: bool = plot.species == "CROP_04"
+			for side in [-1, 0, 1]:
+				var leaf := MeshInstance3D.new()
+				leaf.mesh = meshes["cone" if onion else "facets"]
+				leaf.scale = (Vector3(0.078,0.48,0.078) if onion else Vector3(0.15,0.34,0.19)) * size
+				leaf.rotation.z = side * (0.33 if onion else 0.84)
+				leaf.position = pos + Vector3(-side * 0.09,0.16,0) * size
+				var paint := StandardMaterial3D.new()
+				paint.albedo_color = Color("#8cc54a") if onion else Color("#2b9841")
+				leaf.material_override = paint
+				beds.add_child(leaf)
+
+func _meadow() -> void:
+	_piece("box", Vector3(0, 0.088, 0), Vector3(60, 0.104, 60), GRASS)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 14122026
+	for k in 950:
+		var x := rng.randf_range(-14, 14)
+		var z := rng.randf_range(-10, 10)
+		var at := Vector3(x, 0.14, z)
+		if absf(x) < 5.55 and absf(z) < 4:
+			continue
+		if k % 7 == 0:
+			_piece("detail", at + Vector3.UP * 0.083, Vector3(0.13,0.1,0.13), Color("#ffe584") if k % 2 else Color("#fff6d9"))
+		for side in [-1, 1]:
+			_piece("detail", at + Vector3(side * 0.055, 0.045, 0), Vector3(0.065,0.18,0.075), Color("#60b344") if k % 3 else Color("#bddd50"), Vector3(0, x, -side * 0.63))
+	for k in 48:
+		var x := rng.randf_range(-12, 12)
+		var z := rng.randf_range(-9, 9)
+		if absf(x) > 7.2 or z < -6.1 or z > 7.6:
+			_tree(Vector3(x, 0.14, z), rng.randf_range(0.65, 1.19))
+	for k in 32:
+		var z := k * 0.5 - 3.6
+		var x := sin(z * 0.72) * (0.14 if z < 4 else 1.2)
+		_piece("edge", Vector3(x, 0.146, z), Vector3(1.39 + 0.12 * sin(k), 0.014, 1.55), PATH)
+	for k in 20:
+		_piece("edge", Vector3(-4.92 + k * 0.52, 0.15, -0.53 + sin(k) * 0.065), Vector3(1.55, 0.022, 1.45), PATH)
+		_piece("detail", Vector3(rng.randf_range(-0.5,0.5),0.165,k * 0.46 - 2), Vector3(0.25,0.029,0.17), Color("#f8d789"))
+
+func _livestock() -> void:
+	for x in [2.14, 3.61]:
+		var at := Vector3(x, 0.24, -1.35)
+		hens.append(_attach(load("res://art/ga_ri_hen.glb"), at, 1.07))
+		hens[-1].hide()
+		var egg := MeshInstance3D.new()
+		egg.mesh = meshes["facets"]
+		egg.position = at + Vector3(0.45, 0.14, 0)
+		egg.scale = Vector3(0.21, 0.29, 0.21)
+		egg.hide()
+		add_child(egg)
+		eggs.append(egg)
+	for k in 3:
+		var perch := _attach(load("res://asset/ca-ro-dong.glb"), Vector3(1.54 + k * 1.06, 0.31, 2.18 + sin(k * 3.9) * 0.55), 0.5)
+		perch.rotation.y = k * 2.25
+		perch.hide()
+		fish.append(perch)
+	add_child(beds)
+	add_child(steam)
+	for k in 3:
+		var puff := MeshInstance3D.new()
+		puff.mesh = meshes["facets"]
+		puff.scale = Vector3.ONE * (0.18 + k * 0.075)
+		puff.position = KITCHEN_ORIGIN + Vector3(sin(k) * 0.18, 1.68 + k * 0.23, 0)
+		steam.add_child(puff)
+	steam.hide()
+	meal = _attach(load("res://asset/bat-com.glb"), KITCHEN_ORIGIN + Vector3(0.3, 0.27, 0.81), 0.67)
+	meal.hide()
+	soup = _attach(load("res://art/fish_soup_bowl.glb"), meal.position, 0.67)
+	soup.hide()
 
 func _make_farm() -> void:
-	_piece("box", Vector3(0, -0.96, 0), Vector3(MAP_SIDE, 0.12, MAP_SIDE), EARTH.darkened(0.22))
-	_piece("box", Vector3(0, -0.43, 0), Vector3(MAP_SIDE, 0.94, MAP_SIDE), EARTH)
-	_piece("box", Vector3(0, 0.088, 0), Vector3(MAP_SIDE, 0.104, MAP_SIDE), GRASS)
-	_piece("box", Vector3(0, 0.145, 0.1), Vector3(1.65, 0.02, 9.7), PATH)
-	_piece("box", Vector3(0, 0.15, -0.82), Vector3(10.65, 0.028, 1.3), PATH)
+	_meadow()
+	for side in [-1, 1]:
+		for k in 10:
+			var at := Vector3(side * (1.1 + k * 0.58), 0.14, 4.51)
+			_piece("prism", at + Vector3.UP * 0.23, Vector3(0.12, 0.52, 0.12), BAMBOO)
+			if k < 9:
+				for y in [0.18, 0.35]:
+					_piece("box", at + Vector3(side * 0.29, y, 0), Vector3(0.59, 0.066, 0.065), DARK_WOOD)
+			if k % 3 == 1:
+				_leaves(at + Vector3.BACK * 0.14)
+				for j in 4:
+					_piece("facets", at + Vector3(0.12 * j - 0.16, 0.22 + sin(j) * 0.11, 0.21), Vector3(0.16,0.14,0.16), Color("#ffa82c") if side == 1 else Color("#ff6771"))
+		for k in 8:
+			_piece("facets", Vector3(side * (0.8 + k * 0.57), 0.36, -4.54), Vector3(0.92, 0.67, 0.82), Color("#439738"))
+	# Stone well at the head of the path.
+	var well := Vector3(0, 0.14, -3.31)
+	_piece("prism", well + Vector3.UP * 0.27, Vector3(1.18,0.54,1.18), STONE)
+	_piece("prism", well + Vector3.UP * 0.55, Vector3(1.04,0.04,1.04), Color("#236987"))
+	for k in 12:
+		var angle := TAU * k / 12
+		_piece("box", well + Vector3(0.53*cos(angle),0.56,0.53*sin(angle)), Vector3(0.24,0.22,0.27), STONE.lightened(0.15 + (k%2)*0.12), Vector3(0,-angle,0))
+	for side in [-1,1]:
+		_piece("prism", well + Vector3(side*0.55,0.79,0), Vector3(0.1,1.33,0.1), DARK_WOOD)
+	_roof(well + Vector3.UP * 1.14, 0.47, Color("#ef9426"))
+	if show_inventory:
+		_livestock()
+	else:
+		_hen(Vector3(2.31, 0.14, -1.45), Color("#b9713e"))
+		_hen(Vector3(3.75, 0.14, -1.45), Color("#e8b976"))
+		for x in [-4.5, -2.32]:
+			_rice_plot(Vector3(x, 0.14, 2.28), x < -3)
 	_house(Vector3(-2.65, 0.14, -2.8), false)
 	_house(COOP_ORIGIN, true)
 	_htx_stall()
 	_kitchen_stall()
 	_clay_jar(Vector3(-3.94, 0.14, -1.47), 1.0)
 	_clay_jar(Vector3(-4.24, 0.14, -1.25), 0.72)
-	for field_x in [-4.5, -2.32]:
-		_rice_plot(Vector3(field_x, 0.14, 2.28), field_x < -3.0)
 	_pond()
 	_tree(Vector3(-5.2, 0.13, -2.1), 1.25)
 	_tree(Vector3(-4.2, 0.13, -4.45), 0.88)
@@ -183,11 +370,9 @@ func _make_farm() -> void:
 	_tree(Vector3(5.3, 0.13, -2.8), 0.92)
 	for index in 6:
 		var x := 1.74 + index * 0.65
-		_piece("prism", Vector3(x, 0.46, -1.21), Vector3(0.12, 0.63, 0.12), BAMBOO)
-	_piece("box", Vector3(3.37, 0.48, -1.21), Vector3(3.3, 0.09, 0.075), BAMBOO)
-	_piece("box", Vector3(3.37, 0.66, -1.21), Vector3(3.3, 0.09, 0.075), BAMBOO)
-	_hen(Vector3(2.31, 0.14, -1.75), Color("#b9713e"))
-	_hen(Vector3(3.75, 0.14, -1.80), Color("#e8b976"))
+		_piece("prism", Vector3(x, 0.36, -0.84), Vector3(0.12, 0.46, 0.12), BAMBOO)
+	_piece("box", Vector3(3.37, 0.34, -0.84), Vector3(3.3, 0.09, 0.075), BAMBOO)
+	_piece("box", Vector3(3.37, 0.48, -0.84), Vector3(3.3, 0.09, 0.075), BAMBOO)
 	for index in 5:
 		var x := -5.48 + index * 0.60
 		var z := -0.34 + (index % 2) * 0.28
@@ -196,23 +381,54 @@ func _make_farm() -> void:
 		_leaves(at)
 	_farmer(Vector3(-0.25, 0.15, 1.22))
 
-func _house(origin: Vector3, coop: bool) -> void:
-	var scale_factor := 0.72 if coop else 1.0
-	var wall := Color("#e8ca91") if not coop else Color("#af7f45")
-	var roof := Color("#ae573d") if not coop else Color("#c38449")
-	_piece("box", origin + Vector3(0, 0.73, 0) * scale_factor, Vector3(2.7, 1.46, 1.95) * scale_factor, wall)
+func _roof(origin: Vector3, amount: float, tint: Color) -> void:
 	for side in [-1, 1]:
-		_piece("box", origin + Vector3(0, 1.72, side * 0.57) * scale_factor, Vector3(3.16, 0.17, 1.38) * scale_factor, roof, Vector3(side * 0.48, 0, 0))
-		for index in 9:
-			var x := (index - 4) * 0.34
-			_piece("prism", origin + Vector3(x, 1.805, side * 0.56) * scale_factor, Vector3(0.065, 1.33, 0.065) * scale_factor, roof.lightened(0.035 * (index % 3)), Vector3(PI / 2 + side * 0.48, 0, 0))
-		_piece("box", origin + Vector3(0, 1.46, side * 1.16) * scale_factor, Vector3(3.18, 0.14, 0.10) * scale_factor, roof.darkened(0.2))
-	_piece("prism", origin + Vector3(0, 2.03, 0) * scale_factor, Vector3(0.14, 3.18, 0.14) * scale_factor, roof.darkened(0.17), Vector3(0, 0, PI / 2))
-	_piece("box", origin + Vector3(0, 0.52, 0.98) * scale_factor, Vector3(0.72, 1.08, 0.075) * scale_factor, DARK_WOOD)
-	for x in [-0.87, 0.87]:
-		_piece("box", origin + Vector3(x, 0.88, 0.983) * scale_factor, Vector3(0.49, 0.51, 0.07) * scale_factor, BAMBOO)
-		_piece("box", origin + Vector3(x, 0.88, 0.99) * scale_factor, Vector3(0.39, 0.42, 0.08) * scale_factor, DARK_WOOD)
-	_piece("box", origin + Vector3(0, 0.07, 1.08) * scale_factor, Vector3(2.84, 0.14, 0.44) * scale_factor, roof)
+		for row in 5:
+			var angle := 0.16 + row * 0.176
+			var center := Vector3(0, 0.96 * cos(angle), side * 1.58 * sin(angle))
+			var tilt := Vector3(side * angle * 0.84, 0, 0)
+			_piece("box", origin + center * amount, Vector3(3.28, 0.16, 0.43) * amount, tint.darkened(0.22), tilt)
+			for k in 10:
+				var at := center + Vector3((k - 4.5) * 0.325, 0.069, 0)
+				_piece("facets", origin + at * amount, Vector3(0.47, 0.21, 0.56) * amount, tint.lightened(((row + k * 7) % 4) * 0.038), tilt)
+	_piece("prism", origin + Vector3.UP * amount * 1.084, Vector3(0.23, 3.5, 0.23) * amount, tint.lightened(0.14), Vector3(0, 0, PI / 2))
+
+func _house(origin: Vector3, coop: bool) -> void:
+	var m := 0.73 if coop else 1.0
+	_piece("box", origin + Vector3.UP * 0.76 * m, Vector3(2.7,1.44,2.01) * m, Color("#ffda86"))
+	_piece("prism", origin + Vector3.UP * 1.45 * m, Vector3(0.84,2.65,1.97) * m, Color("#f5bb62"), Vector3(0,0,PI/2))
+	if not coop:
+		for k in 4:
+			var cap := k == 3
+			var brick := Vector3(0.47,0.135,0.41) if cap else Vector3(0.36,0.165,0.33)
+			_piece("box", origin + Vector3(0.89,1.93+k*0.146,-0.34), brick, STONE.lightened(0.23 if cap else k * 0.045))
+		_piece("box",origin + Vector3(0.89,2.44,-0.34),Vector3(0.31,0.02,0.26),DARK_WOOD)
+		for panel in 5:
+			_piece("box",origin + Vector3(1.36,0.79,panel*0.35-0.72),Vector3(0.054,1.4,0.31),Color("#eebc68"))
+		for panel in 6:
+			_piece("box",origin + Vector3((panel-2.5)*0.114,0.57,1.102),Vector3(0.103,0.94,0.038),Color("#9e5027"))
+		for y in [0.27,0.92]:
+			_piece("box",origin + Vector3(0,y,1.14),Vector3(0.72,0.07,0.055),BAMBOO)
+		_piece("facets",origin + Vector3(0.21,0.65,1.19),Vector3.ONE*0.116,Color("#ffbf37"))
+		for side in [-1,1]:
+			for flower in 5:
+				var pos := Vector3(side*0.84+(flower-2)*0.112,0.65,1.207)
+				_piece("facets",origin+pos,Vector3(0.153,0.14,0.13),Color("#559133"))
+				_piece("facets",origin+pos+Vector3.UP*0.063,Vector3.ONE*0.092,Color("#ff5069") if flower%2 else Color("#ffed99"))
+	_roof(origin + Vector3.UP * 0.98 * m, m, Color("#13a5b1") if coop else Color("#f47525"))
+	for x in [-1.28, 1.28]:
+		for z in [-0.97, 0.97]:
+			_piece("prism", origin + Vector3(x,0.74,z) * m, Vector3(0.23,1.5,0.23) * m, DARK_WOOD)
+			_piece("box", origin + Vector3(x,0.19,z) * m, Vector3(0.36,0.38,0.36) * m, STONE)
+	_piece("box", origin + Vector3(0,0.47,1.03) * m, Vector3(0.80,0.94,0.11) * m, DARK_WOOD)
+	_piece("prism", origin + Vector3(0,0.92,1.04) * m, Vector3(0.8,0.11,0.8) * m, DARK_WOOD, Vector3(PI/2,0,0))
+	for x in [-0.84,0.84]:
+		_piece("box", origin + Vector3(x,0.83,1.02) * m, Vector3(0.56,0.59,0.09)*m,DARK_WOOD)
+		_piece("box", origin + Vector3(x,0.83,1.065) * m, Vector3(0.43,0.44,0.06)*m,Color("#84e0e1"))
+		_piece("box", origin + Vector3(x,0.83,1.11) * m, Vector3(0.068,0.5,0.05)*m,BAMBOO)
+		_piece("box", origin + Vector3(x,0.53,1.12) * m, Vector3(0.67,0.13,0.27)*m,BAMBOO)
+	for k in 2:
+		_piece("box", origin + Vector3(0,0.18 - k * 0.09,1.18 + k * 0.24) * m, Vector3(1.21,0.16,0.3)*m,STONE.lightened(0.17))
 
 func _htx_stall() -> void:
 	_piece("box", HTX_ORIGIN + Vector3.UP * 0.06, Vector3(1.36, 0.12, 1.14), EARTH)
@@ -220,22 +436,34 @@ func _htx_stall() -> void:
 		for z in [-0.43, 0.43]:
 			_piece("box", HTX_ORIGIN + Vector3(x, 0.65, z), Vector3(0.09, 1.18, 0.09), DARK_WOOD)
 	_piece("box", HTX_ORIGIN + Vector3(0, 0.60, 0.29), Vector3(1.25, 0.14, 0.41), BAMBOO)
-	_piece("box", HTX_ORIGIN + Vector3(0, 1.26, 0), Vector3(1.49, 0.13, 1.22),
-		Color("#ae573d"), Vector3(0.18, 0, 0))
+	_roof(HTX_ORIGIN + Vector3.UP * 0.91, 0.55, Color("#ef4952"))
 	_piece("box", HTX_ORIGIN + Vector3(0, 1.13, 0.57), Vector3(1.41, 0.18, 0.08), DARK_WOOD)
+	for k in 6:
+		_piece("facets", HTX_ORIGIN + Vector3(k * 0.18 - 0.45,0.76,0.43), Vector3(0.19,0.18,0.19), Color("#ed4931") if k < 3 else Color("#89d23a"))
 	var sign := Label3D.new()
 	sign.text = "HTX"
-	sign.font_size = 28
+	sign.font_size = 41
 	sign.pixel_size = 0.006
 	sign.modulate = Color("#fff0d1")
 	sign.outline_size = 0
-	sign.position = HTX_ORIGIN + Vector3(0, 1.135, 0.62)
+	sign.position = HTX_ORIGIN + Vector3(0, 1.015, 0.72)
 	add_child(sign)
+
+func show_kitchen(art: Node3D = null) -> void:
+	kitchen_selected = art != null
+	var shell := get_node("KitchenSet") as Node3D
+	shell.visible = not kitchen_selected
+	if kitchen_selected:
+		steam.hide()
+		meal.hide()
+		soup.hide()
+		art.transform = shell.transform
+		art.show()
 
 func _kitchen_stall() -> void:
 	var kitchen := preload("res://art/KitchenSet.tscn").instantiate() as Node3D
 	kitchen.position = KITCHEN_ORIGIN + Vector3.UP * 0.16
-	kitchen.scale = Vector3.ONE * 0.26
+	kitchen.scale = Vector3.ONE * 0.31
 	add_child(kitchen)
 
 func _clay_jar(origin: Vector3, amount: float) -> void:
@@ -270,8 +498,8 @@ func _rice_plot(origin: Vector3, mature: bool) -> void:
 func _pond() -> void:
 	var center := REGIONS[1] - Vector3.UP * 0.06
 	_piece("edge", center, Vector3(4.52, 0.17, 3.42), Color("#bc9a66"))
-	_piece("edge", center + Vector3.UP * 0.085, Vector3(4.25, 0.04, 3.21), Color("#50897e"))
-	_piece("edge", center + Vector3.UP * 0.107, Vector3(3.70, 0.005, 2.67), Color("#37796e"))
+	_piece("edge", center + Vector3.UP * 0.085, Vector3(4.25, 0.04, 3.21), Color("#52dadd"))
+	_piece("edge", center + Vector3.UP * 0.107, Vector3(3.70, 0.005, 2.67), Color("#199da9"))
 	for index in 16:
 		var angle := (index + 0.35) * TAU / 16.0
 		var point := center + Vector3(cos(angle) * 2.02, 0.11, sin(angle) * 1.47)
@@ -290,21 +518,19 @@ func _pond() -> void:
 		_piece("box", step, Vector3(0.165, 0.10, 0.75), BAMBOO.lightened((index % 3) * 0.06))
 	for z in [-0.91, -0.37]:
 		_piece("prism", center + Vector3(-1.51, 0.11, z), Vector3(0.12, 0.22, 0.12), DARK_WOOD)
-	for offset in [Vector3(-0.18, 0.125, 0.22), Vector3(0.25, 0.125, 0.64)]:
-		_piece("detail", center + offset, Vector3(0.34, 0.04, 0.13), Color("#c78b52"), Vector3(0, -0.64, 0))
-		_piece("cone", center + offset + Vector3(-0.16, 0, -0.13), Vector3(0.10, 0.16, 0.038),
-			Color("#b77847"), Vector3(0.53, 0.43, -PI / 2))
 
 func _tree(origin: Vector3, amount: float) -> void:
 	_piece("prism", origin + Vector3.UP * 0.63 * amount, Vector3(0.31, 1.28, 0.31) * amount, DARK_WOOD)
 	for index in 6:
 		var angle := index * TAU / 6.0
 		var point := origin + Vector3(cos(angle) * 0.49, 1.43 + (index % 3) * 0.17, sin(angle) * 0.46) * amount
+		if amount > 1.05:
+			_piece("facets", point + Vector3(0.19, -0.075, 0.50) * amount, Vector3.ONE * 0.25, Color("#ff8927"))
 		var width := 1.18 + (index % 2) * 0.19
 		_piece("facets", point, Vector3(width, 1.18, width * 0.92) * amount,
-			Color("#657948").lightened(index * 0.037), Vector3(0.12, angle, 0.17))
+			Color("#207a39").lightened(index * 0.037), Vector3(0.12, angle, 0.17))
 	_piece("facets", origin + Vector3(0.10, 2.15, -0.04) * amount,
-		Vector3(1.22, 0.85, 1.14) * amount, Color("#869451"))
+		Vector3(1.22, 0.85, 1.14) * amount, Color("#58af3c"))
 
 func _hen(origin: Vector3, feathers: Color) -> void:
 	_piece("facets", origin + Vector3(0, 0.30, 0), Vector3(0.63, 0.48, 0.45), feathers)
@@ -329,6 +555,9 @@ func _farmer(origin: Vector3) -> void:
 		_piece("facets", origin + Vector3(x * 2.3, 0.49, 0.02), Vector3(0.18, 0.3, 0.18), shirt)
 	_piece("facets", origin + Vector3.UP * 0.53, Vector3(0.52, 0.52, 0.35), shirt)
 	_piece("facets", origin + Vector3.UP * 0.91, Vector3(0.44, 0.42, 0.43), skin)
+	for x in [-0.095, 0.095]:
+		_piece("facets", origin + Vector3(x,0.93,0.195), Vector3(0.044,0.073,0.05), DARK_WOOD)
+		_piece("facets", origin + Vector3(x,0.08,0.05), Vector3(0.21,0.16,0.32), DARK_WOOD.darkened(0.45))
 	_piece("cone", origin + Vector3.UP * 1.16, Vector3(0.72, 0.34, 0.72), Color("#e6c184"), Vector3(-0.12, 0, 0.1))
 
 func _make_hud() -> void:
@@ -360,13 +589,24 @@ func _make_hud() -> void:
 		bar.add_child(work_button)
 	var badge := PanelContainer.new()
 	badge.name = "RegionLabel"
-	badge.add_theme_stylebox_override("panel", _rounded(Color("#f4e5c2")))
+	badge.add_theme_stylebox_override("panel", _rounded(Color("#fff4d9")))
 	layer.add_child(badge)
 	badge.position = Vector2(18, 14)
 	region_label = Label.new()
 	region_label.add_theme_color_override("font_color", Color("#3f3425"))
 	region_label.add_theme_font_size_override("font_size", 17)
 	badge.add_child(region_label)
+	if show_inventory:
+		var wallet := PanelContainer.new()
+		layer.add_child(wallet)
+		wallet.add_theme_stylebox_override("panel", _rounded(Color("#214937ec")))
+		wallet.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		wallet.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		wallet.offset_top = 12
+		wallet.offset_right = -16
+		wallet.add_child(resources)
+		resources.add_theme_color_override("font_color", Color("#fff2b4"))
+		resources.add_theme_font_size_override("font_size", 16)
 
 func _dock_button(text: String) -> Button:
 	var control := Button.new()
@@ -377,15 +617,17 @@ func _dock_button(text: String) -> Button:
 	control.add_theme_color_override("font_hover_color", Color("#3f3425"))
 	control.add_theme_color_override("font_pressed_color", Color("#fff2cd"))
 	control.add_theme_color_override("font_focus_color", Color("#3f3425"))
-	control.add_theme_stylebox_override("normal", _rounded(Color("#f4e5c2")))
+	control.add_theme_stylebox_override("normal", _rounded(Color("#fff4d9")))
 	control.add_theme_stylebox_override("hover", _rounded(Color("#fff0d0")))
-	control.add_theme_stylebox_override("pressed", _rounded(Color("#486544")))
+	control.add_theme_stylebox_override("pressed", _rounded(Color("#126764")))
 	return control
 
 func _rounded(color: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = color
-	style.set_corner_radius_all(13)
+	style.shadow_size = 3
+	style.shadow_color = Color("#46291260")
+	style.set_corner_radius_all(16)
 	style.content_margin_left = 16
 	style.content_margin_right = 16
 	style.content_margin_top = 8
@@ -397,7 +639,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var ray_origin := camera.project_ray_origin(event.position)
 	var direction := camera.project_ray_normal(event.position)
-	if KITCHEN_HITBOX.intersects_ray(ray_origin, direction) != null:
+	if show_inventory and AABB(Vector3(-0.7,0.14,-4.0),Vector3(1.4,1.8,1.4)).intersects_ray(ray_origin, direction) != null:
+		work_requested.emit()
+	elif show_inventory and AABB(STORE + Vector3(-1.45,0,-1.08),Vector3(2.9,2.0,2.16)).intersects_ray(ray_origin, direction) != null:
+		inventory_requested.emit()
+	elif KITCHEN_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(4)
 	elif HTX_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(3)
@@ -419,6 +665,6 @@ func _select_region(index: int) -> void:
 	for slot in tabs.size():
 		tabs[slot].set_pressed_no_signal(slot == index)
 	region_label.text = DESCRIPTIONS[index]
-	marker.position = REGIONS[index] + Vector3(0, 0.32, 0)
+	marker.position = REGIONS[index] + Vector3(0, 0.058 if show_inventory else 0.32, 0)
 	var region_scale := [Vector3(4.85, 1.0, 3.84), Vector3(4.45, 1.0, 3.4), Vector3(4.1, 1.0, 3.35), Vector3(1.85, 1.0, 1.65), Vector3(1.92, 1.0, 1.70)]
 	marker.scale = region_scale[index]

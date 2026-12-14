@@ -214,6 +214,20 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
 
   function dispatch(method: string, path: string, raw: string): FarmResponse {
     if (invalidSave) return reply(409, { ok: false, message: 'Bản lưu Chương 2 không hợp lệ, đã dừng ghi.' });
+    // One read-only view at the session clock. No fixture initialization or writes.
+    if (method === 'GET' && path === '/land') {
+      const fields = save.tiles.filter(tile => tile.zoneType === 'LAND');
+      const left = Math.min(...fields.map(tile => tile.tileX));
+      const top = Math.min(...fields.map(tile => tile.tileY));
+      return reply(200, {
+        plots: fields.map(tile => ({
+          x: tile.tileX - left, z: tile.tileY - top,
+          id: tile.id, species: tile.itemId, mature: Boolean(tile.itemId && isMature(tile, now)),
+        })),
+        pond: snapshot('pond').board, coop: snapshot('coop').board,
+        kitchen: kitchenSnapshot(), gold: save.gold, stamina: withRegen(save, now).stamina,
+      });
+    }
     if (method === 'GET' && path === '/work') return reply(200, boardState());
     if (method === 'GET' && path === '/inventory') return reply(200, inventorySnapshot());
     if (method === 'GET' && path === '/htx/board') return reply(200, htxSnapshot());

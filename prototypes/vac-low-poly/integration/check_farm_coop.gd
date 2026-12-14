@@ -63,15 +63,16 @@ func _run() -> void:
 		return
 	_check(farm.camera.projection == Camera3D.PROJECTION_ORTHOGONAL and farm.camera.position.x > 0.0,
 		"Farm uses the angled orthographic camera")
-	var front: Vector2 = farm.camera.unproject_position(Vector3(farm.MAP_SIDE * 0.5, -1.02, farm.MAP_SIDE * 0.5))
-	_check(front.y < farm.tabs[0].get_global_rect().position.y, "Square map front corner clears the tabs")
+	for point in farm.REGIONS + [Vector3(4.76,0.16,3.95), Vector3(-5.48,0.16,3.98)]:
+		var front: Vector2 = farm.camera.unproject_position(point)
+		_check(front.y < farm.tabs[0].get_global_rect().position.y and root.get_visible_rect().has_point(front), "Every farm target clears the tabs")
 	await _capture(key + "-map-vuong.png")
 	_click(farm.camera.unproject_position(Vector3(0.0, 0.15, 1.3)))
 	await process_frame
 	_check(host.farm_view == farm and host.room_view == null, "Clicking the farm path leaves the overview open")
 	_press(farm.tabs[2])
 	var opened := await _opened(host)
-	_check(opened and host.farm_view == null, "Coop tab opens the existing 2-slot board")
+	_check(opened and host.farm_view == farm and farm.is_visible_in_tree() and farm.camera.current, "Coop tab opens the existing 2-slot board")
 	if not opened:
 		_finish(key)
 		return
@@ -130,6 +131,15 @@ func _run() -> void:
 	await _settle(coop)
 	_check(coop.current.after == stock + 2 and coop.frame(1) >= 0 and coop.frame(0) == -1 and coop.current.board[0] == first[0],
 		"Slot 2 still adds one and preserves slot 1's schedule")
+	# Change selection without first pressing Close. The camera and farm nodes must survive.
+	var original_camera: Camera3D = farm.camera
+	for slot in [0, 1, 3, 4, 2]:
+		var at: Vector2 = original_camera.unproject_position(farm.REGIONS[slot] + Vector3.UP * 0.22)
+		_check(not host.tools.get_global_rect().has_point(at), "Board leaves the next location exposed")
+		_click(at)
+		var selected := await _opened(host)
+		_check(selected and host.room_index == slot and host.farm_view == farm and original_camera.current,
+			"Tap another building on the same land " + str(slot))
 	_finish(key)
 
 func _finish(key: String, suite := "FARM_COOP") -> void:

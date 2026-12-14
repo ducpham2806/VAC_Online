@@ -81,9 +81,17 @@ function checkKitchenBridge(bundle) {
 
   let call = reopen();
   assert.equal(call('POST', '/work/run', { id: 'repair:KITCHEN', confirmed: true }).ok, true);
+  const land = call('GET', '/land');
+  assert.equal(new Set(land.plots.map(plot => plot.x + ',' + plot.z)).size, land.plots.length);
+  assert.deepEqual(land.pond, call('GET', '/pond').board);
+  assert.deepEqual(land.coop, call('GET', '/coop').board);
+  assert.deepEqual(land.kitchen, call('GET', '/kitchen'));
+  assert.deepEqual(call('GET', '/land'), land);
   const { board } = call('POST', '/garden/advance');
   for (const { id } of board) {
+    assert.equal(call('GET', '/land').plots.find(plot => plot.id === id).mature, true);
     assert.deepEqual(call('POST', '/garden/harvest', { id }).results, [true]);
+    assert.equal(call('GET', '/land').plots.find(plot => plot.id === id).species, null);
   }
   const before = call('GET', '/inventory');
   const cooking = call('POST', '/kitchen/cook');

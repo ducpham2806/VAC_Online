@@ -8,7 +8,7 @@ func _run() -> void:
 	var farm = host.farm_view
 	_press(farm.tabs[0])
 	var opened := await _opened(host)
-	_check(opened and host.room_index == 0 and host.farm_view == null, "Garden tab opens the rice board")
+	_check(opened and host.room_index == 0 and host.farm_view == farm and farm.is_visible_in_tree() and farm.camera.current, "Garden tab opens the rice board")
 	if not opened:
 		_finish(key, "FARM_GARDEN")
 		return
