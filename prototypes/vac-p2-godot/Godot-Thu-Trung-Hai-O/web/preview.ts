@@ -60,7 +60,7 @@ function vacP2Request(method: string, path: string, body: string) {
 
 Object.assign(window, { vacP2Request });
 
-if (new URLSearchParams(location.search).get('perf') === '1') {
+if (typeof document !== 'undefined' && new URLSearchParams(window.location.search).get('perf') === '1') {
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', installFrameMeter, { once: true });
   } else installFrameMeter();
