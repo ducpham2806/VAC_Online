@@ -119,3 +119,10 @@
 - Ghi FPS, P95 và số khoảng khung hình dài.
 - Hủy mẫu khi đổi tab hoặc đổi kích thước.
 - Mẫu chỉ ở trong bộ nhớ.
+
+## 14/12/2026 · Cảm ứng P2
+- [Kiểm Bếp](qa/P2-TOUCH-2026-12-14.md).
+- Giữ ô không đổi.
+- Thu phóng theo tâm hai ngón.
+- Nhấc một ngón để kéo tiếp.
+- Kiểm cơm và canh sau tải lại.

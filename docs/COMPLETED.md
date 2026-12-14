@@ -2,6 +2,13 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 14/12/2026 · Ao và Chuồng
+- [Chạm cá, gà và trứng](qa/P2-ANIMALS-2026-12-14.md).
+- Xem giá, lứa và thời gian theo ô.
+- Xác nhận sửa Chuồng.
+- Đi theo đường giữa đến mép ô.
+- Kiểm lại Kho sau khi tải trang.
+
 ## 14/12/2026 · Chạm ô
 - [Bảng theo ô](qa/P2-PLOT-2026-12-14.md).
 - Chọn giống theo ô và mùa.
@@ -15,13 +22,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Cây lớn theo trạng thái ô.
 - Thu theo số ô, giữ ô bên cạnh.
 - Mở lại kiểm tồn Kho.
-
-## 14/12/2026 · Cảm ứng P2
-- [Kiểm Bếp](qa/P2-TOUCH-2026-12-14.md).
-- Giữ ô không đổi.
-- Thu phóng theo tâm hai ngón.
-- Nhấc một ngón để kéo tiếp.
-- Kiểm cơm và canh sau tải lại.
 
 ## 14/12/2026 · Mở rộng đất P2
 - [Nông trại](qa/P2-VALLEY-2026-12-14.md) có camera kéo, thu phóng và nút 1×.
