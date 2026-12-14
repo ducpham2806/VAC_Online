@@ -102,7 +102,7 @@ it.each(board)('Bảng Việc · %s giữ đúng tồn kho qua hai lần mở l�
   expect(run(job)).toMatchObject({ok: true});
   const planted = snapshot(session);
   const garden = () => session.dispatch('GET', '/garden', '').payload;
-  const modeled = id === 'CROP_03' || id === 'CROP_05';
+  const modeled = ['CROP_02', 'CROP_03', 'CROP_04', 'CROP_05'].includes(id);
   const number = planted.save.tiles.filter(t => t.zoneType === 'LAND').findIndex(t => t.id === tileId) + 1;
   const crops = modeled ? [{id: tileId, number, species: id, stocked: true, mature: false}] : [];
   expect(garden()).toMatchObject({crops});

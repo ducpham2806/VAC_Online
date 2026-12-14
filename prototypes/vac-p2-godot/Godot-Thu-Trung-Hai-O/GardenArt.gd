@@ -9,6 +9,7 @@ const CROPS := {
 	"CROP_03": preload("res://art/waxy_corn.glb"),
 	"CROP_05": preload("res://art/mustard_greens.glb"),
 }
+var leaves := preload("res://LeafPatch.gd").new()
 var beds: Array[Node3D] = []
 var plots: Array[Node3D] = []
 var green_stalks: Array[Node3D] = []
@@ -62,7 +63,7 @@ func _mount_rice(plot: Node3D, model: PackedScene) -> Node3D:
 	return rice
 
 func _show_crop(bed: Node3D, species: String, mature: bool) -> void:
-	bed.visible = CROPS.has(species)
+	bed.visible = CROPS.has(species) or species in ["CROP_02", "CROP_04"]
 	if not bed.visible:
 		return
 	# Keep a single patch per slot. Each plant shares the imported mesh.
@@ -73,7 +74,7 @@ func _show_crop(bed: Node3D, species: String, mature: bool) -> void:
 		bed.set_meta("species", species)
 		for x in [-1, 0, 1]:
 			for z in [-1, 0, 1]:
-				var plant := CROPS[species].instantiate() as Node3D
+				var plant: Node3D = CROPS[species].instantiate() if CROPS.has(species) else leaves.plant(species)
 				plant.position = Vector3(x, 0, z)
 				plant.rotation.y = 0.4 * x + 0.7 * z
 				bed.add_child(plant)

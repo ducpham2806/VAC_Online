@@ -165,7 +165,7 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
       }),
       ...(region === 'garden' ? {
         crops: save.tiles.filter(tile => tile.zoneType === 'LAND').flatMap((tile, index) =>
-          tile.itemId === 'CROP_03' || tile.itemId === 'CROP_05' ? [{
+          tile.itemId && tile.itemId !== regions.garden.species && SLICE_CROPS.includes(tile.itemId) ? [{
             id: tile.id, number: index + 1, species: tile.itemId, stocked: true,
             mature: isMature(tile, now), matureAt: tile.matureAt,
           }] : []),

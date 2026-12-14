@@ -197,7 +197,7 @@ var eggs: Array[Node3D] = []
 var beds := Node3D.new()
 var last_crops: Array = []
 var plot_nodes := {}
-var leaf_paints := {}
+var leaves
 var steam := Node3D.new()
 var meal: Node3D
 var kitchen_selected := false
@@ -301,19 +301,13 @@ func _plant(tile: Node3D, plot: Dictionary, at: Vector3, width: float) -> void:
 			var model := load("res://art/waxy_corn.glb") if corn else load("res://art/mustard_greens.glb")
 			_attach(model, pos, size * (0.43 if corn else 0.61), tile)
 		else:
-			var onion: bool = plot.species == "CROP_04"
-			for side in [-1, 0, 1]:
-				var leaf := MeshInstance3D.new()
-				leaf.mesh = meshes["cone" if onion else "facets"]
-				leaf.scale = (Vector3(0.078,0.48,0.078) if onion else Vector3(0.15,0.34,0.19)) * size
-				leaf.rotation.z = side * (0.33 if onion else 0.84)
-				leaf.position = pos + Vector3(-side * 0.09,0.16,0) * size
-				if not leaf_paints.has(onion):
-					var paint := StandardMaterial3D.new()
-					paint.albedo_color = Color("#8cc54a") if onion else Color("#2b9841")
-					leaf_paints[onion] = paint
-				leaf.material_override = leaf_paints[onion]
-				tile.add_child(leaf)
+			if leaves == null:
+				leaves = load("res://LeafPatch.gd").new()
+			var sprout: MeshInstance3D = leaves.plant(plot.species)
+			sprout.position = pos
+			sprout.rotation.y = j * 1.47
+			sprout.scale = Vector3.ONE * size * 0.67
+			tile.add_child(sprout)
 
 func _meadow() -> void:
 	_piece("box", Vector3(0, 0.088, 0), Vector3(60, 0.104, 60), GRASS)

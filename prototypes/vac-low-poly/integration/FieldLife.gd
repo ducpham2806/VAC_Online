@@ -245,7 +245,7 @@ func update(data: Dictionary) -> void:
 		if plot.mature and plot.species:
 			if count == 0:
 				first = farm.plot_position(plot)
-				if str(plot.id) not in data.riceSlots and plot.species not in ["CROP_03", "CROP_05"]:
+				if str(plot.id) not in data.riceSlots and plot.species == "CROP_01":
 					harvest_job = "harvest:" + str(plot.id)
 			count += 1
 	_notice(0, "Thu · %d" % count if count else "", first + Vector3.UP * 0.94)
