@@ -1,3 +1,4 @@
+import { installFrameMeter } from './frame-meter';
 import { createFarmSession } from '../qa/farm-session';
 
 declare const VAC_CHAPTER2_FIXTURE: boolean;
@@ -58,3 +59,9 @@ function vacP2Request(method: string, path: string, body: string) {
 }
 
 Object.assign(window, { vacP2Request });
+
+if (new URLSearchParams(location.search).get('perf') === '1') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installFrameMeter, { once: true });
+  } else installFrameMeter();
+}
