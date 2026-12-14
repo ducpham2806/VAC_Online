@@ -75,6 +75,43 @@ func _cook_inputs(view: CanvasLayer) -> void:
 			await _perform(view)
 	_check(false, "Cannot collect all four crops")
 
+func _finger(life, id: int, pos: Vector2, down: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = id
+	event.position = pos
+	event.pressed = down
+	life._input(event)
+
+func _move_finger(life, id: int, pos: Vector2) -> void:
+	var event := InputEventScreenDrag.new()
+	event.index = id
+	event.position = pos
+	life._input(event)
+
+func _gestures(farm) -> void:
+	var life = farm.life
+	var center := root.get_visible_rect().size * 0.5
+	var anchor: Vector3 = farm.camera.project_ray_origin(center)
+	_finger(life, 3, center - Vector2(60,0), true)
+	_finger(life, 7, center + Vector2(60,0), true)
+	_move_finger(life, 7, center + Vector2(120,0))
+	_check(is_equal_approx(life.zoom, 1.5), "Pinch scales with finger separation")
+	var projected: Vector2 = farm.camera.unproject_position(anchor)
+	_check(projected.distance_to(center + Vector2(30,0)) < 1.0, "Pinch follows the moving center")
+	_finger(life, 3, center - Vector2(60,0), false)
+	_move_finger(life, 7, center + Vector2(145,10))
+	_check(farm.camera.unproject_position(anchor).distance_to(projected + Vector2(25,10)) < 1.0,
+		"Remaining finger continues the pan")
+	_finger(life, 7, center + Vector2(145,10), false)
+	var release := InputEventMouseButton.new()
+	release.button_index = MOUSE_BUTTON_LEFT
+	life._input(release)
+	_check(life.fingers.is_empty() and not life.pinching and not life.dragging, "Last release ends pinch")
+	_finger(life, 2, Vector2(center.x, center.y * 2 - 35), true)
+	_check(life.fingers.is_empty(), "Dock touches cannot start a pinch")
+	_finger(life, 2, Vector2(center.x, center.y * 2 - 35), false)
+	life._camera_button("1×")
+
 func _run() -> void:
 	var host = INTEGRATION.instantiate()
 	root.add_child(host)
@@ -88,6 +125,7 @@ func _run() -> void:
 	if farm.last_crops.is_empty():
 		_finish(key, "FARM_BUNDLE")
 		return
+	_gestures(farm)
 	var first: Vector3 = farm.plot_position(farm.last_crops[0])
 	var sign: Button = farm.life.notices[4]
 	_check(sign.is_visible_in_tree() and sign.size.y >= 44, "Expansion sign is accessible")
@@ -150,6 +188,7 @@ func _run() -> void:
 		await process_frame
 	_check(farm.last_crops.size() == 28 and farm.life.offer.is_empty(), "Both new regions are on the map")
 	_check(first == farm.plot_position(farm.last_crops[0]), "Original plot stays fixed")
+	_check(farm.plot_nodes.size() == 28 and farm.beds.get_child_count() == 28, "One live group per plot")
 	var outer: Dictionary = farm.last_crops.back()
 	var at: Vector2 = farm.camera.unproject_position(farm.plot_position(outer))
 	_check(root.get_visible_rect().has_point(at), "Outer plot remains in the playable viewport")
@@ -300,4 +339,17 @@ func _run() -> void:
 		var cost := int({"onion": 1, "mustard": 2, "fish": 1}.get(crop, 0))
 		_check(host.inventory_view.values[crop].text == str(stock[crop] - cost), "Soup balance for " + crop)
 	await _capture(key + "-viec-kho-canh.png")
+	# Exercise the visual cache on a detached snapshot, never the dispatcher.
+	var sample := {"gold":0, "stamina":0, "expansion":null, "riceSlots":[], "pond":[], "coop":[],
+		"kitchen":{"state":"idle","isSoup":false}, "plots":farm.last_crops.duplicate(true)}
+	var keep: Node3D = farm.plot_nodes[sample.plots[1].id]
+	var changed: Node3D = farm.plot_nodes[sample.plots[0].id]
+	sample.plots[0].mature = not sample.plots[0].mature
+	farm.sync_land(sample)
+	_check(farm.plot_nodes[sample.plots[1].id] == keep and not changed.is_inside_tree(),
+		"Updating one plot preserves its neighbor and detaches stale geometry")
+	var removed: Dictionary = sample.plots.pop_back()
+	farm.sync_land(sample)
+	_check(not farm.plot_nodes.has(removed.id) and farm.beds.get_child_count() == sample.plots.size(),
+		"Smaller snapshots remove old plots even when the array is reused")
 	_finish(key, "FARM_BUNDLE")

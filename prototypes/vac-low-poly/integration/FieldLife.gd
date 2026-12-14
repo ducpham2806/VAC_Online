@@ -15,6 +15,7 @@ var home := Vector2.ZERO
 var span := 14.9
 var fingers := {}
 var distance := 0.0
+var midpoint := Vector2.ZERO
 var dragging := false
 var pinching := false
 var pressed := false
@@ -132,6 +133,9 @@ func fit() -> void:
 	var w := maxf(1, screen.x - farm.sidebar)
 	var h := maxf(1, screen.y)
 	camera.size = maxf(9.55 * h / maxf(h - 68,1), span * h / w) / zoom
+	_apply_camera(h)
+
+func _apply_camera(h: float) -> void:
 	pan = pan.clamp(Vector2(-9,-6), Vector2(7,5))
 	camera.h_offset = home.x + pan.x + farm.sidebar * camera.size / (2*h)
 	camera.v_offset = home.y + pan.y - 0.19
@@ -144,41 +148,59 @@ func _align() -> void:
 		if b.text.is_empty():
 			b.hide()
 			continue
-		b.reset_size()
-		var at := camera.unproject_position(anchors[k]) - b.size * 0.5
+		var anchor := camera.unproject_position(anchors[k])
+		var at := anchor - b.size * 0.5
 		at.x = clampf(at.x, 61, maxf(61,screen.x - farm.sidebar - b.size.x - 6))
 		at.y = clampf(at.y, 55, maxf(55, screen.y - 71 - b.size.y))
 		b.position = at.round()
-		b.visible = farm.sidebar == 0 and (zoom <= 1.01 or at.distance_to(camera.unproject_position(anchors[k])) < b.size.x)
+		b.visible = farm.sidebar == 0 and (zoom <= 1.01 or at.distance_to(anchor) < b.size.x)
+
+func _start_pair() -> void:
+	var pair := fingers.values()
+	distance = pair[0].distance_to(pair[1])
+	midpoint = (pair[0] + pair[1]) * 0.5
+	dragging = true
+	pinching = true
+
+func _on_map(at: Vector2) -> bool:
+	var screen := get_viewport().get_visible_rect().size
+	return at.x < screen.x - farm.sidebar and at.y < screen.y - 68 and not controls.get_global_rect().has_point(at)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
+			if not _on_map(event.position):
+				return
 			fingers[event.index] = event.position
 			if fingers.size() == 2:
-				var pair := fingers.values()
-				distance = pair[0].distance_to(pair[1])
-				dragging = true
-				pinching = true
+				_start_pair()
 		else:
 			fingers.erase(event.index)
-			if fingers.is_empty():
+			if fingers.size() == 2:
+				_start_pair()
+			elif fingers.is_empty():
 				pinching = false
 	elif event is InputEventScreenDrag and fingers.has(event.index):
+		var previous: Vector2 = fingers[event.index]
 		fingers[event.index] = event.position
 		if fingers.size() == 2:
 			var pair := fingers.values()
 			var current: float = pair[0].distance_to(pair[1])
+			var center: Vector2 = (pair[0] + pair[1]) * 0.5
 			if current > 4 and distance > 4:
-				_zoom_at(current / distance, (pair[0] + pair[1]) * 0.5)
+				_zoom_at(current / distance, midpoint, center - midpoint)
+			midpoint = center
 			distance = current
+			get_viewport().set_input_as_handled()
+		elif pinching and fingers.size() == 1:
+			# Continue panning with either remaining finger, without a synthetic click.
+			_pan_by(event.position - previous)
 			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and pressed and fingers.size() < 2:
 		if start.distance_to(event.position) > 7:
 			dragging = true
 		if dragging and not pinching:
-			pan += Vector2(-event.relative.x,event.relative.y) * camera.size / get_viewport().get_visible_rect().size.y
-			fit()
+			_pan_by(event.relative)
 			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		pressed = false
@@ -186,14 +208,20 @@ func _input(event: InputEvent) -> void:
 			dragging = false
 			get_viewport().set_input_as_handled()
 
-func _zoom_at(factor: float, at: Vector2) -> void:
+func _pan_by(movement: Vector2) -> void:
+	var h := get_viewport().get_visible_rect().size.y
+	pan += Vector2(-movement.x, movement.y) * camera.size / h
+	_apply_camera(h)
+
+func _zoom_at(factor: float, at: Vector2, movement := Vector2.ZERO) -> void:
 	var screen := get_viewport().get_visible_rect().size
 	var offset := at - Vector2(screen.x - farm.sidebar,screen.y) * 0.5
 	var old := camera.size
+	var previous_zoom := zoom
 	zoom = clampf(zoom * factor, 0.78, 2.75)
-	fit()
+	camera.size = old * previous_zoom / zoom
 	pan += Vector2(offset.x,-offset.y) * (old - camera.size) / screen.y
-	fit()
+	_pan_by(movement)
 
 func begin(event: InputEventMouseButton) -> void:
 	if event.button_index == MOUSE_BUTTON_LEFT:
@@ -204,7 +232,9 @@ func begin(event: InputEventMouseButton) -> void:
 		_zoom_at(1.16 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1/1.16, event.position)
 
 func _notice(k: int, text: String, at: Vector3) -> void:
-	notices[k].text = text
+	if notices[k].text != text:
+		notices[k].text = text
+		notices[k].reset_size()
 	anchors[k] = at
 
 func update(data: Dictionary) -> void:
