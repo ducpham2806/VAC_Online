@@ -28,6 +28,11 @@ var arms: Array[Node3D] = []
 var elbows: Array[Node3D] = []
 var meshes: Dictionary
 var paints := {}
+var chore := ""
+var can := Node3D.new()
+var basket := Node3D.new()
+var catch_mesh: MeshInstance3D
+var droplets: Array[MeshInstance3D] = []
 
 func _joint(parent: Node3D, at: Vector3) -> Node3D:
 	var pivot := Node3D.new()
@@ -35,13 +40,16 @@ func _joint(parent: Node3D, at: Vector3) -> Node3D:
 	parent.add_child(pivot)
 	return pivot
 
-func _part(parent: Node3D, shape: String, at: Vector3, size: Vector3, color: Color, angle := Vector3.ZERO) -> MeshInstance3D:
-	var part := MeshInstance3D.new()
+func _paint(shape: String, color: Color) -> Material:
 	var key := shape+color.to_html()
 	if not paints.has(key):
 		paints[key] = Details.paint(color,Details.FINISHES.get(shape,7))
+	return paints[key]
+
+func _part(parent: Node3D, shape: String, at: Vector3, size: Vector3, color: Color, angle := Vector3.ZERO) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
 	part.mesh = meshes[shape]
-	part.material_override = paints[key]
+	part.material_override = _paint(shape, color)
 	part.transform = Transform3D(Basis.from_euler(angle).scaled_local(size),at)
 	parent.add_child(part)
 	return part
@@ -65,7 +73,62 @@ func build(shapes: Dictionary) -> void:
 	for side in [-1,1]:
 		_arm(side)
 		_leg(side)
+	_build_tools()
+	_work_pose(0, 0)
 	pose(0.0)
+
+func _build_tools() -> void:
+	add_child(can)
+	add_child(basket)
+	var teal := Color("#2199ad")
+	_part(can, "prism", Vector3.ZERO, Vector3(.35,.31,.35), teal)
+	_part(can, "prism", Vector3.UP*.145, Vector3(.39,.04,.39), CREAM)
+	_part(can, "prism", Vector3(0,.045,.23), Vector3(.085,.37,.085), teal, Vector3(1.15,0,0))
+	_part(can, "facets", Vector3(0,.12,.4), Vector3(.147,.147,.095), GOLD)
+	_part(basket, "prism", Vector3.ZERO, Vector3(.43,.18,.43), BOOT)
+	_part(basket, "prism", Vector3.UP*.094, Vector3(.46,.04,.46), GOLD)
+	catch_mesh = _part(basket, "facets", Vector3.UP*.16, Vector3(.15,.21,.15), CREAM)
+	for n in 5:
+		droplets.append(_part(self, "facets", Vector3.ZERO, Vector3.ONE*.055, Color("#76edff")))
+
+func _work_pose(amount: float, phase: float) -> void:
+	var active := amount > .01
+	can.visible = active and chore == "water"
+	basket.visible = active and chore in ["egg", "fish", "harvest"]
+	for n in droplets.size():
+		var drop := droplets[n]
+		drop.visible = active and chore in ["water", "plant"]
+		if drop.visible:
+			var t := fposmod(phase * 3 + n * .2, 1.0)
+			var water := chore == "water"
+			drop.position = Vector3((n-2)*.065, .06 + (.47 if water else .64)*(1-t*t), (.76 if water else .38)+t*.31)
+			drop.scale = Vector3(.047,.09,.047) if water else Vector3.ONE*.066
+			drop.material_override = _paint("facets", Color("#76edff") if water else GOLD)
+	if not active:
+		return
+	var sweep := sin(phase * TAU)
+	match chore:
+		"plant", "release":
+			body.rotation.y = sweep * .39
+			arms[1].rotation.z += amount * (.65 + .55 * sweep)
+			arms[0].rotation.x = -.78 * amount
+		"water":
+			can.position = Vector3(0, .64 - .11*amount, .49)
+			can.rotation.x = .64 * amount
+			body.rotation.x *= .47
+		"egg", "fish", "harvest":
+			var fish := chore == "fish"
+			var egg := chore == "egg"
+			var lift := smoothstep(.43, .83, phase)
+			basket.position = Vector3(.13*sweep, .32 + .41*lift, .58 - .21*lift)
+			catch_mesh.visible = phase > .45
+			catch_mesh.scale = Vector3(.42,.15,.16) if fish else (Vector3(.16,.22,.16) if egg else Vector3(.32,.26,.26))
+			var tint := Color("#76edff") if fish else (CREAM if egg else GOLD)
+			catch_mesh.material_override = _paint("facets", tint)
+			body.rotation.x = amount * (.68 - .91 * lift if fish else .73 - .52*lift)
+			if not egg and not fish:
+				body.rotation.y = sweep * .52
+				arms[1].rotation.z += .68 * sweep
 
 func _face() -> void:
 	_part(head,"facets",Vector3.ZERO,Vector3(.558,.522,.516),SKIN)
@@ -186,11 +249,12 @@ func advance(time: float, delta: float) -> void:
 	elif working > 0:
 		rotation.y = lerp_angle(rotation.y, facing, minf(1, delta * 14))
 		working = maxf(0, working - delta)
-		reach = pow(sin(TAU * working / 1.25), 2)
+		reach = sin(PI * working / 1.25)
 		if working == 0:
 			# Leave the animal or crop visible and available for the next tap.
 			route.append(Vector3(0, .145, position.z))
 	_animate(time, stride, moving, 0, reach)
+	_work_pose(reach, 1.0 - working / 1.25)
 
 func _animate(time: float, cycle: float, moving: float, wave: float, reach := 0.0) -> void:
 	var swing := sin(TAU*cycle)*moving

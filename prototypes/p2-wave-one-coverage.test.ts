@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { BATCH_DRAG_MAX } from '../src/domain/tools';
 import { GAME_CATALOG } from '../src/data/masterData';
 import { CROP_SEASONS } from '../src/data/seasons';
 import { SEASON_EPOCH_MS, SEASON_ORDER, seasonAt } from '../src/domain/season';
@@ -187,4 +188,19 @@ it('Ao và Chuồng · chọn đúng ô, xác nhận sửa, chống thả trùng
   ]});
   session = createFarmSession({...options, persisted: snapshot(session)});
   expect(read()).toEqual(state);
+});
+
+it('Kéo theo luống · công cụ cập nhật theo từng lệnh đã lưu', () => {
+  const options = {workFixture: true};
+  let session = createFarmSession(options);
+  const land = () => session.dispatch('GET', '/land', '').payload;
+  const run = (id: string) => session.dispatch('POST', '/work/run', JSON.stringify({id})).payload;
+  expect(land()).toMatchObject({dragLimit: BATCH_DRAG_MAX, plots: [
+    {tool: 'SICKLE'}, {}, {tool: 'SEED'}, {}, {}, {},
+  ]});
+  expect(run('plant:P7_7:CROP_02')).toMatchObject({ok: true});
+  session = createFarmSession({...options, persisted: snapshot(session)});
+  expect(land()).toMatchObject({plots: [{}, {}, {tool: 'WATER'}, {tool: 'SEED'}, {}, {}]});
+  expect(run('water:P7_7')).toMatchObject({ok: true});
+  expect(land()).toMatchObject({plots: [{}, {}, {tool: 'NONE'}, {tool: 'SEED'}, {}, {}]});
 });

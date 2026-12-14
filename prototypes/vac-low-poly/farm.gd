@@ -806,6 +806,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 func _pick_plot(ray: Vector3, direction: Vector3) -> bool:
+	var plot := plot_at(ray, direction)
+	if plot.is_empty():
+		return false
+	job_requested.emit("plot:" + str(plot.id))
+	return true
+
+func plot_at(ray: Vector3, direction: Vector3) -> Dictionary:
 	# Use the soil surface, leaving paths between rows for the garden overview.
 	for plot in last_crops:
 		var center := plot_position(plot)
@@ -817,9 +824,8 @@ func _pick_plot(ray: Vector3, direction: Vector3) -> bool:
 			var at = Plane(Vector3.UP, center.y).intersects_ray(ray, direction)
 			hit = at != null and absf(at.x - center.x) < CELL.x * 0.47 and absf(at.z - center.z) < CELL.z * 0.42
 		if hit:
-			job_requested.emit("plot:" + str(plot.id))
-			return true
-	return false
+			return plot
+	return {}
 
 func _pick_region(index: int) -> void:
 	_select_region(index)

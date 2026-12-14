@@ -100,6 +100,42 @@ func _gestures(farm) -> void:
 	_finger(life, 2, Vector2(center.x, center.y * 2 - 35), false)
 	life._camera_button("1×")
 
+func _check_trail(host, farm) -> void:
+	var life = farm.life
+	var plots: Array = farm.last_crops
+	var start: Vector2 = farm.camera.unproject_position(farm.plot_position(plots[3]))
+	var end: Vector2 = farm.camera.unproject_position(farm.plot_position(plots[5]))
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = start
+	life.begin(press)
+	life.hold_at = 1
+	life._hold_plot()
+	life._trace(end)
+	life._trace(start)
+	life._trace(farm.camera.unproject_position(farm.plot_position(plots[0])))
+	_check(life.trail == [plots[3].id, plots[4].id, plots[5].id],
+		"Fast swipe selects in order, ignoring duplicates and ripe rice")
+	press.pressed = false
+	life._input(press)
+	await process_frame
+	var board = host.work_view
+	if board == null:
+		_check(false, "Drag opens a quote")
+		return
+	await _wait_work(board)
+	_check(board.jobs_left.size() == 3 and life.trail.is_empty(), "Quote retains the selected beds")
+	var price: int = board.snapshot.seedPrices[board.selected_job().id.get_slice(":", 2)]
+	board.snapshot.gold = price * 2
+	board._choose_plot(0)
+	_check(board.run.disabled, "Cannot afford the entire queue")
+	board.snapshot.gold = price * 3
+	board._choose_plot(0)
+	_check(not board.run.disabled, "Exactly enough for all three")
+	_press(board.close)
+	await process_frame
+
 func _run() -> void:
 	var host = INTEGRATION.instantiate()
 	root.add_child(host)
@@ -114,6 +150,7 @@ func _run() -> void:
 		_finish(key, "FARM_BUNDLE")
 		return
 	_gestures(farm)
+	await _check_trail(host, farm)
 	_press(farm.life.notices[1])
 	await process_frame
 	var pond_picker = host.work_view

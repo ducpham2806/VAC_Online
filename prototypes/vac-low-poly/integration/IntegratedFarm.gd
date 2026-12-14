@@ -245,6 +245,7 @@ func _open_work(requested_job := "") -> void:
 	var work = WORK.instantiate()
 	work.requested_job = requested_job
 	work.life = farm_view.life
+	work.step_completed.connect(_refresh_land)
 	work.dismissed.connect(_close_work, CONNECT_DEFERRED)
 	work_view = work
 	add_child(work)

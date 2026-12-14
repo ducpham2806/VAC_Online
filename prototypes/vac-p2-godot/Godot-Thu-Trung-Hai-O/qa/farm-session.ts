@@ -2,6 +2,7 @@ import { ANIMAL_SLOTS, SLICE_CROPS, SLICE_KITCHEN_ID, SLOT_SPECIES, sliceUnlockL
 import { POT_MAX_INGREDIENTS, STARTER_RECIPE_ID } from '../../../../src/domain/cooking';
 import { estateOf, OBSTACLES, plotId, reclaimCost, RECLAIM_REGIONS, REPAIRS, STRUCTURE_IDS } from '../../../../src/domain/estate';
 import { EXPAND_STAMINA, findItem, growMs, isMature, MAX_POND_MUD, MUD_ITEM_ID, withRegen } from '../../../../src/domain/farm';
+import { BATCH_DRAG_MAX, toolForPlot } from '../../../../src/domain/tools';
 import { boardOf, makeOrder } from '../../../../src/domain/orders';
 import { SEASON_EPOCH_MS } from '../../../../src/domain/season';
 import { applyChapterTwoBatch, loadChapterTwoSave, serverApply } from '../../../../src/engine/sliceServer';
@@ -235,9 +236,10 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
           id: `reclaim:${next}`, gold: reclaimCost(next), stamina: EXPAND_STAMINA,
           tiles: region.map(tile => ({ x: tile.x - left, z: tile.y - top })),
         } : null,
+        dragLimit: BATCH_DRAG_MAX,
         riceSlots: regions.garden.ids,
         plots: fields.map(tile => ({
-          x: tile.tileX - left, z: tile.tileY - top,
+          tool: toolForPlot(tile, now), x: tile.tileX - left, z: tile.tileY - top,
           id: tile.id, species: tile.itemId, mature: Boolean(tile.itemId && isMature(tile, now)),
         })),
         pond: snapshot('pond').board, coop: snapshot('coop').board,

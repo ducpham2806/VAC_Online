@@ -21,6 +21,12 @@ var retry: Button
 var requested_job := ""
 var life
 var walked := false
+signal step_completed
+var selection := PackedStringArray()
+var jobs_left: Array[String] = []
+var total := 0
+var done := 0
+var finishing := false
 var pending_action := {}
 var shade := ColorRect.new()
 var travel := CenterContainer.new()
@@ -76,7 +82,8 @@ func _ready() -> void:
 	job_select.item_selected.connect(func(_index: int) -> void: _show_job())
 	body.add_child(job_select)
 	if requested_job.begins_with("plot:") or requested_job.begins_with("animal:"):
-		tile_id = requested_job.get_slice(":", 1)
+		selection = requested_job.get_slice(":", 1).split(",")
+		tile_id = selection[0]
 		group_select.hide()
 		job_select.hide()
 		plot_choices = HBoxContainer.new()
@@ -183,7 +190,7 @@ func _receive(result: int, code: int, _headers: PackedStringArray, content: Pack
 	var previous := maxi(0, group_select.selected)
 	if walked and not decoded.data.get("ok", false):
 		life.walker.abandon_task()
-	if decoded.data.get("ok", false):
+	if decoded.data.get("ok", false) and total == 0:
 		var action: String = selected_job().get("id", "")
 		if action.get_slice(":", 0) in ["plant", "harvest", "water", "mud"]:
 			completed_tile = action.get_slice(":", 1)
@@ -192,6 +199,22 @@ func _receive(result: int, code: int, _headers: PackedStringArray, content: Pack
 		_build_mix_slots(int(snapshot.potMax))
 	busy = false
 	last_ok = snapshot.get("ok", false)
+	if total > 0:
+		if last_ok:
+			done += 1
+			step_completed.emit()
+			if not jobs_left.is_empty():
+				busy = true
+				if life.reduced:
+					_next_job.call_deferred()
+				else:
+					finishing = true
+					cancel_walk.disabled = false
+					cancel_walk.text = "Đã làm %d/%d ô     ×  Hủy phần còn lại" % [done, total]
+					set_process(true)
+				return
+		_end_queue(_plain(snapshot.get("message", "")) if not last_ok else "")
+		return
 	feedback.text = _plain(snapshot.get("message", ""))
 	feedback.visible = not feedback.text.is_empty()
 	summary.text = "%d ô ruộng · %d vàng · %d thể lực · Gỗ %d · Đá %d · Bùn %d" % [
@@ -310,7 +333,7 @@ func _render_plot() -> void:
 			break
 	heading.text = "Ô đất đã thay đổi" if tile.is_empty() else "Ô %d  ·  %s" % [tile.number, tile.crop if tile.crop != null else "Chọn giống"]
 	summary.text = "%d vàng   ·   %d thể lực   ·   %d bùn" % [snapshot.gold, snapshot.stamina, snapshot.mud]
-	detail.text = "Đóng để cập nhật bản đồ."
+	detail.text = "Mẹo · Giữ rồi kéo qua các luống để làm nhiều ô." if last_ok else "Đóng để cập nhật bản đồ."
 	if not tile.is_empty() and not last_ok:
 		var options := {}
 		for group in snapshot.groups:
@@ -368,9 +391,55 @@ func _choose_plot(index: int) -> void:
 		if parts[0] == "mud" and snapshot.mud < 1:
 			detail.text = "Chưa có bùn. Vét bùn ở Ao trước khi bón."
 		run.text = ACTIONS[parts[0]]
+	if selection.size() > 1:
+		jobs_left.clear()
+		var available := {}
+		for group in snapshot.groups:
+			for job in group.jobs:
+				available[job.id] = true
+		for id in selection:
+			var candidate := parts.duplicate()
+			candidate[1] = id
+			var key := ":".join(candidate)
+			if available.has(key):
+				jobs_left.append(key)
+		heading.text = "Làm theo lượt · %d/%d ô phù hợp" % [jobs_left.size(), selection.size()]
+		if parts[0] == "plant":
+			var cost: int = snapshot.seedPrices[parts[2]] * jobs_left.size()
+			detail.text = "Tổng %d vàng · " % cost + ("Còn %d vàng" % (snapshot.gold - cost) if snapshot.gold >= cost else "Thiếu %d vàng" % (cost - snapshot.gold))
+		elif parts[0] == "mud":
+			detail.text = "Cần %d bùn · Có %d" % [jobs_left.size(), snapshot.mud]
 	_controls()
 
+func _end_queue(reason: String) -> void:
+	total = 0
+	jobs_left.clear()
+	busy = false
+	travel.hide()
+	shade.show()
+	plot_jobs.clear()
+	plot_choices.hide()
+	run.hide()
+	heading.text = "Đã làm %d ô" % done
+	summary.text = "%d vàng · %d bùn" % [snapshot.gold, snapshot.mud]
+	detail.text = "Đóng để trở về bản đồ."
+	feedback.text = reason
+	feedback.visible = not reason.is_empty()
+	_controls()
+	close.grab_focus()
+
+func _next_job() -> void:
+	var id := jobs_left.pop_front() as String
+	tile_id = id.get_slice(":", 1)
+	busy = false
+	_start_action({"id": id, "ingredients": [], "confirmed": false})
+
 func _failed() -> void:
+	total = 0
+	jobs_left.clear()
+	selection = PackedStringArray([tile_id])
+	travel.hide()
+	shade.show()
 	if walked:
 		life.walker.abandon_task()
 	busy = false
@@ -439,9 +508,10 @@ func _controls() -> void:
 			if parts[0] == "plant" and parts.size() == 2:
 				run.disabled = snapshot.gold < animal_price
 			elif parts[0] == "plant":
-				run.disabled = snapshot.gold < snapshot.seedPrices[parts[2]]
+				run.disabled = snapshot.gold < snapshot.seedPrices[parts[2]] * maxi(1, jobs_left.size())
 			elif parts[0] == "mud":
-				run.disabled = snapshot.mud < 1
+				run.disabled = snapshot.mud < maxi(1, jobs_left.size())
+	cancel_walk.disabled = busy and pending_action.is_empty() and not finishing
 	close.disabled = busy
 	for choice in choices:
 		choice.disabled = inactive
@@ -466,10 +536,22 @@ func _execute() -> void:
 				selected.append(str(choice.get_selected_metadata()))
 	feedback.show()
 	var payload := {"id": job.id, "ingredients": selected, "confirmed": pending_confirm == job.id}
-	if life == null or tile_id.is_empty() or life.reduced or job.id == "repair:COOP":
+	if selection.size() > 1 and not jobs_left.is_empty():
+		total = jobs_left.size()
+		done = 0
+		_next_job()
+		return
+	_start_action(payload)
+
+func _start_action(payload: Dictionary) -> void:
+	var id: String = payload.id
+	if life == null or tile_id.is_empty() or life.reduced or id == "repair:COOP":
 		_send(payload)
 		return
-	if not life.visit(tile_id):
+	if not life.visit(tile_id, id.get_slice(":", 0)):
+		if total > 0:
+			_end_queue("Ô đã thay đổi.")
+			return
 		feedback.text = "Ô đã thay đổi. Đóng bảng để cập nhật."
 		return
 	pending_action = payload
@@ -477,33 +559,44 @@ func _execute() -> void:
 	_controls()
 	shade.hide()
 	cancel_walk.text = "Đang đi · " + run.text + "     ×  Hủy"
+	if total > 0:
+		cancel_walk.text = "%s · %d/%d     ×  Hủy" % [run.text, done + 1, total]
 	travel.show()
 	cancel_walk.grab_focus()
 	set_process(true)
 
 func _cancel_walk() -> void:
-	if pending_action.is_empty():
+	if pending_action.is_empty() and not finishing:
 		return
 	set_process(false)
 	pending_action = {}
+	finishing = false
+	jobs_left.clear()
 	life.walker.abandon_task()
 	dismissed.emit()
 
 func _process(delta: float) -> void:
 	# IntegratedFarm pauses map input while this board is open. Advance only
 	# the actor until arrival, then hand the exact selection to the dispatcher.
-	if pending_action.is_empty():
+	if pending_action.is_empty() and not finishing:
 		return
 	var step := minf(delta, .1)
 	life.elapsed += step
 	life.walker.advance(life.elapsed, step)
+	if finishing:
+		if life.walker.working <= 0:
+			finishing = false
+			set_process(false)
+			_next_job()
+		return
 	if not life.walker.route.is_empty():
 		return
 	set_process(false)
 	var payload := pending_action
 	pending_action = {}
 	walked = true
-	travel.hide()
-	shade.show()
+	if total == 0:
+		travel.hide()
+		shade.show()
 	busy = false
 	_send(payload)
