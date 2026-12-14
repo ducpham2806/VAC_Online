@@ -2,26 +2,26 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
-## 14/12/2026 · Cảm ứng P2
-- [Kiểm Bếp](qa/P2-TOUCH-2026-12-14.md).
-- Giữ ô không đổi.
-- Thu phóng theo tâm hai ngón.
-- Nhấc một ngón để kéo tiếp.
-- Kiểm cơm và canh sau tải lại.
+## 14/12/2026 · Làm theo lượt
+- [Thử giữ và kéo](qa/P2-QUEUE-2026-12-14.md).
+- Đánh số thứ tự ô cùng công cụ.
+- Tính tổng tiền theo giống trước khi gieo.
+- Hủy phần còn lại vẫn giữ các ô đã làm.
+- Thêm động tác và đạo cụ khi làm việc.
 
-## 14/12/2026 · Đo nhịp khung hình P2
-- [Phiếu đo trên trình duyệt](qa/P2-FRAMES-2026-12-14.md).
-- Bật theo URL và bấm đo trên bản Web.
-- Ghi FPS, P95 và số khoảng khung hình dài.
-- Hủy mẫu khi đổi tab hoặc đổi kích thước.
-- Mẫu chỉ ở trong bộ nhớ.
+## 14/12/2026 · Đi đến ô
+- [Kiểm thao tác theo ô](qa/P2-WALK-2026-12-14.md).
+- Chỉ gửi lệnh sau khi đến nơi.
+- Bấm Hủy để bỏ việc đang chờ.
+- Tải lại giữa đường giữ nguyên kho.
+- Giảm chuyển động vẫn thực hiện ngay.
 
-## 14/12/2026 · Chi tiết nông trại
-- [Ảnh và bài kiểm](qa/P2-HARVEST-2026-12-14.md).
-- Ngói, gỗ, đá và vải có vân riêng.
-- Kho và Chuồng có huy hiệu riêng.
-- Nông dân bước, dừng, vẫy tay và quay đầu.
-- Giảm chuyển động giữ tư thế đứng.
+## 14/12/2026 · Ao và Chuồng
+- [Chạm cá, gà và trứng](qa/P2-ANIMALS-2026-12-14.md).
+- Xem giá, lứa và thời gian theo ô.
+- Xác nhận sửa Chuồng.
+- Đi theo đường giữa đến mép ô.
+- Kiểm lại Kho sau khi tải trang.
 
 ## 14/12/2026 · Mở rộng đất P2
 - [Nông trại](qa/P2-VALLEY-2026-12-14.md) có camera kéo, thu phóng và nút 1×.

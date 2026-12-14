@@ -88,6 +88,8 @@ Hậu kỳ bắt buộc: `tools/art/recolor_outline.py --check` phải ra 0 pixe
 
 ### AR-60 · Chuyển hệ đồ họa low-poly theo từng lớp
 
+Rau Muống có tán xanh xòe, lá nhọn có gân. Hành Lá có gốc trắng, lá ống dựng. Dùng chung mẫu 3D cho bản đồ và luống Vườn, đổi tỷ lệ theo độ chín.
+
 P2 · Dùng vân gỗ, đá, ngói và bóng tiếp xúc theo vật liệu. Người làm vườn đội nón lá, bước theo quãng đường, dừng và vẫy chào. Chế độ giảm chuyển động giữ nguyên tư thế.
 
 P2 · Mua từng lô kế bên qua lệnh khai hoang hiện có. Giữ kích thước luống, đánh dấu lô mở tiếp, có thu phóng và nút về toàn cảnh. Cử động trang trí không thay đổi giờ chơi.

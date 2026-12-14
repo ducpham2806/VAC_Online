@@ -180,6 +180,12 @@ export function performWork(save: FarmSave, now: number, job: Job, ingredients: 
 export function workState(save: FarmSave, now: number, ricePlots: readonly string[]) {
   return {
     fields: save.tiles.filter((tile) => tile.zoneType === 'LAND').length,
+    plots: save.tiles.filter(tile => tile.zoneType === 'LAND').map((tile, index) => ({
+      id: tile.id, number: index + 1, crop: tile.itemId ? nameOf(tile.itemId) : null,
+      mature: !!tile.itemId && isMature(tile, now),
+      minutes: tile.matureAt == null ? null : Math.max(0, Math.ceil((tile.matureAt - now) / 60_000)),
+    })),
+    seedPrices: Object.fromEntries(sowableSeeds(save, seasonAt(now).season).map(item => [item.id, item.buyCostGold])),
     reclaimed: estateOf(save).reclaimed,
     gold: save.gold,
     wood: save.inventory.MAT_GO ?? 0,

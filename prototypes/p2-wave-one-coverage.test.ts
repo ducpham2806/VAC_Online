@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { BATCH_DRAG_MAX } from '../src/domain/tools';
 import { GAME_CATALOG } from '../src/data/masterData';
 import { CROP_SEASONS } from '../src/data/seasons';
 import { SEASON_EPOCH_MS, SEASON_ORDER, seasonAt } from '../src/domain/season';
@@ -102,7 +103,7 @@ it.each(board)('Bảng Việc · %s giữ đúng tồn kho qua hai lần mở l�
   expect(run(job)).toMatchObject({ok: true});
   const planted = snapshot(session);
   const garden = () => session.dispatch('GET', '/garden', '').payload;
-  const modeled = id === 'CROP_03' || id === 'CROP_05';
+  const modeled = ['CROP_02', 'CROP_03', 'CROP_04', 'CROP_05'].includes(id);
   const number = planted.save.tiles.filter(t => t.zoneType === 'LAND').findIndex(t => t.id === tileId) + 1;
   const crops = modeled ? [{id: tileId, number, species: id, stocked: true, mature: false}] : [];
   expect(garden()).toMatchObject({crops});
@@ -140,4 +141,66 @@ it('Kho và HTX cùng đọc tồn rau củ từ bản lưu', () => {
   const counts = {greens: 7, corn: 3, onion: 2, mustard: 9};
   expect(session.dispatch('GET', '/inventory', '').payload).toMatchObject(counts);
   expect(session.dispatch('GET', '/htx/board', '').payload).toMatchObject(counts);
+});
+
+it('chạm ô chỉ đọc giá giống và thời gian chín của đúng ô trong phiên', () => {
+  const session = createFarmSession({ workFixture: true, chapter2Fixture: true });
+  const work = () => session.dispatch('GET', '/work', '').payload;
+  const before = session.serialize();
+  const seed = GAME_CATALOG.find(item => item.id === 'CROP_02')!;
+  expect(work()).toMatchObject({
+    seedPrices: { CROP_02: seed.buyCostGold },
+    plots: expect.arrayContaining([{ id: 'P7_7', number: 3, crop: null, mature: false, minutes: null }]),
+  });
+  expect(session.serialize()).toBe(before);
+  const initial = snapshot(session);
+  const plant = () => session.dispatch('POST', '/work/run', JSON.stringify({ id: 'plant:P7_7:CROP_02' })).payload;
+  expect(plant()).toMatchObject({ ok: true, gold: initial.save.gold - seed.buyCostGold });
+  const planted = snapshot(session);
+  const tile = planted.save.tiles.find(t => t.id === 'P7_7')!;
+  expect(work()).toMatchObject({
+    plots: expect.arrayContaining([{ id: tile.id, number: 3, crop: seed.name, mature: false,
+      minutes: Math.ceil((tile.matureAt! - planted.now) / 60_000) }]),
+  });
+  expect(plant()).toMatchObject({ ok: false, gold: planted.save.gold });
+});
+
+it('Ao và Chuồng · chọn đúng ô, xác nhận sửa, chống thả trùng và mở lại', () => {
+  const options = {workFixture: true, chapter2Fixture: true, fullStamina: true};
+  let session = createFarmSession(options);
+  const read = () => session.dispatch('GET', '/work', '').payload;
+  const run = (id: string, confirmed = false) =>
+    session.dispatch('POST', '/work/run', JSON.stringify({id, confirmed})).payload;
+  expect(read()).toMatchObject({livestock: [
+    {id: 'P25_8', mature: true}, {id: 'P26_8', mature: false}, {id: 'P27_8', stocked: false},
+    {id: 'P20_13', locked: true}, {id: 'P21_13', locked: true},
+  ]});
+  expect(run('repair:COOP')).toMatchObject({ok: false});
+  for (const id of ['harvest:P25_8', 'plant:P27_8', 'repair:COOP', 'plant:P20_13']) {
+    expect(run(id, true)).toMatchObject({ok: true});
+  }
+  const saved = session.serialize();
+  expect(run('plant:P20_13')).toMatchObject({ok: false});
+  expect(session.serialize()).toBe(saved);
+  const state = read();
+  expect(state).toMatchObject({livestock: [
+    {mature: false}, {}, {stocked: true}, {locked: false, stocked: true}, {stocked: false},
+  ]});
+  session = createFarmSession({...options, persisted: snapshot(session)});
+  expect(read()).toEqual(state);
+});
+
+it('Kéo theo luống · công cụ cập nhật theo từng lệnh đã lưu', () => {
+  const options = {workFixture: true};
+  let session = createFarmSession(options);
+  const land = () => session.dispatch('GET', '/land', '').payload;
+  const run = (id: string) => session.dispatch('POST', '/work/run', JSON.stringify({id})).payload;
+  expect(land()).toMatchObject({dragLimit: BATCH_DRAG_MAX, plots: [
+    {tool: 'SICKLE'}, {}, {tool: 'SEED'}, {}, {}, {},
+  ]});
+  expect(run('plant:P7_7:CROP_02')).toMatchObject({ok: true});
+  session = createFarmSession({...options, persisted: snapshot(session)});
+  expect(land()).toMatchObject({plots: [{}, {}, {tool: 'WATER'}, {tool: 'SEED'}, {}, {}]});
+  expect(run('water:P7_7')).toMatchObject({ok: true});
+  expect(land()).toMatchObject({plots: [{}, {}, {tool: 'NONE'}, {tool: 'SEED'}, {}, {}]});
 });

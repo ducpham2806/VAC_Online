@@ -2,7 +2,7 @@ extends "res://LowPoly.gd"
 
 const GardenArt := preload("res://GardenArt.gd")
 
-const NAMES := {"CROP_03": "Ngô Nếp", "CROP_05": "Cải Xanh"}
+const NAMES := {"CROP_02": "Rau Muống", "CROP_04": "Hành Lá", "CROP_03": "Ngô Nếp", "CROP_05": "Cải Xanh"}
 var switch_beds: Button
 var page := 0
 var plots: Array = []
@@ -11,7 +11,7 @@ var outcome := ""
 
 func _ready() -> void:
 	super._ready()
-	switch_beds = button("Ngô và Cải", Vector2(175, 55), _next_beds)
+	switch_beds = button("Luống màu", Vector2(175, 55), _next_beds)
 	switch_beds.custom_minimum_size = Vector2(156, 54)
 	_button_style(switch_beds, COCOA, CREAM)
 	_update_controls()
@@ -64,8 +64,8 @@ func _update_controls() -> void:
 		return
 	switch_beds.visible = board_open and not plots.is_empty()
 	switch_beds.disabled = busy
-	switch_beds.text = "Ngô và Cải" if page == 0 else ("Luống tiếp" if page * 2 < plots.size() else "Về ruộng lúa")
-	title.text = board_title if page == 0 else "Ngô và Cải · %d/%d" % [page, ceili(plots.size() / 2.0)]
+	switch_beds.text = "Luống màu" if page == 0 else ("Luống tiếp" if page * 2 < plots.size() else "Về ruộng lúa")
+	title.text = board_title if page == 0 else "Luống màu · %d/%d" % [page, ceili(plots.size() / 2.0)]
 	clock_button.text = clock_text if page == 0 else "Tới mốc kế tiếp (thử)"
 	if not board_open:
 		return
@@ -81,10 +81,10 @@ func _update_controls() -> void:
 			control.visible = used
 		if not used:
 			continue
-		var crop: String = NAMES[row.species]
+		var crop: String = NAMES.get(row.species, row.species)
 		states[slot].text = "Ô %d  ·  %s" % [row.number, crop if row.stocked else "Đất trống"]
 		schedules[slot].text = "" if not row.stocked else ("Đã chín" if row.mature else _schedule(row, int(current.at)))
-		harvest_buttons[slot].text = "Thu " + crop if row.stocked else "Đã thu"
+		harvest_buttons[slot].text = "Thu ô %d" % row.number if row.stocked else "Đã thu"
 		harvest_buttons[slot].disabled = busy or not row.mature
 	if page > 0:
 		clock_button.disabled = busy or not rows.any(func(row: Dictionary) -> bool: return row.stocked and not row.mature)

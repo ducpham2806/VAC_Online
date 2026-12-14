@@ -63,18 +63,6 @@ func _stock(view: CanvasLayer, id: String) -> int:
 			return int(ingredient.have)
 	return 0
 
-func _cook_inputs(view: CanvasLayer) -> void:
-	var pending := ["P7_7", "P5_8"]
-	for index in 18:
-		for tile in pending.duplicate():
-			if _select(view, "harvest:" + tile) and await _perform(view):
-				pending.erase(tile)
-		if pending.is_empty():
-			return
-		if _select(view, "clock"):
-			await _perform(view)
-	_check(false, "Cannot collect all four crops")
-
 func _finger(life, id: int, pos: Vector2, down: bool) -> void:
 	var event := InputEventScreenTouch.new()
 	event.index = id
@@ -112,6 +100,42 @@ func _gestures(farm) -> void:
 	_finger(life, 2, Vector2(center.x, center.y * 2 - 35), false)
 	life._camera_button("1×")
 
+func _check_trail(host, farm) -> void:
+	var life = farm.life
+	var plots: Array = farm.last_crops
+	var start: Vector2 = farm.camera.unproject_position(farm.plot_position(plots[3]))
+	var end: Vector2 = farm.camera.unproject_position(farm.plot_position(plots[5]))
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = start
+	life.begin(press)
+	life.hold_at = 1
+	life._hold_plot()
+	life._trace(end)
+	life._trace(start)
+	life._trace(farm.camera.unproject_position(farm.plot_position(plots[0])))
+	_check(life.trail == [plots[3].id, plots[4].id, plots[5].id],
+		"Fast swipe selects in order, ignoring duplicates and ripe rice")
+	press.pressed = false
+	life._input(press)
+	await process_frame
+	var board = host.work_view
+	if board == null:
+		_check(false, "Drag opens a quote")
+		return
+	await _wait_work(board)
+	_check(board.jobs_left.size() == 3 and life.trail.is_empty(), "Quote retains the selected beds")
+	var price: int = board.snapshot.seedPrices[board.selected_job().id.get_slice(":", 2)]
+	board.snapshot.gold = price * 2
+	board._choose_plot(0)
+	_check(board.run.disabled, "Cannot afford the entire queue")
+	board.snapshot.gold = price * 3
+	board._choose_plot(0)
+	_check(not board.run.disabled, "Exactly enough for all three")
+	_press(board.close)
+	await process_frame
+
 func _run() -> void:
 	var host = INTEGRATION.instantiate()
 	root.add_child(host)
@@ -126,6 +150,57 @@ func _run() -> void:
 		_finish(key, "FARM_BUNDLE")
 		return
 	_gestures(farm)
+	await _check_trail(host, farm)
+	_press(farm.life.notices[1])
+	await process_frame
+	var pond_picker = host.work_view
+	await _wait_work(pond_picker)
+	_check(pond_picker.selected_job().get("id") == "harvest:P25_8", "Notice prioritizes ready fish")
+	_press(pond_picker.plot_choices.get_child(1))
+	_check(pond_picker.run.disabled and not pond_picker.run.visible, "No early harvest")
+	_press(pond_picker.plot_choices.get_child(2))
+	_check(pond_picker.selected_job().get("id") == "plant:P27_8", "Empty pond slot can be stocked")
+	_press(pond_picker.run)
+	await process_frame
+	_check(pond_picker.busy and pond_picker.pending_action.get("id") == "plant:P27_8"
+		and not farm.life.walker.route.is_empty(), "Walk before dispatch")
+	_press(pond_picker.cancel_walk)
+	await process_frame
+	_check(host.work_view == null and farm.life.walker.working == 0, "Cancel before reaching pond")
+	_press(farm.life.notices[1])
+	await process_frame
+	pond_picker = host.work_view
+	await _wait_work(pond_picker)
+	_check(not pond_picker.snapshot.livestock[2].stocked, "Cancelled fish was never stocked")
+	_press(pond_picker.close)
+	await process_frame
+	_press(farm.life.notices[2])
+	await process_frame
+	var coop_picker = host.work_view
+	await _wait_work(coop_picker)
+	_check(coop_picker.pending_confirm == "repair:COOP" and coop_picker.detail.visible, "Repair quote before stocking")
+	_press(coop_picker.close)
+	await process_frame
+	var empty: Dictionary = farm.last_crops[2]
+	_click(farm.camera.unproject_position(farm.plot_position(empty)))
+	await process_frame
+	_check(host.work_view != null, "Tapping original empty land opens its own seed selection")
+	if host.work_view == null:
+		_finish(key, "FARM_BUNDLE")
+		return
+	var picker = host.work_view
+	await _wait_work(picker)
+	_check(picker.tile_id == empty.id and picker.plot_jobs.size() > 1 and not picker.group_select.visible,
+		"Only jobs for the chosen plot are displayed")
+	for option in picker.plot_jobs:
+		_check(option.id.begins_with("plant:" + empty.id + ":"), "No actions from other plots")
+	var funds: int = picker.snapshot.gold
+	if picker.plot_jobs.size() > 1:
+		_press(picker.plot_choices.get_child(1))
+		_check(picker.selected_job().id == picker.plot_jobs[1].id and not picker.busy,
+			"Changing seed does not submit it")
+	_press(picker.close)
+	await process_frame
 	var first: Vector3 = farm.plot_position(farm.last_crops[0])
 	var sign: Button = farm.life.notices[4]
 	_check(sign.is_visible_in_tree() and sign.size.y >= 44, "Expansion sign is accessible")
@@ -137,6 +212,7 @@ func _run() -> void:
 		return
 	await _wait_work(host.work_view)
 	var quote = host.work_view
+	_check(quote.snapshot.gold == funds and farm.last_crops[2].species == null, "Closing the seed chooser costs nothing")
 	_check(quote.pending_confirm == "reclaim:0" and quote.snapshot.reclaimed == 0 and quote.detail.visible,
 		"Opening the sign quotes the next plot without charging")
 	var balance := int(quote.snapshot.gold)
@@ -196,7 +272,7 @@ func _run() -> void:
 	var young = host.room_view
 	_press(young.switch_beds)
 	await process_frame
-	_check(young.page == 1 and young.plots.size() == 2, "Seeded plots appear in the garden")
+	_check(young.page == 1 and young.plots.size() == 4, "Seeded plots appear in the garden")
 	for slot in 2:
 		_check(young.harvest_buttons[slot].disabled and young.art.beds[slot].visible
 			and young.art.beds[slot].get_child(0).scale.x < 1.0, "Young plants cannot be collected")
@@ -227,37 +303,45 @@ func _run() -> void:
 	var garden = host.room_view
 	_press(garden.switch_beds)
 	await process_frame
-	_check(garden.page == 1 and garden.plots.size() == 2, "Garden opens both planted vegetables")
-	if garden.plots.size() != 2:
+	_check(garden.page == 1 and garden.plots.size() == 4, "Garden opens all four planted vegetables")
+	if garden.plots.size() != 4:
 		_finish(key, "FARM_BUNDLE")
 		return
-	for slot in 2:
-		var model := "mustard_greens" if garden.plots[slot].id == "P8_7" else "waxy_corn"
-		var bed: Node3D = garden.art.beds[slot]
-		_check(bed.visible and bed.get_child_count() == 9 and bed.get_child(0).scene_file_path == "res://art/" + model + ".glb",
-			"Correct GLB for " + garden.plots[slot].id)
-	for step in 18:
-		if garden.plots[0].mature and garden.plots[1].mature:
-			break
-		_press(garden.clock_button)
-		await _settle(garden)
-	_check(garden.plots[0].mature and garden.plots[1].mature, "Both crops mature through the shared clock")
-	await _capture(key + "-luong-chin.png")
-	for slot in 2:
-		_press(garden.harvest_buttons[slot])
-		await _settle(garden)
-		_check(not garden.art.beds[slot].visible and garden.harvest_buttons[slot].disabled, "Cleared only the harvested bed")
-		if slot == 0:
-			_check(garden.art.beds[1].visible, "Second bed stays in place")
-			await _capture(key + "-luong-thu.png")
-	_press(garden.switch_beds)
-	await process_frame
+	var models := {"P8_7":"mustard_greens", "P6_8":"waxy_corn", "P7_7":"CROP_04", "P5_8":"CROP_02"}
+	for page in 2:
+		for slot in 2:
+			var row: Dictionary = garden.plots[page*2 + slot]
+			var model: String = models[row.id]
+			var bed: Node3D = garden.art.beds[slot]
+			_check(bed.visible and bed.get_child_count() == 9, "Full patch for " + row.id)
+			if model.begins_with("CROP"):
+				var sprout: MeshInstance3D = bed.get_child(0)
+				_check(row.species == model and sprout.mesh == bed.get_child(8).mesh and sprout.mesh.get_surface_count() == 1,
+					"Shared leaf mesh for " + row.id)
+				_check(farm.plot_nodes[row.id].get_child(1).mesh == farm.leaves.meshes[model], "Map matches " + row.id)
+			else:
+				_check(bed.get_child(0).scene_file_path == "res://art/" + model + ".glb", "Correct GLB for " + row.id)
+		for step in 18:
+			if garden.clock_button.disabled:
+				break
+			_press(garden.clock_button)
+			await _settle(garden)
+		_check(garden.plots[page*2].mature and garden.plots[page*2+1].mature, "Pair matures through the shared clock")
+		await _capture(key + "-luong-chin-%d.png" % page)
+		for slot in 2:
+			_press(garden.harvest_buttons[slot])
+			await _settle(garden)
+			_check(not garden.art.beds[slot].visible and garden.harvest_buttons[slot].disabled, "Cleared only the harvested bed")
+			if slot == 0:
+				_check(garden.art.beds[1].visible, "Second bed stays in place")
+				await _capture(key + "-luong-thu-%d.png" % page)
+		_press(garden.switch_beds)
+		await process_frame
 	_check(garden.page == 0 and garden.art.gold_stalks[0].visible, "Switching back restores rice")
 	if not await _return(host) or not await _open_work(host):
 		_finish(key, "FARM_BUNDLE")
 		return
 	view = host.work_view
-	await _cook_inputs(view)
 	_check(_stock(view, "CROP_04") > 0 and _stock(view, "CROP_05") >= 2 and _stock(view, "AQUA_01") > 0,
 		"Vegetable and fish ingredients were harvested from the same farm")
 

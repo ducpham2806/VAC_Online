@@ -105,3 +105,38 @@
 - Chạm công trình để đổi thao tác cùng camera.
 - Ô đất theo bản lưu, vàng và thể lực theo phiên.
 - Hồ sơ mẫu riêng có sẵn vật nuôi và cây trồng.
+
+## 14/12/2026 · Chi tiết nông trại
+- [Ảnh và bài kiểm](qa/P2-HARVEST-2026-12-14.md).
+- Ngói, gỗ, đá và vải có vân riêng.
+- Kho và Chuồng có huy hiệu riêng.
+- Nông dân bước, dừng, vẫy tay và quay đầu.
+- Giảm chuyển động giữ tư thế đứng.
+
+## 14/12/2026 · Đo nhịp khung hình P2
+- [Phiếu đo trên trình duyệt](qa/P2-FRAMES-2026-12-14.md).
+- Bật theo URL và bấm đo trên bản Web.
+- Ghi FPS, P95 và số khoảng khung hình dài.
+- Hủy mẫu khi đổi tab hoặc đổi kích thước.
+- Mẫu chỉ ở trong bộ nhớ.
+
+## 14/12/2026 · Cảm ứng P2
+- [Kiểm Bếp](qa/P2-TOUCH-2026-12-14.md).
+- Giữ ô không đổi.
+- Thu phóng theo tâm hai ngón.
+- Nhấc một ngón để kéo tiếp.
+- Kiểm cơm và canh sau tải lại.
+
+## 14/12/2026 · Luống màu
+- [Ảnh và kiểm Vườn](qa/P2-GREENS-2026-12-14.md).
+- Thêm Rau Muống và Hành Lá vào Vườn.
+- Cây lớn theo trạng thái ô.
+- Thu theo số ô, giữ ô bên cạnh.
+- Mở lại kiểm tồn Kho.
+
+## 14/12/2026 · Chạm ô
+- [Bảng theo ô](qa/P2-PLOT-2026-12-14.md).
+- Chọn giống theo ô và mùa.
+- Xem vàng còn lại trước khi gieo.
+- Tưới hoặc bón khi đủ điều kiện.
+- Thu cây chín theo ô.

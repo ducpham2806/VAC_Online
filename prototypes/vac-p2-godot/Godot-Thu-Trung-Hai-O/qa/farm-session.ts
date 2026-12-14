@@ -2,6 +2,7 @@ import { ANIMAL_SLOTS, SLICE_CROPS, SLICE_KITCHEN_ID, SLOT_SPECIES, sliceUnlockL
 import { POT_MAX_INGREDIENTS, STARTER_RECIPE_ID } from '../../../../src/domain/cooking';
 import { estateOf, OBSTACLES, plotId, reclaimCost, RECLAIM_REGIONS, REPAIRS, STRUCTURE_IDS } from '../../../../src/domain/estate';
 import { EXPAND_STAMINA, findItem, growMs, isMature, MAX_POND_MUD, MUD_ITEM_ID, withRegen } from '../../../../src/domain/farm';
+import { BATCH_DRAG_MAX, toolForPlot } from '../../../../src/domain/tools';
 import { boardOf, makeOrder } from '../../../../src/domain/orders';
 import { SEASON_EPOCH_MS } from '../../../../src/domain/season';
 import { applyChapterTwoBatch, loadChapterTwoSave, serverApply } from '../../../../src/engine/sliceServer';
@@ -165,7 +166,7 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
       }),
       ...(region === 'garden' ? {
         crops: save.tiles.filter(tile => tile.zoneType === 'LAND').flatMap((tile, index) =>
-          tile.itemId === 'CROP_03' || tile.itemId === 'CROP_05' ? [{
+          tile.itemId && tile.itemId !== regions.garden.species && SLICE_CROPS.includes(tile.itemId) ? [{
             id: tile.id, number: index + 1, species: tile.itemId, stocked: true,
             mature: isMature(tile, now), matureAt: tile.matureAt,
           }] : []),
@@ -196,7 +197,16 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
   }
 
   function boardState() {
-    const board = workState(save, now, regions.garden.ids);
+    const board = {
+      ...workState(save, now, regions.garden.ids),
+      livestock: (['pond', 'coop'] as const).flatMap(region =>
+        snapshot(region).board.map((row, index) => ({
+          ...row, region, number: index + 1,
+          price: (region === 'pond' ? fish! : hen!).buyCostGold,
+          locked: region === 'coop' && !estateOf(save).repaired.includes('COOP'),
+          minutes: row.matureAt === null ? null : Math.max(0, Math.ceil((row.matureAt - now) / 60000)),
+        }))),
+    };
     if (!chapter2Fixture) return board;
     const trial = chapterTwo(save, choice);
     const genealogy = board.groups.find(group => group.name === 'Gia Phả');
@@ -226,9 +236,10 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
           id: `reclaim:${next}`, gold: reclaimCost(next), stamina: EXPAND_STAMINA,
           tiles: region.map(tile => ({ x: tile.x - left, z: tile.y - top })),
         } : null,
+        dragLimit: BATCH_DRAG_MAX,
         riceSlots: regions.garden.ids,
         plots: fields.map(tile => ({
-          x: tile.tileX - left, z: tile.tileY - top,
+          tool: toolForPlot(tile, now), x: tile.tileX - left, z: tile.tileY - top,
           id: tile.id, species: tile.itemId, mature: Boolean(tile.itemId && isMature(tile, now)),
         })),
         pond: snapshot('pond').board, coop: snapshot('coop').board,

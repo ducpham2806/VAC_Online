@@ -197,7 +197,7 @@ var eggs: Array[Node3D] = []
 var beds := Node3D.new()
 var last_crops: Array = []
 var plot_nodes := {}
-var leaf_paints := {}
+var leaves
 var steam := Node3D.new()
 var meal: Node3D
 var kitchen_selected := false
@@ -301,19 +301,13 @@ func _plant(tile: Node3D, plot: Dictionary, at: Vector3, width: float) -> void:
 			var model := load("res://art/waxy_corn.glb") if corn else load("res://art/mustard_greens.glb")
 			_attach(model, pos, size * (0.43 if corn else 0.61), tile)
 		else:
-			var onion: bool = plot.species == "CROP_04"
-			for side in [-1, 0, 1]:
-				var leaf := MeshInstance3D.new()
-				leaf.mesh = meshes["cone" if onion else "facets"]
-				leaf.scale = (Vector3(0.078,0.48,0.078) if onion else Vector3(0.15,0.34,0.19)) * size
-				leaf.rotation.z = side * (0.33 if onion else 0.84)
-				leaf.position = pos + Vector3(-side * 0.09,0.16,0) * size
-				if not leaf_paints.has(onion):
-					var paint := StandardMaterial3D.new()
-					paint.albedo_color = Color("#8cc54a") if onion else Color("#2b9841")
-					leaf_paints[onion] = paint
-				leaf.material_override = leaf_paints[onion]
-				tile.add_child(leaf)
+			if leaves == null:
+				leaves = load("res://LeafPatch.gd").new()
+			var sprout: MeshInstance3D = leaves.plant(plot.species)
+			sprout.position = pos
+			sprout.rotation.y = j * 1.47
+			sprout.scale = Vector3.ONE * size * 0.67
+			tile.add_child(sprout)
 
 func _meadow() -> void:
 	_piece("box", Vector3(0, 0.088, 0), Vector3(60, 0.104, 60), GRASS)
@@ -794,23 +788,44 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick_region(4)
 	elif HTX_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(3)
+	elif life != null and sidebar == 0 and life.pick_animal(event.position):
+		pass
 	elif COOP_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(2)
 	elif POND_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(1)
-	elif GARDEN_HITBOX.intersects_ray(ray_origin, direction) != null:
+	elif sidebar > 0 and GARDEN_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(0)
-	elif not _extra_plot(ray_origin, direction):
-		return
+	elif not _pick_plot(ray_origin, direction):
+		if GARDEN_HITBOX.intersects_ray(ray_origin, direction) != null:
+			_pick_region(0)
+		elif life != null and sidebar == 0:
+			life.walk_to(ray_origin, direction)
+		else:
+			return
 	get_viewport().set_input_as_handled()
 
-func _extra_plot(ray: Vector3, direction: Vector3) -> bool:
+func _pick_plot(ray: Vector3, direction: Vector3) -> bool:
+	var plot := plot_at(ray, direction)
+	if plot.is_empty():
+		return false
+	job_requested.emit("plot:" + str(plot.id))
+	return true
+
+func plot_at(ray: Vector3, direction: Vector3) -> Dictionary:
+	# Use the soil surface, leaving paths between rows for the garden overview.
 	for plot in last_crops:
-		var box := AABB(plot_position(plot) - CELL*0.5, CELL)
-		if box.intersects_ray(ray,direction) != null:
-			job_requested.emit("plot:" + str(plot.id))
-			return true
-	return false
+		var center := plot_position(plot)
+		var hit := false
+		if plot.x >= 3:
+			# Keep the full tap area on expansion land, including sloped edges.
+			hit = AABB(center - CELL * 0.5, CELL).intersects_ray(ray, direction) != null
+		else:
+			var at = Plane(Vector3.UP, center.y).intersects_ray(ray, direction)
+			hit = at != null and absf(at.x - center.x) < CELL.x * 0.47 and absf(at.z - center.z) < CELL.z * 0.42
+		if hit:
+			return plot
+	return {}
 
 func _pick_region(index: int) -> void:
 	_select_region(index)

@@ -21,9 +21,65 @@ var pinching := false
 var pressed := false
 var start := Vector2.ZERO
 var reduced := false
+var tending := false
+var drag_limit := 0
+var hold_at := 0
+var trail: Array[String] = []
+var drag_tool := ""
+var trail_marks: Array[Label] = []
+var last_point := Vector2.ZERO
+
+func _clear_trail() -> void:
+	hold_at = 0
+	trail.clear()
+	drag_tool = ""
+	for mark in trail_marks:
+		mark.queue_free()
+	trail_marks.clear()
+	if camera != null and is_inside_tree():
+		_align()
+
+func _trace(point: Vector2) -> void:
+	# Sample between input events so a fast swipe cannot skip a bed.
+	var steps := maxi(1, ceili(last_point.distance_to(point) / 6.0))
+	for n in steps:
+		if trail.size() >= drag_limit:
+			break
+		var at := last_point.lerp(point, float(n + 1) / steps)
+		var plot: Dictionary = farm.plot_at(camera.project_ray_origin(at), camera.project_ray_normal(at))
+		if plot.is_empty() or plot.id in trail:
+			continue
+		if plot.tool != drag_tool:
+			continue
+		trail.append(plot.id)
+		var mark := Label.new()
+		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mark.text = str(trail.size())
+		mark.add_theme_font_size_override("font_size", 18)
+		mark.add_theme_constant_override("outline_size", 6)
+		mark.add_theme_color_override("font_outline_color", Color("#18563c"))
+		ui.add_child(mark)
+		mark.position = camera.unproject_position(farm.plot_position(plot)) - mark.get_minimum_size() * .5
+		trail_marks.append(mark)
+	last_point = point
+
+func _hold_plot() -> void:
+	if hold_at == 0 or Time.get_ticks_msec() < hold_at:
+		return
+	hold_at = 0
+	if not pressed or dragging or pinching:
+		return
+	var plot: Dictionary = farm.plot_at(camera.project_ray_origin(start), camera.project_ray_normal(start))
+	if plot.is_empty() or plot.get("tool", "NONE") == "NONE":
+		return
+	drag_tool = plot.tool
+	last_point = start
+	_trace(start)
+	_align()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_PAUSED:
+		_clear_trail()
 		fingers.clear()
 		pressed = false
 		dragging = false
@@ -111,9 +167,72 @@ func _draw_product(b: Button, k: int) -> void:
 		for j in [-1,1]:
 			b.draw_line(c+Vector2(4*j,-8),c+Vector2(4*j-1,-13),cream,2,true)
 
+var stock_rows: Array = []
+
+func visit(id: String, action := "harvest") -> bool:
+	if reduced:
+		return false
+	for k in stock_rows.size():
+		for n in stock_rows[k].size():
+			if stock_rows[k][n].id == id:
+				tending = true
+				_align()
+				walker.chore = ("fish" if k == 0 else "egg") if action == "harvest" else "release"
+				var x := perch[n].x if k == 0 else birds[n].x
+				walker.go(Vector3(x, .145, .43 if k == 0 else -.83), 0 if k == 0 else PI, true)
+				return true
+	for plot in farm.last_crops:
+		if plot.id == id:
+			tending = true
+			_align()
+			walker.chore = action
+			var at: Vector3 = farm.plot_position(plot)
+			walker.go(Vector3(at.x, .145, at.z - farm.CELL.z * .5), 0, true)
+			return true
+	return false
+
+func walk_to(ray: Vector3, direction: Vector3) -> void:
+	if reduced:
+		return
+	var at = Plane(Vector3.UP, .145).intersects_ray(ray, direction)
+	if at == null:
+		return
+	if absf(at.x) < .48 and at.z > -2.1 and at.z < 5.5:
+		walker.go(at, 0, false)
+	elif at.x > 0 and at.x < 4.1 and at.z > -.95 and at.z < .48:
+		walker.go(at, 0, false)
+
+func pick_animal(point: Vector2) -> bool:
+	var best := clampf(get_viewport().get_visible_rect().size.y * .48 / camera.size, 20, 44)
+	var id := ""
+	for k in stock_rows.size():
+		for n in stock_rows[k].size():
+			var model: Node3D = farm.fish[n] if k == 0 else farm.hens[n]
+			var at := model.position + Vector3.UP * (.0 if k == 0 else .32)
+			var gap := point.distance_to(camera.unproject_position(at))
+			if k == 1 and farm.eggs[n].visible:
+				gap = minf(gap, point.distance_to(camera.unproject_position(farm.eggs[n].position)))
+			if model.visible and gap < best:
+				best = gap
+				id = stock_rows[k][n].id
+	if id.is_empty():
+		return false
+	farm.job_requested.emit("animal:" + id)
+	return true
+
 func _activate(index: int) -> void:
 	if index == 0 and not harvest_job.is_empty():
 		farm.job_requested.emit(harvest_job)
+	elif index in [1,2] and not stock_rows.is_empty():
+		var rows: Array = stock_rows[index - 1]
+		var chosen: Dictionary = rows[0]
+		for row in rows:
+			if row.mature:
+				chosen = row
+				break
+			if not row.stocked and chosen.stocked:
+				chosen = row
+		farm.job_requested.emit("animal:" + str(chosen.id))
 	elif index == 4:
 		if not offer.is_empty():
 			farm.job_requested.emit(offer)
@@ -153,9 +272,10 @@ func _align() -> void:
 		at.x = clampf(at.x, 61, maxf(61,screen.x - farm.sidebar - b.size.x - 6))
 		at.y = clampf(at.y, 55, maxf(55, screen.y - 71 - b.size.y))
 		b.position = at.round()
-		b.visible = farm.sidebar == 0 and (zoom <= 1.01 or at.distance_to(anchor) < b.size.x)
+		b.visible = trail.is_empty() and (k != 0 or not tending) and farm.sidebar == 0 and (zoom <= 1.01 or at.distance_to(anchor) < b.size.x)
 
 func _start_pair() -> void:
+	_clear_trail()
 	var pair := fingers.values()
 	distance = pair[0].distance_to(pair[1])
 	midpoint = (pair[0] + pair[1]) * 0.5
@@ -197,6 +317,11 @@ func _input(event: InputEvent) -> void:
 			_pan_by(event.position - previous)
 			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and pressed and fingers.size() < 2:
+		_hold_plot()
+		if not trail.is_empty():
+			_trace(event.position)
+			get_viewport().set_input_as_handled()
+			return
 		if start.distance_to(event.position) > 7:
 			dragging = true
 		if dragging and not pinching:
@@ -204,6 +329,14 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		pressed = false
+		hold_at = 0
+		if not trail.is_empty():
+			_trace(event.position)
+			var job := "plot:" + ",".join(trail)
+			_clear_trail()
+			get_viewport().set_input_as_handled()
+			farm.job_requested.emit(job)
+			return
 		if dragging or pinching:
 			dragging = false
 			get_viewport().set_input_as_handled()
@@ -225,6 +358,8 @@ func _zoom_at(factor: float, at: Vector2, movement := Vector2.ZERO) -> void:
 
 func begin(event: InputEventMouseButton) -> void:
 	if event.button_index == MOUSE_BUTTON_LEFT:
+		if farm.sidebar == 0 and drag_limit > 0 and _on_map(event.position):
+			hold_at = Time.get_ticks_msec() + 320
 		start = event.position
 		pressed = true
 		dragging = fingers.size() > 1
@@ -238,6 +373,7 @@ func _notice(k: int, text: String, at: Vector3) -> void:
 	anchors[k] = at
 
 func update(data: Dictionary) -> void:
+	drag_limit = int(data.get("dragLimit", 0))
 	var count := 0
 	harvest_job = ""
 	var first := Vector3.ZERO
@@ -245,16 +381,17 @@ func update(data: Dictionary) -> void:
 		if plot.mature and plot.species:
 			if count == 0:
 				first = farm.plot_position(plot)
-				if str(plot.id) not in data.riceSlots and plot.species not in ["CROP_03", "CROP_05"]:
+				if str(plot.id) not in data.riceSlots and plot.species == "CROP_01":
 					harvest_job = "harvest:" + str(plot.id)
 			count += 1
 	_notice(0, "Thu · %d" % count if count else "", first + Vector3.UP * 0.94)
+	stock_rows = [data.pond, data.coop]
 	for k in [1,2]:
 		var ready := 0
 		for row in (data.pond if k == 1 else data.coop):
 			if row.stocked and row.mature:
 				ready += 1
-		_notice(k, (("Cá" if k == 1 else "Trứng") + " · " + str(ready)) if ready else "", farm.REGIONS[k] + Vector3.UP * (0.97 if k == 1 else 1.95))
+		_notice(k, (("Cá" if k == 1 else "Trứng") + " · " + str(ready)) if ready else ("Ao" if k == 1 else "Chuồng"), Vector3(4.76, .89, 2.88) if k == 1 else farm.COOP_ORIGIN + Vector3.UP * 2.26)
 	_notice(3, ("Nhận canh" if data.kitchen.isSoup else "Nhận cơm") if data.kitchen.state == "ready" else "", farm.KITCHEN_ORIGIN + Vector3.UP * 1.62)
 	var next: String = data.expansion.id if data.expansion != null else ""
 	if next != offer or span == 14.9:
@@ -307,11 +444,15 @@ func _part(parent: Node3D, shape: String, pos: Vector3, size: Vector3, tint: Col
 	return part
 
 func _process(delta: float) -> void:
+	_hold_plot()
 	if reduced:
 		return
 	elapsed += minf(delta,0.1)
 	farm.water.set_shader_parameter("clock",elapsed)
-	walker.pose(elapsed)
+	walker.advance(elapsed, minf(delta, .1))
+	if tending and walker.working <= 0:
+		tending = false
+		_align()
 	for k in birds.size():
 		var t := elapsed * 1.5 + k * 2.7
 		var bird: Node3D = farm.hens[k]
