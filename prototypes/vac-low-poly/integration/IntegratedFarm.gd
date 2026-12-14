@@ -21,6 +21,7 @@ func _ready() -> void:
 	farm.show_inventory = true
 	farm.room_requested.connect(_show_room, CONNECT_DEFERRED)
 	farm.inventory_requested.connect(_open_inventory, CONNECT_DEFERRED)
+	farm.job_requested.connect(_open_work, CONNECT_DEFERRED)
 	farm.work_requested.connect(_open_work, CONNECT_DEFERRED)
 	farm_view = farm
 	add_child(farm)
@@ -87,6 +88,8 @@ func _show_room(index: int) -> void:
 	add_child(view)
 	if index == 4:
 		farm_view.show_kitchen(view.art)
+		view.motion_button.button_pressed = farm_view.life.reduced
+		view.motion_button.toggled.connect(func(value: bool) -> void: farm_view.life.reduced = value)
 	elif index != 3:
 		view.art.hide()
 	farm_view.camera.make_current()
@@ -231,11 +234,12 @@ func _close_inventory() -> void:
 	_refresh_land()
 
 
-func _open_work() -> void:
+func _open_work(requested_job := "") -> void:
 	if farm_view == null or inventory_view != null or work_view != null or not _show_farm():
 		return
 	farm_view.process_mode = Node.PROCESS_MODE_DISABLED
 	var work = WORK.instantiate()
+	work.requested_job = requested_job
 	work.dismissed.connect(_close_work, CONNECT_DEFERRED)
 	work_view = work
 	add_child(work)

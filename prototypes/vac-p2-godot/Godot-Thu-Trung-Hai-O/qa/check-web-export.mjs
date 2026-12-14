@@ -80,6 +80,28 @@ function checkKitchenBridge(bundle) {
   }
 
   let call = reopen();
+  const initial = call('GET', '/land');
+  assert.equal(call('POST', '/work/run', { id: 'reclaim:1', confirmed: true }).ok, false);
+  assert.deepEqual(call('GET', '/land'), initial);
+  for (const count of [14, 28]) {
+    const before = call('GET', '/land');
+    const { id, gold, stamina, tiles } = before.expansion;
+    assert.equal(call('POST', '/work/run', { id }).ok, false);
+    assert.deepEqual(call('GET', '/land'), before);
+    assert.equal(call('POST', '/work/run', { id, confirmed: true }).ok, true);
+    call = reopen();
+    const after = call('GET', '/land');
+    assert.equal(after.plots.length, count);
+    assert.equal(after.gold, before.gold - gold);
+    assert.equal(after.stamina, before.stamina - stamina);
+    assert.deepEqual(after.plots.slice(0, before.plots.length), before.plots);
+    assert.deepEqual(after.plots.slice(before.plots.length).map(({ x, z }) => ({ x, z })), tiles);
+    assert.equal(call('POST', '/work/run', { id, confirmed: true }).ok, false);
+    assert.deepEqual(call('GET', '/land'), after);
+  }
+  assert.equal(call('GET', '/land').expansion, null);
+  saved.clear();
+  call = reopen();
   assert.equal(call('POST', '/work/run', { id: 'repair:KITCHEN', confirmed: true }).ok, true);
   const land = call('GET', '/land');
   assert.equal(new Set(land.plots.map(plot => plot.x + ',' + plot.z)).size, land.plots.length);

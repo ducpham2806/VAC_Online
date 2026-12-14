@@ -4,6 +4,20 @@ extends Node3D
 signal room_requested(index: int)
 signal inventory_requested
 signal work_requested
+signal job_requested(job: String)
+
+const CELL := Vector3(1.39,0.105,1.62)
+var life
+var soil_paints := {}
+var water := ShaderMaterial.new()
+var crown_groups: Array[Node3D] = []
+
+func plot_position(plot: Dictionary) -> Vector3:
+	# New western strips extend outwards, preserving every existing position.
+	var col := int(plot.x)
+	var x := col if col < 3 else 2 - col
+	return Vector3(-5.49 + (x + 0.5) * CELL.x, 0.20, 0.68 + (int(plot.z) + 0.5) * CELL.z)
+
 
 var show_inventory := false
 var inventory_button: Button
@@ -46,6 +60,10 @@ func _ready() -> void:
 	_make_farm()
 	_flush_batches()
 	_make_hud()
+	if show_inventory:
+		life = load("res://farm/integration/FieldLife.gd").new()
+		life.crowns = crown_groups
+		add_child(life)
 	_select_region(0)
 	get_viewport().size_changed.connect(_fit_camera)
 	_fit_camera()
@@ -57,6 +75,7 @@ func _make_meshes() -> void:
 	var box := BoxMesh.new()
 	box.size = Vector3.ONE
 	meshes["box"] = box
+	meshes["tile"] = _tile_mesh()
 	var prism := CylinderMesh.new()
 	prism.radial_segments = 16
 	prism.rings = 0
@@ -114,7 +133,7 @@ func _piece(shape: String, point: Vector3, dimensions: Vector3, color: Color, ti
 	var pose := Transform3D(Basis.from_euler(tilt).scaled_local(dimensions), point)
 	batches[key].append(pose)
 
-func _flush_batches() -> void:
+func _flush_batches(parent: Node3D = self) -> void:
 	for key in batches:
 		var multimesh := MultiMesh.new()
 		multimesh.transform_format = MultiMesh.TRANSFORM_3D
@@ -129,19 +148,15 @@ func _flush_batches() -> void:
 		paint.albedo_color = Color.html(key.get_slice(":", 1))
 		paint.roughness = 0.92
 		if paint.albedo_color.to_html(false) == GRASS.to_html(false):
-			var noise := FastNoiseLite.new()
-			noise.frequency = 0.087
-			noise.fractal_octaves = 4
-			var gradient := Gradient.new()
-			gradient.colors = PackedColorArray([Color("#9fb893"), Color.WHITE])
-			var texture := NoiseTexture2D.new()
-			texture.noise = noise
-			texture.color_ramp = gradient
-			texture.width = 512
-			texture.height = 512
-			paint.albedo_texture = texture
-		group.material_override = paint
-		add_child(group)
+			var meadow := ShaderMaterial.new()
+			meadow.shader = preload("./integration/Meadow.gdshader")
+			group.material_override = meadow
+		elif key in ["edge:199da9","edge:52dadd"]:
+			water.shader = preload("./integration/PondWater.gdshader")
+			group.material_override = water
+		else:
+			group.material_override = paint
+		parent.add_child(group)
 	batches.clear()
 
 func _make_lighting() -> void:
@@ -163,6 +178,8 @@ func _make_lighting() -> void:
 	sun.light_color = Color("#fff4dc")
 	sun.light_energy = 0.51
 	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 37.0
+	sun.shadow_blur = 1.65
 	add_child(sun)
 
 var sidebar := 0.0
@@ -179,11 +196,15 @@ const STORE := Vector3(-2.65, 0.14, -2.8)
 
 func set_sidebar(width: float) -> void:
 	sidebar = width
+	marker.visible = width > 0
 	resources.get_parent().offset_right = -16 - sidebar
 	resources.get_parent().offset_left = -16 - sidebar - resources.get_parent().get_combined_minimum_size().x
 	_fit_camera()
 
 func _fit_camera() -> void:
+	if life != null:
+		life.fit()
+		return
 	var viewport := get_viewport().get_visible_rect().size
 	var height := maxf(viewport.y, 1)
 	if not show_inventory:
@@ -213,33 +234,29 @@ func sync_land(data: Dictionary) -> void:
 	meal.visible = not kitchen_selected and data.kitchen.state == "ready"
 	soup.visible = meal.visible and data.kitchen.isSoup
 	meal.visible = meal.visible and not soup.visible
+	life.update(data)
 	if last_crops == data.plots:
 		return
 	last_crops = data.plots
 	for child in beds.get_children():
 		child.queue_free()
-	var columns := 1
-	var rows := 1
 	for plot in last_crops:
-		columns = maxi(columns, int(plot.x) + 1)
-		rows = maxi(rows, int(plot.z) + 1)
-	var cell := Vector3(4.17 / columns, 0.105, 3.24 / rows)
-	for plot in last_crops:
-		# The fixture appends reclaimed plots. Tile coordinates keep rows stable.
-		var x := int(plot.x)
-		var z := int(plot.z)
-		var at := Vector3(-5.49 + (x + 0.5) * cell.x, 0.20, 0.68 + (z + 0.5) * cell.z)
+		var at := plot_position(plot)
 		var soil := MeshInstance3D.new()
-		soil.mesh = meshes["box"]
-		soil.scale = cell * 0.945
+		soil.mesh = meshes["tile"]
+		soil.scale = CELL * 0.945
 		soil.position = at
 		soil.name = plot.id
-		var paint := StandardMaterial3D.new()
-		paint.albedo_color = Color("#99552e") if plot.species else Color("#b57745")
-		soil.material_override = paint
+		var planted: bool = plot.species != null
+		if not soil_paints.has(planted):
+			var paint := ShaderMaterial.new()
+			paint.shader = preload("./integration/Soil.gdshader")
+			paint.set_shader_parameter("planted",planted)
+			soil_paints[planted] = paint
+		soil.material_override = soil_paints[planted]
 		beds.add_child(soil)
 		if plot.species:
-			_plant(plot, at + Vector3.UP * 0.06, minf(cell.x,cell.z))
+			_plant(plot, at + Vector3.UP * 0.06, minf(CELL.x,CELL.z))
 
 var soup: Node3D
 func _plant(plot: Dictionary, at: Vector3, width: float) -> void:
@@ -275,7 +292,7 @@ func _meadow() -> void:
 		var x := rng.randf_range(-14, 14)
 		var z := rng.randf_range(-10, 10)
 		var at := Vector3(x, 0.14, z)
-		if absf(x) < 5.55 and absf(z) < 4:
+		if (absf(x) < 5.55 and absf(z) < 4) or (x < -1 and x > -11.3 and z > 0.45 and z < 7.4):
 			continue
 		if k % 7 == 0:
 			_piece("detail", at + Vector3.UP * 0.083, Vector3(0.13,0.1,0.13), Color("#ffe584") if k % 2 else Color("#fff6d9"))
@@ -284,15 +301,15 @@ func _meadow() -> void:
 	for k in 48:
 		var x := rng.randf_range(-12, 12)
 		var z := rng.randf_range(-9, 9)
-		if absf(x) > 7.2 or z < -6.1 or z > 7.6:
+		if x > 7.2 or x < -12.1 or z < -6.1 or z > 8.75 or (x < -7 and z < -1.5):
 			_tree(Vector3(x, 0.14, z), rng.randf_range(0.65, 1.19))
-	for k in 32:
-		var z := k * 0.5 - 3.6
-		var x := sin(z * 0.72) * (0.14 if z < 4 else 1.2)
-		_piece("edge", Vector3(x, 0.146, z), Vector3(1.39 + 0.12 * sin(k), 0.014, 1.55), PATH)
-	for k in 20:
-		_piece("edge", Vector3(-4.92 + k * 0.52, 0.15, -0.53 + sin(k) * 0.065), Vector3(1.55, 0.022, 1.45), PATH)
-		_piece("detail", Vector3(rng.randf_range(-0.5,0.5),0.165,k * 0.46 - 2), Vector3(0.25,0.029,0.17), Color("#f8d789"))
+	for k in 58:
+		var z := rng.randf_range(-2.4,8)
+		var x := rng.randf_range(-0.49,0.49) + sin(z*0.72)*smoothstep(3,6,z)*1.2
+		if k % 2 == 0:
+			x = rng.randf_range(-4.8,5.1)
+			z = rng.randf_range(-0.96,-0.14)
+		_piece("detail",Vector3(x,0.144,z),Vector3(0.15,0.018,0.10),Color("#edbd76") if k%3 else Color("#b78447"))
 
 func _livestock() -> void:
 	for x in [2.14, 3.61]:
@@ -329,7 +346,7 @@ func _make_farm() -> void:
 	_meadow()
 	for side in [-1, 1]:
 		for k in 10:
-			var at := Vector3(side * (1.1 + k * 0.58), 0.14, 4.51)
+			var at := Vector3(side * (1.1 + k * 0.58), 0.14, 7.52 if side < 0 and show_inventory else 4.51)
 			_piece("prism", at + Vector3.UP * 0.23, Vector3(0.12, 0.52, 0.12), BAMBOO)
 			if k < 9:
 				for y in [0.18, 0.35]:
@@ -364,7 +381,7 @@ func _make_farm() -> void:
 	_clay_jar(Vector3(-3.94, 0.14, -1.47), 1.0)
 	_clay_jar(Vector3(-4.24, 0.14, -1.25), 0.72)
 	_pond()
-	_tree(Vector3(-5.2, 0.13, -2.1), 1.25)
+	_tree(Vector3(-5.85, 0.13, -2.55), 1.13)
 	_tree(Vector3(-4.2, 0.13, -4.45), 0.88)
 	_tree(Vector3(1.1, 0.13, -4.45), 1.02)
 	_tree(Vector3(5.3, 0.13, -2.8), 0.92)
@@ -377,9 +394,60 @@ func _make_farm() -> void:
 		var x := -5.48 + index * 0.60
 		var z := -0.34 + (index % 2) * 0.28
 		_piece("detail", Vector3(x, 0.16, z), Vector3(0.27, 0.11, 0.22), STONE, Vector3(0, index * 0.76, 0))
-	for at in [Vector3(-5.56, 0.14, 1.4), Vector3(-1.72, 0.14, 3.99), Vector3(3.9, 0.14, -0.2), Vector3(5.34, 0.14, -0.4), Vector3(0.91, 0.14, -4.01), Vector3(-3.1, 0.14, 4.22), Vector3(2.15, 0.14, 4.62)]:
+	for at in [Vector3(3.9, 0.14, -0.2), Vector3(5.34, 0.14, -0.4), Vector3(0.91, 0.14, -4.01), Vector3(2.15, 0.14, 4.62)]:
 		_leaves(at)
-	_farmer(Vector3(-0.25, 0.15, 1.22))
+	if not show_inventory:
+		_farmer(Vector3(-0.25, 0.15, 1.22))
+
+func _tile_mesh() -> ArrayMesh:
+	# Bevel the edges of a shared unit shingle so the highlight follows its lip.
+	var cube := BoxMesh.new()
+	cube.subdivide_width = 3
+	cube.subdivide_depth = 3
+	cube.subdivide_height = 3
+	var arrays := cube.get_mesh_arrays()
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	for k in points.size():
+		var p := points[k]
+		var core := p.clamp(Vector3.ONE * -0.34,Vector3.ONE * 0.34)
+		var normal := (p-core).normalized()
+		points[k] = core + normal*0.16
+		normals[k] = normal
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var result := ArrayMesh.new()
+	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return result
+
+func _trim(origin: Vector3, m: float, coop: bool) -> void:
+	var trim := Color("#28748a") if coop else Color("#af4c1f")
+	for side in [-1,1]:
+		for k in 5:
+			var angle := 0.16 + k*0.176
+			for end in [-1,1]:
+				var at := Vector3(end*1.62,0.94+0.96*cos(angle),side*1.58*sin(angle))
+				_piece("tile",origin+at*m,Vector3(0.18,0.24,0.44)*m,trim,Vector3(side*angle*0.84,0,0))
+		for k in 6:
+			var pos := Vector3(-1.12 + 0.45*k,0.14,side*1.005)
+			_piece("tile",origin+pos*m,Vector3(0.44,0.28,0.20)*m,STONE.lightened(0.08*(k%3)))
+		for k in 4:
+			var pos := Vector3(1.35,0.14,-0.72+0.48*k)
+			_piece("tile",origin+pos*m,Vector3(0.18,0.28,0.46)*m,STONE.lightened(0.08*(k%3)))
+		var light := origin + Vector3(side*0.52,1.09,1.24)*m
+		_piece("facets",light,Vector3(0.21,0.28,0.21)*m,Color("#ffbd39"))
+		for y in [-0.13,0.13]:
+			_piece("prism",light+Vector3.UP*y*m,Vector3(0.14,0.06,0.14)*m,DARK_WOOD)
+	for k in 5:
+		var angle := (k-2)*0.66
+		var arch := Vector3(sin(angle)*0.46,0.89+cos(angle)*0.46,1.17)
+		_piece("tile",origin+arch*m,Vector3(0.32,0.145,0.20)*m,trim.lightened(0.08),Vector3(0,0,-angle))
+	if coop:
+		for k in 4:
+			_piece("tile",origin+Vector3(0,0.18-k*0.035,1.16+k*0.16)*m,Vector3(0.72,0.095,0.15)*m,BAMBOO)
+		_piece("prism",origin+Vector3(1.36,1.35,0)*m,Vector3(0.72,0.13,0.72)*m,DARK_WOOD,Vector3(0,0,PI/2))
+		for k in 3:
+			_piece("tile",origin+Vector3(1.45,1.17+k*0.17,0)*m,Vector3(0.11,0.072,0.52)*m,BAMBOO)
 
 func _roof(origin: Vector3, amount: float, tint: Color) -> void:
 	for side in [-1, 1]:
@@ -390,11 +458,12 @@ func _roof(origin: Vector3, amount: float, tint: Color) -> void:
 			_piece("box", origin + center * amount, Vector3(3.28, 0.16, 0.43) * amount, tint.darkened(0.22), tilt)
 			for k in 10:
 				var at := center + Vector3((k - 4.5) * 0.325, 0.069, 0)
-				_piece("facets", origin + at * amount, Vector3(0.47, 0.21, 0.56) * amount, tint.lightened(((row + k * 7) % 4) * 0.038), tilt)
+				_piece("tile", origin + at * amount, Vector3(0.323, 0.167, 0.416) * amount, tint.lightened(((row + k * 7) % 4) * 0.046), tilt)
 	_piece("prism", origin + Vector3.UP * amount * 1.084, Vector3(0.23, 3.5, 0.23) * amount, tint.lightened(0.14), Vector3(0, 0, PI / 2))
 
 func _house(origin: Vector3, coop: bool) -> void:
-	var m := 0.73 if coop else 1.0
+	var m := 0.77 if coop else 1.0
+	_trim(origin,m,coop)
 	_piece("box", origin + Vector3.UP * 0.76 * m, Vector3(2.7,1.44,2.01) * m, Color("#ffda86"))
 	_piece("prism", origin + Vector3.UP * 1.45 * m, Vector3(0.84,2.65,1.97) * m, Color("#f5bb62"), Vector3(0,0,PI/2))
 	if not coop:
@@ -440,6 +509,9 @@ func _htx_stall() -> void:
 	_piece("box", HTX_ORIGIN + Vector3(0, 1.13, 0.57), Vector3(1.41, 0.18, 0.08), DARK_WOOD)
 	for k in 6:
 		_piece("facets", HTX_ORIGIN + Vector3(k * 0.18 - 0.45,0.76,0.43), Vector3(0.19,0.18,0.19), Color("#ed4931") if k < 3 else Color("#89d23a"))
+	for k in 7:
+		var edge := Vector3((k-3)*0.222,1.22,0.675)
+		_piece("tile",HTX_ORIGIN+edge,Vector3(0.22,0.18,0.12),Color("#ffe5a4") if k%2 else Color("#bc3921"))
 	var sign := Label3D.new()
 	sign.text = "HTX"
 	sign.font_size = 41
@@ -461,6 +533,11 @@ func show_kitchen(art: Node3D = null) -> void:
 		art.show()
 
 func _kitchen_stall() -> void:
+	_roof(KITCHEN_ORIGIN+Vector3(0,0.96,-0.38),0.49,Color("#c74b26"))
+	for side in [-1,1]:
+		_piece("prism",KITCHEN_ORIGIN+Vector3(side*0.67,0.64,-0.13),Vector3(0.10,1.3,0.10),DARK_WOOD)
+	for k in 4:
+		_piece("tile", KITCHEN_ORIGIN+Vector3(-0.51,1.31+0.16*k,-0.46),Vector3(0.29,0.16,0.26),STONE.lightened(0.09*(k%2)))
 	var kitchen := preload("res://art/KitchenSet.tscn").instantiate() as Node3D
 	kitchen.position = KITCHEN_ORIGIN + Vector3.UP * 0.16
 	kitchen.scale = Vector3.ONE * 0.31
@@ -500,6 +577,17 @@ func _pond() -> void:
 	_piece("edge", center, Vector3(4.52, 0.17, 3.42), Color("#bc9a66"))
 	_piece("edge", center + Vector3.UP * 0.085, Vector3(4.25, 0.04, 3.21), Color("#52dadd"))
 	_piece("edge", center + Vector3.UP * 0.107, Vector3(3.70, 0.005, 2.67), Color("#199da9"))
+	for k in 24:
+		var a := TAU*k/24.0
+		var at := center + Vector3(1.86*cos(a),0.114,1.38*sin(a))
+		_piece("facets",at,Vector3(0.34,0.008,0.086),Color("#74e0cd"),Vector3(0,PI/2-a,0))
+	for k in 11:
+		var a := 0.3 + k*0.103
+		var pos := center+Vector3(2.13*cos(a),0.08,1.61*sin(a))
+		_piece("cone",pos+Vector3.UP*0.21,Vector3(0.12,0.54,0.09),Color("#539540"),Vector3(0,0,sin(k)*0.45))
+		if k%3 == 0:
+			_piece("prism",pos+Vector3.UP*0.32,Vector3(0.028,0.65,0.028),Color("#6b8d36"))
+			_piece("facets",pos+Vector3.UP*0.64,Vector3(0.085,0.24,0.085),Color("#9c592b"))
 	for index in 16:
 		var angle := (index + 0.35) * TAU / 16.0
 		var point := center + Vector3(cos(angle) * 2.02, 0.11, sin(angle) * 1.47)
@@ -520,17 +608,34 @@ func _pond() -> void:
 		_piece("prism", center + Vector3(-1.51, 0.11, z), Vector3(0.12, 0.22, 0.12), DARK_WOOD)
 
 func _tree(origin: Vector3, amount: float) -> void:
+	# Far trees remain batched. Group the nearby canopy around its trunk.
+	var sway := show_inventory and absf(origin.x) < 6 and absf(origin.z) < 5
+	if sway:
+		_flush_batches()
 	_piece("prism", origin + Vector3.UP * 0.63 * amount, Vector3(0.31, 1.28, 0.31) * amount, DARK_WOOD)
+	var crown := Node3D.new() if sway else null
+	if sway:
+		_flush_batches()
+		crown.position = origin + Vector3.UP * amount * 0.8
+		add_child(crown)
+		crown_groups.append(crown)
+		origin -= crown.position
 	for index in 6:
 		var angle := index * TAU / 6.0
 		var point := origin + Vector3(cos(angle) * 0.49, 1.43 + (index % 3) * 0.17, sin(angle) * 0.46) * amount
 		if amount > 1.05:
 			_piece("facets", point + Vector3(0.19, -0.075, 0.50) * amount, Vector3.ONE * 0.25, Color("#ff8927"))
+		for j in 3:
+			var leaf_at := point + Vector3(0.46*cos(angle+j*0.52), 0.24*j-0.15, 0.46*sin(angle+j*0.52))*amount
+			_piece("facets",leaf_at,Vector3(0.58,0.42,0.61)*amount,Color("#1d833f").lightened(j*0.052),Vector3(0.23,angle,0.24))
 		var width := 1.18 + (index % 2) * 0.19
 		_piece("facets", point, Vector3(width, 1.18, width * 0.92) * amount,
 			Color("#207a39").lightened(index * 0.037), Vector3(0.12, angle, 0.17))
 	_piece("facets", origin + Vector3(0.10, 2.15, -0.04) * amount,
 		Vector3(1.22, 0.85, 1.14) * amount, Color("#58af3c"))
+
+	if sway:
+		_flush_batches(crown)
 
 func _hen(origin: Vector3, feathers: Color) -> void:
 	_piece("facets", origin + Vector3(0, 0.30, 0), Vector3(0.63, 0.48, 0.45), feathers)
@@ -635,6 +740,9 @@ func _rounded(color: Color) -> StyleBoxFlat:
 	return style
 
 func _unhandled_input(event: InputEvent) -> void:
+	if life != null and event is InputEventMouseButton and event.pressed:
+		life.begin(event)
+		return
 	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT or event.pressed:
 		return
 	var ray_origin := camera.project_ray_origin(event.position)
@@ -653,9 +761,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick_region(1)
 	elif GARDEN_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(0)
-	else:
+	elif not _extra_plot(ray_origin, direction):
 		return
 	get_viewport().set_input_as_handled()
+
+func _extra_plot(ray: Vector3, direction: Vector3) -> bool:
+	for plot in last_crops:
+		var box := AABB(plot_position(plot) - CELL*0.5, CELL)
+		if box.intersects_ray(ray,direction) != null:
+			job_requested.emit("plot:" + str(plot.id))
+			return true
+	return false
 
 func _pick_region(index: int) -> void:
 	_select_region(index)
@@ -668,3 +784,4 @@ func _select_region(index: int) -> void:
 	marker.position = REGIONS[index] + Vector3(0, 0.058 if show_inventory else 0.32, 0)
 	var region_scale := [Vector3(4.85, 1.0, 3.84), Vector3(4.45, 1.0, 3.4), Vector3(4.1, 1.0, 3.35), Vector3(1.85, 1.0, 1.65), Vector3(1.92, 1.0, 1.70)]
 	marker.scale = region_scale[index]
+	marker.visible = not show_inventory or sidebar > 0

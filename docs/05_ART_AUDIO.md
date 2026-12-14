@@ -88,6 +88,8 @@ Hậu kỳ bắt buộc: `tools/art/recolor_outline.py --check` phải ra 0 pixe
 
 ### AR-60 · Chuyển hệ đồ họa low-poly theo từng lớp
 
+P2 · Mua từng lô kế bên qua lệnh khai hoang hiện có. Giữ kích thước luống, đánh dấu lô mở tiếp, có thu phóng và nút về toàn cảnh. Cử động trang trí không thay đổi giờ chơi.
+
 P2 · Thử một thửa đất liên tục theo yêu cầu ngày 14/12/2026. Vườn, Ao, Chuồng, Bếp và HTX cùng camera. Chạm công trình để đổi bảng thao tác ngay tại chỗ. Mái ngói cong, tán cây tròn, nền cỏ sáng và lối đất ấm. Dựng hình riêng cho VAC từ ảnh tham khảo của PO.
 
 [Bếp Củi P2](qa/P2-BEP-CUI-3D-2026-12-12.md) dùng cùng bố cục trên bản đồ và trong phòng. Chỉ bật lửa, hơi và nắp chuyển động khi đang nấu. Chế độ giảm chuyển động giữ nắp đóng và hơi tĩnh. Khi chín, mẹt hiện đúng bát của món đang chờ nhận. Sau khi nhận hoặc khi đọc lỗi, mẹt để trống.

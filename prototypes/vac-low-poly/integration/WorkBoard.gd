@@ -18,6 +18,7 @@ var detail: Label
 var run: Button
 var close: Button
 var retry: Button
+var requested_job := ""
 var pending_confirm := ""
 var snapshot: Dictionary = {}
 var last_ok := false
@@ -162,6 +163,37 @@ func _receive(result: int, code: int, _headers: PackedStringArray, content: Pack
 		group_select.add_item(group.name)
 	group_select.select(previous)
 	_update_jobs()
+	if not requested_job.is_empty():
+		var target := requested_job
+		requested_job = ""
+		if target.begins_with("plot:"):
+			var tile := target.trim_prefix("plot:")
+			# Only select a suggested action. The player can change it or close.
+			target = _plot_action(tile)
+		for group in snapshot.groups.size():
+			var jobs: Array = snapshot.groups[group].jobs
+			for index in jobs.size():
+				if jobs[index].id == target:
+					group_select.select(group)
+					_update_jobs()
+					job_select.select(index)
+					_show_job()
+					if target.begins_with("reclaim:") and jobs[index].get("confirm") != null:
+						pending_confirm = target
+						run.text = "Xác nhận mua"
+					return
+		feedback.text = "Ô đất đã thay đổi. Đóng bảng để cập nhật."
+		feedback.show()
+		run.hide()
+
+func _plot_action(tile: String) -> String:
+	for action in ["plant:", "water:", "harvest:"]:
+		for group in snapshot.groups:
+			for job in group.jobs:
+				var id: String = job.id
+				if id == action + tile or id.begins_with(action + tile + ":"):
+					return id
+	return ""
 
 func _failed() -> void:
 	busy = false

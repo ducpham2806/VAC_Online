@@ -1,7 +1,7 @@
 import { ANIMAL_SLOTS, SLICE_CROPS, SLICE_KITCHEN_ID, SLOT_SPECIES, sliceUnlockLevel } from '../../../../src/data/sliceContent';
 import { POT_MAX_INGREDIENTS, STARTER_RECIPE_ID } from '../../../../src/domain/cooking';
-import { OBSTACLES, plotId, reclaimCost, RECLAIM_REGIONS, REPAIRS, STRUCTURE_IDS } from '../../../../src/domain/estate';
-import { findItem, growMs, isMature, MAX_POND_MUD, MUD_ITEM_ID, withRegen } from '../../../../src/domain/farm';
+import { estateOf, OBSTACLES, plotId, reclaimCost, RECLAIM_REGIONS, REPAIRS, STRUCTURE_IDS } from '../../../../src/domain/estate';
+import { EXPAND_STAMINA, findItem, growMs, isMature, MAX_POND_MUD, MUD_ITEM_ID, withRegen } from '../../../../src/domain/farm';
 import { boardOf, makeOrder } from '../../../../src/domain/orders';
 import { SEASON_EPOCH_MS } from '../../../../src/domain/season';
 import { applyChapterTwoBatch, loadChapterTwoSave, serverApply } from '../../../../src/engine/sliceServer';
@@ -216,10 +216,17 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
     if (invalidSave) return reply(409, { ok: false, message: 'Bản lưu Chương 2 không hợp lệ, đã dừng ghi.' });
     // One read-only view at the session clock. No fixture initialization or writes.
     if (method === 'GET' && path === '/land') {
+      const next = estateOf(save).reclaimed;
+      const region = RECLAIM_REGIONS[next];
       const fields = save.tiles.filter(tile => tile.zoneType === 'LAND');
       const left = Math.min(...fields.map(tile => tile.tileX));
       const top = Math.min(...fields.map(tile => tile.tileY));
       return reply(200, {
+        expansion: region ? {
+          id: `reclaim:${next}`, gold: reclaimCost(next), stamina: EXPAND_STAMINA,
+          tiles: region.map(tile => ({ x: tile.x - left, z: tile.y - top })),
+        } : null,
+        riceSlots: regions.garden.ids,
         plots: fields.map(tile => ({
           x: tile.tileX - left, z: tile.tileY - top,
           id: tile.id, species: tile.itemId, mature: Boolean(tile.itemId && isMature(tile, now)),
