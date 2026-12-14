@@ -196,7 +196,16 @@ export function createFarmSession({ chapter2Fixture = false, workFixture = false
   }
 
   function boardState() {
-    const board = workState(save, now, regions.garden.ids);
+    const board = {
+      ...workState(save, now, regions.garden.ids),
+      livestock: (['pond', 'coop'] as const).flatMap(region =>
+        snapshot(region).board.map((row, index) => ({
+          ...row, region, number: index + 1,
+          price: (region === 'pond' ? fish! : hen!).buyCostGold,
+          locked: region === 'coop' && !estateOf(save).repaired.includes('COOP'),
+          minutes: row.matureAt === null ? null : Math.max(0, Math.ceil((row.matureAt - now) / 60000)),
+        }))),
+    };
     if (!chapter2Fixture) return board;
     const trial = chapterTwo(save, choice);
     const genealogy = board.groups.find(group => group.name === 'Gia Phả');

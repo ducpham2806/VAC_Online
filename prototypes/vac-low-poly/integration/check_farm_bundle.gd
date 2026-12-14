@@ -114,6 +114,24 @@ func _run() -> void:
 		_finish(key, "FARM_BUNDLE")
 		return
 	_gestures(farm)
+	_press(farm.life.notices[1])
+	await process_frame
+	var pond_picker = host.work_view
+	await _wait_work(pond_picker)
+	_check(pond_picker.selected_job().get("id") == "harvest:P25_8", "Notice prioritizes ready fish")
+	_press(pond_picker.plot_choices.get_child(1))
+	_check(pond_picker.run.disabled and not pond_picker.run.visible, "No early harvest")
+	_press(pond_picker.plot_choices.get_child(2))
+	_check(pond_picker.selected_job().get("id") == "plant:P27_8", "Empty pond slot can be stocked")
+	_press(pond_picker.close)
+	await process_frame
+	_press(farm.life.notices[2])
+	await process_frame
+	var coop_picker = host.work_view
+	await _wait_work(coop_picker)
+	_check(coop_picker.pending_confirm == "repair:COOP" and coop_picker.detail.visible, "Repair quote before stocking")
+	_press(coop_picker.close)
+	await process_frame
 	var empty: Dictionary = farm.last_crops[2]
 	_click(farm.camera.unproject_position(farm.plot_position(empty)))
 	await process_frame

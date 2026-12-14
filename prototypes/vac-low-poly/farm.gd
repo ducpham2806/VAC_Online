@@ -788,6 +788,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick_region(4)
 	elif HTX_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(3)
+	elif life != null and sidebar == 0 and life.pick_animal(event.position):
+		pass
 	elif COOP_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(2)
 	elif POND_HITBOX.intersects_ray(ray_origin, direction) != null:
@@ -795,9 +797,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif sidebar > 0 and GARDEN_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(0)
 	elif not _pick_plot(ray_origin, direction):
-		if GARDEN_HITBOX.intersects_ray(ray_origin, direction) == null:
+		if GARDEN_HITBOX.intersects_ray(ray_origin, direction) != null:
+			_pick_region(0)
+		elif life != null and sidebar == 0:
+			life.walk_to(ray_origin, direction)
+		else:
 			return
-		_pick_region(0)
 	get_viewport().set_input_as_handled()
 
 func _pick_plot(ray: Vector3, direction: Vector3) -> bool:

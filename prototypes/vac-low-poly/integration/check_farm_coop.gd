@@ -71,6 +71,15 @@ func _run() -> void:
 	await process_frame
 	_check(actor.transform == paused, "Reduced motion holds the farmer in place")
 	farm.life.reduced = false
+	actor.go(Vector3(3, .145, .43), 0, true)
+	var dry := true
+	var arrived := false
+	for tick in 420:
+		actor.advance(tick / 60.0, 1.0 / 60)
+		dry = dry and not farm.POND_HITBOX.has_point(actor.position)
+		arrived = arrived or (actor.position.is_equal_approx(Vector3(3, .145, .43)) and actor.working > 0)
+	_check(dry and arrived and is_zero_approx(actor.position.x) and actor.working == 0,
+		"Farmer reaches bank, works and stays out of water")
 	_check(farm != null and host.room_view == null and root.content_scale_size == Vector2i.ZERO,
 		"Launcher opens the farm")
 	if farm == null:
@@ -132,6 +141,18 @@ func _run() -> void:
 		_finish(key)
 		return
 	_check(farm.tabs[2].button_pressed and farm.region_label.text == "Chuồng Gà Ri", "Return highlights the coop")
+	_click(farm.camera.unproject_position(farm.hens[0].position + Vector3.UP * .32))
+	await process_frame
+	var animal = host.work_view
+	_check(animal != null and animal.tile_id == "P20_13", "Tap a moving hen")
+	if animal == null:
+		_finish(key, "FARM_COOP")
+		return
+	var deadline := Time.get_ticks_msec() + 5500
+	while animal.busy and Time.get_ticks_msec() < deadline:
+		await process_frame
+	_press(animal.close)
+	await process_frame
 	_click(farm.camera.unproject_position(farm.COOP_ORIGIN + Vector3(0, 0.77, 0)))
 	opened = await _opened(host)
 	_check(opened, "The coop building on the map opens the board")

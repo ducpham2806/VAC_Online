@@ -163,3 +163,28 @@ it('chạm ô chỉ đọc giá giống và thời gian chín của đúng ô tr
   });
   expect(plant()).toMatchObject({ ok: false, gold: planted.save.gold });
 });
+
+it('Ao và Chuồng · chọn đúng ô, xác nhận sửa, chống thả trùng và mở lại', () => {
+  const options = {workFixture: true, chapter2Fixture: true, fullStamina: true};
+  let session = createFarmSession(options);
+  const read = () => session.dispatch('GET', '/work', '').payload;
+  const run = (id: string, confirmed = false) =>
+    session.dispatch('POST', '/work/run', JSON.stringify({id, confirmed})).payload;
+  expect(read()).toMatchObject({livestock: [
+    {id: 'P25_8', mature: true}, {id: 'P26_8', mature: false}, {id: 'P27_8', stocked: false},
+    {id: 'P20_13', locked: true}, {id: 'P21_13', locked: true},
+  ]});
+  expect(run('repair:COOP')).toMatchObject({ok: false});
+  for (const id of ['harvest:P25_8', 'plant:P27_8', 'repair:COOP', 'plant:P20_13']) {
+    expect(run(id, true)).toMatchObject({ok: true});
+  }
+  const saved = session.serialize();
+  expect(run('plant:P20_13')).toMatchObject({ok: false});
+  expect(session.serialize()).toBe(saved);
+  const state = read();
+  expect(state).toMatchObject({livestock: [
+    {mature: false}, {}, {stocked: true}, {locked: false, stocked: true}, {stocked: false},
+  ]});
+  session = createFarmSession({...options, persisted: snapshot(session)});
+  expect(read()).toEqual(state);
+});

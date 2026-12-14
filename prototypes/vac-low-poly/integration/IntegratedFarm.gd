@@ -127,6 +127,10 @@ func _show_room(index: int) -> void:
 	_layout_tools()
 
 func _after_action(_result: int, _code: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
+	if room_index in [0, 1, 2] and room_view != null:
+		var state: Dictionary = room_view.current
+		if state.get("results", []) == [true] and state.has("targetIds"):
+			farm_view.life.visit(state.targetIds[0])
 	_layout_tools()
 	_refresh_land()
 
@@ -247,6 +251,8 @@ func _open_work(requested_job := "") -> void:
 func _close_work() -> void:
 	if work_view == null:
 		return
+	if not work_view.completed_tile.is_empty():
+		farm_view.life.visit(work_view.completed_tile)
 	remove_child(work_view)
 	work_view.queue_free()
 	work_view = null

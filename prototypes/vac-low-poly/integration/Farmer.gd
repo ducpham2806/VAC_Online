@@ -138,14 +138,59 @@ func pose(time: float) -> void:
 	var progress := minf(1.0,local/WALK)
 	var distance := TRAVEL*(progress-sin(TAU*progress)*.055)
 	var cycle := distance/(STEP*2)
-	var swing := sin(TAU*cycle)*moving
 	var rest := local-WALK
 	var turn := smoothstep(STOP-.86,STOP,rest)
 	var wave := smoothstep(0,.38,rest)*(1-smoothstep(1.27,1.8,rest)) if not back else 0.0
 	position = Vector3(.036*sin(TAU*cycle),.145,-1.75+(TRAVEL-distance if back else distance))
 	rotation.y = PI*(1.0 if back else 0.0)+PI*turn+.29*wave
-	body.position.y = .487+.024*swing*swing+.008*sin(time*3.1)
-	body.rotation = Vector3(.083*moving,.114*swing,.054*swing-.062*wave)
+	_animate(time, cycle, moving, wave)
+
+var route: Array[Vector3] = []
+var directed := false
+var stride := 0.0
+var working := 0.0
+var facing := 0.0
+
+func go(at: Vector3, direction: float, task: bool) -> void:
+	directed = true
+	route.clear()
+	# Follow the centre lane between rows, even when retargeted mid-walk.
+	if absf(at.z - position.z) > .05:
+		route.append(Vector3(0, .145, position.z))
+		route.append(Vector3(0, .145, at.z))
+	route.append(at)
+	facing = direction
+	working = 1.25 if task else 0.0
+
+func advance(time: float, delta: float) -> void:
+	if not directed:
+		pose(time)
+		return
+	var reach := 0.0
+	var moving := 0.0
+	if not route.is_empty():
+		var offset := route[0] - position
+		var step := minf(offset.length(), 2.55 * delta)
+		if step > .0001:
+			rotation.y = lerp_angle(rotation.y, atan2(offset.x, offset.z), minf(1, delta * 16))
+			position = position.move_toward(route[0], step)
+			stride += step / (2 * STEP)
+			moving = 1.0
+		if position.distance_to(route[0]) < .001:
+			route.pop_front()
+	elif working > 0:
+		rotation.y = lerp_angle(rotation.y, facing, minf(1, delta * 14))
+		working = maxf(0, working - delta)
+		reach = pow(sin(TAU * working / 1.25), 2)
+		if working == 0:
+			# Leave the animal or crop visible and available for the next tap.
+			route.append(Vector3(0, .145, position.z))
+	_animate(time, stride, moving, 0, reach)
+
+func _animate(time: float, cycle: float, moving: float, wave: float, reach := 0.0) -> void:
+	var swing := sin(TAU*cycle)*moving
+	body.position.y = .487-.088*reach+.024*swing*swing+.008*sin(time*3.1)
+	body.rotation = Vector3(.59*reach+.083*moving,.114*swing,.054*swing-.062*wave)
 	head.rotation = Vector3(-.187+.032*cos(TAU*cycle*2)*moving,-.082*swing+.12*sin(time*1.7),.114*wave)
 	hat.rotation.x = -.244+.032*swing+.077*wave
 	scarf.rotation.x = .48*moving+.17*sin(time*6.3)
@@ -153,6 +198,6 @@ func pose(time: float) -> void:
 		_step(k,cycle,moving)
 		var side := -1.0 if k == 0 else 1.0
 		var hello := wave if k == 1 else 0.0
-		arms[k].rotation = Vector3(-side*.66*cos(TAU*cycle)*moving,0,side*(.236+1.62*hello))
+		arms[k].rotation = Vector3(-1.18*reach-side*.66*cos(TAU*cycle)*moving,0,side*(.236+1.62*hello))
 		elbows[k].rotation = Vector3(-.29-.24*moving,0,hello*(1.09+.48*sin(time*13)))
 		eyes[k].scale.y = 1.0-.94*smoothstep(.93,1.0,cos(time*2.35))

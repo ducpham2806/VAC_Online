@@ -111,9 +111,65 @@ func _draw_product(b: Button, k: int) -> void:
 		for j in [-1,1]:
 			b.draw_line(c+Vector2(4*j,-8),c+Vector2(4*j-1,-13),cream,2,true)
 
+var stock_rows: Array = []
+
+func visit(id: String) -> void:
+	if reduced:
+		return
+	for k in stock_rows.size():
+		for n in stock_rows[k].size():
+			if stock_rows[k][n].id == id:
+				var x := perch[n].x if k == 0 else birds[n].x
+				walker.go(Vector3(x, .145, .43 if k == 0 else -.83), 0 if k == 0 else PI, true)
+				return
+	for plot in farm.last_crops:
+		if plot.id == id:
+			var at: Vector3 = farm.plot_position(plot)
+			walker.go(Vector3(at.x, .145, at.z - farm.CELL.z * .5), 0, true)
+			return
+
+func walk_to(ray: Vector3, direction: Vector3) -> void:
+	if reduced:
+		return
+	var at = Plane(Vector3.UP, .145).intersects_ray(ray, direction)
+	if at == null:
+		return
+	if absf(at.x) < .48 and at.z > -2.1 and at.z < 5.5:
+		walker.go(at, 0, false)
+	elif at.x > 0 and at.x < 4.1 and at.z > -.95 and at.z < .48:
+		walker.go(at, 0, false)
+
+func pick_animal(point: Vector2) -> bool:
+	var best := clampf(get_viewport().get_visible_rect().size.y * .48 / camera.size, 20, 44)
+	var id := ""
+	for k in stock_rows.size():
+		for n in stock_rows[k].size():
+			var model: Node3D = farm.fish[n] if k == 0 else farm.hens[n]
+			var at := model.position + Vector3.UP * (.0 if k == 0 else .32)
+			var gap := point.distance_to(camera.unproject_position(at))
+			if k == 1 and farm.eggs[n].visible:
+				gap = minf(gap, point.distance_to(camera.unproject_position(farm.eggs[n].position)))
+			if model.visible and gap < best:
+				best = gap
+				id = stock_rows[k][n].id
+	if id.is_empty():
+		return false
+	farm.job_requested.emit("animal:" + id)
+	return true
+
 func _activate(index: int) -> void:
 	if index == 0 and not harvest_job.is_empty():
 		farm.job_requested.emit(harvest_job)
+	elif index in [1,2] and not stock_rows.is_empty():
+		var rows: Array = stock_rows[index - 1]
+		var chosen: Dictionary = rows[0]
+		for row in rows:
+			if row.mature:
+				chosen = row
+				break
+			if not row.stocked and chosen.stocked:
+				chosen = row
+		farm.job_requested.emit("animal:" + str(chosen.id))
 	elif index == 4:
 		if not offer.is_empty():
 			farm.job_requested.emit(offer)
@@ -249,12 +305,13 @@ func update(data: Dictionary) -> void:
 					harvest_job = "harvest:" + str(plot.id)
 			count += 1
 	_notice(0, "Thu · %d" % count if count else "", first + Vector3.UP * 0.94)
+	stock_rows = [data.pond, data.coop]
 	for k in [1,2]:
 		var ready := 0
 		for row in (data.pond if k == 1 else data.coop):
 			if row.stocked and row.mature:
 				ready += 1
-		_notice(k, (("Cá" if k == 1 else "Trứng") + " · " + str(ready)) if ready else "", farm.REGIONS[k] + Vector3.UP * (0.97 if k == 1 else 1.95))
+		_notice(k, (("Cá" if k == 1 else "Trứng") + " · " + str(ready)) if ready else ("Ao" if k == 1 else "Chuồng"), Vector3(4.76, .89, 2.88) if k == 1 else farm.COOP_ORIGIN + Vector3.UP * 2.26)
 	_notice(3, ("Nhận canh" if data.kitchen.isSoup else "Nhận cơm") if data.kitchen.state == "ready" else "", farm.KITCHEN_ORIGIN + Vector3.UP * 1.62)
 	var next: String = data.expansion.id if data.expansion != null else ""
 	if next != offer or span == 14.9:
@@ -311,7 +368,7 @@ func _process(delta: float) -> void:
 		return
 	elapsed += minf(delta,0.1)
 	farm.water.set_shader_parameter("clock",elapsed)
-	walker.pose(elapsed)
+	walker.advance(elapsed, minf(delta, .1))
 	for k in birds.size():
 		var t := elapsed * 1.5 + k * 2.7
 		var bird: Node3D = farm.hens[k]

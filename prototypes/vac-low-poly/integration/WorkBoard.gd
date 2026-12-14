@@ -20,6 +20,8 @@ var close: Button
 var retry: Button
 var requested_job := ""
 var tile_id := ""
+var completed_tile := ""
+var animal_price := 0
 var plot_choices: HBoxContainer
 var plot_jobs: Array[Dictionary] = []
 var plot_index := 0
@@ -67,8 +69,8 @@ func _ready() -> void:
 	job_select.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	job_select.item_selected.connect(func(_index: int) -> void: _show_job())
 	body.add_child(job_select)
-	if requested_job.begins_with("plot:"):
-		tile_id = requested_job.trim_prefix("plot:")
+	if requested_job.begins_with("plot:") or requested_job.begins_with("animal:"):
+		tile_id = requested_job.get_slice(":", 1)
 		group_select.hide()
 		job_select.hide()
 		plot_choices = HBoxContainer.new()
@@ -165,6 +167,10 @@ func _receive(result: int, code: int, _headers: PackedStringArray, content: Pack
 		_failed()
 		return
 	var previous := maxi(0, group_select.selected)
+	if decoded.data.get("ok", false):
+		var action: String = selected_job().get("id", "")
+		if action.get_slice(":", 0) in ["plant", "harvest", "water", "mud"]:
+			completed_tile = action.get_slice(":", 1)
 	snapshot = decoded.data
 	if choices.is_empty() and tile_id.is_empty():
 		_build_mix_slots(int(snapshot.potMax))
@@ -177,7 +183,15 @@ func _receive(result: int, code: int, _headers: PackedStringArray, content: Pack
 	]
 	heading.text = "Việc nông trại · Thử Chương 2" if snapshot.has("chapter2") else "Việc nông trại"
 	if not tile_id.is_empty():
-		_render_plot()
+		if requested_job.begins_with("animal:"):
+			if last_ok and completed_tile == tile_id:
+				busy = true
+				_controls()
+				dismissed.emit()
+			else:
+				_render_animal()
+		else:
+			_render_plot()
 		return
 	group_select.clear()
 	for group in snapshot.groups:
@@ -202,6 +216,70 @@ func _receive(result: int, code: int, _headers: PackedStringArray, content: Pack
 		feedback.text = "Ô đất đã thay đổi. Đóng bảng để cập nhật."
 		feedback.show()
 		run.hide()
+
+func _select_animal(id: String) -> void:
+	if busy:
+		return
+	tile_id = id
+	feedback.hide()
+	_render_animal()
+
+func _render_animal() -> void:
+	for child in plot_choices.get_children():
+		plot_choices.remove_child(child)
+		child.queue_free()
+	plot_jobs.clear()
+	pending_confirm = ""
+	run.hide()
+	detail.text = "Ô đã thay đổi. Đóng bảng để cập nhật."
+	var selected: Dictionary = {}
+	for row in snapshot.livestock:
+		if row.id == tile_id:
+			selected = row
+	if selected.is_empty():
+		_controls()
+		return
+	var pond: bool = selected.region == "pond"
+	heading.text = ("Ao cá rô" if pond else "Chuồng Gà Ri") + " · Ô %d" % selected.number
+	for row in snapshot.livestock:
+		if row.region != selected.region:
+			continue
+		var state := "Trống"
+		if row.locked:
+			state = "Cần sửa"
+		elif row.stocked:
+			state = "Thu cá" if pond else "Nhặt trứng"
+			if not row.mature:
+				state = "Còn %d phút" % row.minutes
+		var b := _button("Ô %d · %s" % [row.number, state], _select_animal.bind(row.id), row.id == tile_id)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		plot_choices.add_child(b)
+	var target := ("harvest:" if selected.stocked else "plant:") + tile_id
+	if selected.locked:
+		target = "repair:COOP"
+		run.text = "Xác nhận sửa chuồng"
+	elif selected.stocked:
+		detail.text = "Còn %d lứa" % selected.cycles
+		if not selected.mature:
+			detail.text += " · Dùng bảng Việc để tiến đến mốc tiếp theo."
+			_controls()
+			return
+		run.text = "Thu cá" if pond else "Nhặt trứng"
+	else:
+		animal_price = int(selected.price)
+		run.text = "Thả cá rô" if pond else "Thả Gà Ri"
+		detail.text = "Giá giống · %d vàng" % animal_price
+		if snapshot.gold < animal_price:
+			detail.text += " · Chưa đủ vàng"
+	for group in snapshot.groups:
+		for job in group.jobs:
+			if job.id == target:
+				if job.get("confirm") != null:
+					detail.text = _plain(job.confirm) + " Bản đồ hiện 2 ô đầu."
+					pending_confirm = target
+				plot_jobs.append(job)
+				run.show()
+	_controls()
 
 func _render_plot() -> void:
 	for child in plot_choices.get_children():
@@ -340,7 +418,9 @@ func _controls() -> void:
 		run.disabled = inactive or plot_jobs.is_empty()
 		if not run.disabled:
 			var parts: PackedStringArray = plot_jobs[plot_index].id.split(":")
-			if parts[0] == "plant":
+			if parts[0] == "plant" and parts.size() == 2:
+				run.disabled = snapshot.gold < animal_price
+			elif parts[0] == "plant":
 				run.disabled = snapshot.gold < snapshot.seedPrices[parts[2]]
 			elif parts[0] == "mud":
 				run.disabled = snapshot.mud < 1

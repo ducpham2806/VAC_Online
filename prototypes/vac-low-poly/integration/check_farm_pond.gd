@@ -58,7 +58,20 @@ func _run() -> void:
 	if farm == null:
 		_finish(key, "FARM_POND")
 		return
-	_click(farm.camera.unproject_position(farm.REGIONS[1]))
+	# A swimming fish now has its own action. Open the overview on clear water.
+	_click(farm.camera.unproject_position(farm.fish[0].position))
+	await process_frame
+	var picker = host.work_view
+	_check(picker != null and picker.tile_id == "P25_8", "Tap the first swimming fish")
+	if picker == null:
+		_finish(key, "FARM_POND")
+		return
+	var deadline := Time.get_ticks_msec() + 5500
+	while picker.busy and Time.get_ticks_msec() < deadline:
+		await process_frame
+	_press(picker.close)
+	await process_frame
+	_click(farm.camera.unproject_position(Vector3(3.58, .21, 3.23)))
 	opened = await _opened(host)
 	_check(opened and host.room_index == 1, "Clicking the pond on the map opens Ao")
 	if not opened:
