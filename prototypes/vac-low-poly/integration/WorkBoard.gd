@@ -19,6 +19,12 @@ var run: Button
 var close: Button
 var retry: Button
 var requested_job := ""
+var life
+var walked := false
+var pending_action := {}
+var shade := ColorRect.new()
+var travel := CenterContainer.new()
+var cancel_walk: Button
 var tile_id := ""
 var completed_tile := ""
 var animal_price := 0
@@ -40,7 +46,7 @@ func _plain(text: String) -> String:
 	return result_icons.sub(message, "", true).replace("  ", " ").strip_edges()
 
 func _ready() -> void:
-	var shade := ColorRect.new()
+	set_process(false)
 	shade.color = Color(0.20, 0.13, 0.08, 0.60)
 	add_child(shade)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -95,6 +101,14 @@ func _ready() -> void:
 	if not tile_id.is_empty():
 		run.custom_minimum_size.x = 148
 		close.custom_minimum_size.x = 94
+	# Keep map input blocked while showing the walking farmer.
+	add_child(travel)
+	travel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	travel.anchor_bottom = 0
+	travel.offset_bottom = 72
+	cancel_walk = _button("", _cancel_walk)
+	travel.add_child(cancel_walk)
+	travel.hide()
 	retry.hide()
 	close.grab_focus()
 	var web := get_node_or_null("/root/P2Web")
@@ -167,6 +181,8 @@ func _receive(result: int, code: int, _headers: PackedStringArray, content: Pack
 		_failed()
 		return
 	var previous := maxi(0, group_select.selected)
+	if walked and not decoded.data.get("ok", false):
+		life.walker.abandon_task()
 	if decoded.data.get("ok", false):
 		var action: String = selected_job().get("id", "")
 		if action.get_slice(":", 0) in ["plant", "harvest", "water", "mud"]:
@@ -355,6 +371,8 @@ func _choose_plot(index: int) -> void:
 	_controls()
 
 func _failed() -> void:
+	if walked:
+		life.walker.abandon_task()
 	busy = false
 	snapshot.clear()
 	retry.show()
@@ -447,4 +465,45 @@ func _execute() -> void:
 			if choice.selected > 0:
 				selected.append(str(choice.get_selected_metadata()))
 	feedback.show()
-	_send({"id": job.id, "ingredients": selected, "confirmed": pending_confirm == job.id})
+	var payload := {"id": job.id, "ingredients": selected, "confirmed": pending_confirm == job.id}
+	if life == null or tile_id.is_empty() or life.reduced or job.id == "repair:COOP":
+		_send(payload)
+		return
+	if not life.visit(tile_id):
+		feedback.text = "Ô đã thay đổi. Đóng bảng để cập nhật."
+		return
+	pending_action = payload
+	busy = true
+	_controls()
+	shade.hide()
+	cancel_walk.text = "Đang đi · " + run.text + "     ×  Hủy"
+	travel.show()
+	cancel_walk.grab_focus()
+	set_process(true)
+
+func _cancel_walk() -> void:
+	if pending_action.is_empty():
+		return
+	set_process(false)
+	pending_action = {}
+	life.walker.abandon_task()
+	dismissed.emit()
+
+func _process(delta: float) -> void:
+	# IntegratedFarm pauses map input while this board is open. Advance only
+	# the actor until arrival, then hand the exact selection to the dispatcher.
+	if pending_action.is_empty():
+		return
+	var step := minf(delta, .1)
+	life.elapsed += step
+	life.walker.advance(life.elapsed, step)
+	if not life.walker.route.is_empty():
+		return
+	set_process(false)
+	var payload := pending_action
+	pending_action = {}
+	walked = true
+	travel.hide()
+	shade.show()
+	busy = false
+	_send(payload)

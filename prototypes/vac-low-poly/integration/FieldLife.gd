@@ -113,20 +113,21 @@ func _draw_product(b: Button, k: int) -> void:
 
 var stock_rows: Array = []
 
-func visit(id: String) -> void:
+func visit(id: String) -> bool:
 	if reduced:
-		return
+		return false
 	for k in stock_rows.size():
 		for n in stock_rows[k].size():
 			if stock_rows[k][n].id == id:
 				var x := perch[n].x if k == 0 else birds[n].x
 				walker.go(Vector3(x, .145, .43 if k == 0 else -.83), 0 if k == 0 else PI, true)
-				return
+				return true
 	for plot in farm.last_crops:
 		if plot.id == id:
 			var at: Vector3 = farm.plot_position(plot)
 			walker.go(Vector3(at.x, .145, at.z - farm.CELL.z * .5), 0, true)
-			return
+			return true
+	return false
 
 func walk_to(ray: Vector3, direction: Vector3) -> void:
 	if reduced:

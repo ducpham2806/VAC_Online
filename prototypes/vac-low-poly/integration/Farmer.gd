@@ -162,6 +162,11 @@ func go(at: Vector3, direction: float, task: bool) -> void:
 	facing = direction
 	working = 1.25 if task else 0.0
 
+func abandon_task() -> void:
+	working = 0
+	route.clear()
+	route.append(Vector3(0, .145, position.z))
+
 func advance(time: float, delta: float) -> void:
 	if not directed:
 		pose(time)

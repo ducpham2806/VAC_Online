@@ -123,6 +123,18 @@ func _run() -> void:
 	_check(pond_picker.run.disabled and not pond_picker.run.visible, "No early harvest")
 	_press(pond_picker.plot_choices.get_child(2))
 	_check(pond_picker.selected_job().get("id") == "plant:P27_8", "Empty pond slot can be stocked")
+	_press(pond_picker.run)
+	await process_frame
+	_check(pond_picker.busy and pond_picker.pending_action.get("id") == "plant:P27_8"
+		and not farm.life.walker.route.is_empty(), "Walk before dispatch")
+	_press(pond_picker.cancel_walk)
+	await process_frame
+	_check(host.work_view == null and farm.life.walker.working == 0, "Cancel before reaching pond")
+	_press(farm.life.notices[1])
+	await process_frame
+	pond_picker = host.work_view
+	await _wait_work(pond_picker)
+	_check(not pond_picker.snapshot.livestock[2].stocked, "Cancelled fish was never stocked")
 	_press(pond_picker.close)
 	await process_frame
 	_press(farm.life.notices[2])

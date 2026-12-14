@@ -244,6 +244,7 @@ func _open_work(requested_job := "") -> void:
 	farm_view.process_mode = Node.PROCESS_MODE_DISABLED
 	var work = WORK.instantiate()
 	work.requested_job = requested_job
+	work.life = farm_view.life
 	work.dismissed.connect(_close_work, CONNECT_DEFERRED)
 	work_view = work
 	add_child(work)
@@ -251,7 +252,7 @@ func _open_work(requested_job := "") -> void:
 func _close_work() -> void:
 	if work_view == null:
 		return
-	if not work_view.completed_tile.is_empty():
+	if not work_view.completed_tile.is_empty() and not work_view.walked:
 		farm_view.life.visit(work_view.completed_tile)
 	remove_child(work_view)
 	work_view.queue_free()
