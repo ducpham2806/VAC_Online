@@ -126,3 +126,10 @@
 - Thu phóng theo tâm hai ngón.
 - Nhấc một ngón để kéo tiếp.
 - Kiểm cơm và canh sau tải lại.
+
+## 14/12/2026 · Luống màu
+- [Ảnh và kiểm Vườn](qa/P2-GREENS-2026-12-14.md).
+- Thêm Rau Muống và Hành Lá vào Vườn.
+- Cây lớn theo trạng thái ô.
+- Thu theo số ô, giữ ô bên cạnh.
+- Mở lại kiểm tồn Kho.

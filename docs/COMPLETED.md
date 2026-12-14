@@ -2,6 +2,13 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 14/12/2026 · Đi đến ô
+- [Kiểm thao tác theo ô](qa/P2-WALK-2026-12-14.md).
+- Chỉ gửi lệnh sau khi đến nơi.
+- Bấm Hủy để bỏ việc đang chờ.
+- Tải lại giữa đường giữ nguyên kho.
+- Giảm chuyển động vẫn thực hiện ngay.
+
 ## 14/12/2026 · Ao và Chuồng
 - [Chạm cá, gà và trứng](qa/P2-ANIMALS-2026-12-14.md).
 - Xem giá, lứa và thời gian theo ô.
@@ -15,13 +22,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Xem vàng còn lại trước khi gieo.
 - Tưới hoặc bón khi đủ điều kiện.
 - Thu cây chín theo ô.
-
-## 14/12/2026 · Luống màu
-- [Ảnh và kiểm Vườn](qa/P2-GREENS-2026-12-14.md).
-- Thêm Rau Muống và Hành Lá vào Vườn.
-- Cây lớn theo trạng thái ô.
-- Thu theo số ô, giữ ô bên cạnh.
-- Mở lại kiểm tồn Kho.
 
 ## 14/12/2026 · Mở rộng đất P2
 - [Nông trại](qa/P2-VALLEY-2026-12-14.md) có camera kéo, thu phóng và nút 1×.
