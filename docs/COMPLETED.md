@@ -2,6 +2,12 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 14/12/2026 · Nông trại liền cảnh
+- [Ảnh P2](qa/P2-LAND-2026-12-14.md) trên máy tính.
+- Chạm công trình để đổi thao tác cùng camera.
+- Ô đất theo bản lưu, vàng và thể lực theo phiên.
+- Hồ sơ mẫu riêng có sẵn vật nuôi và cây trồng.
+
 ## 13/12/2026 · Server và lưu Chương 2
 - [Luật thưởng](qa/P2-SERVER-CH2-2026-12-13.md) dùng chung cho hồ sơ thử và máy chủ P2 cục bộ.
 - Giữ khóa P1 và tách hồ sơ.
