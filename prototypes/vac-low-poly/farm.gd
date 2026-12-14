@@ -792,16 +792,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick_region(2)
 	elif POND_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(1)
-	elif GARDEN_HITBOX.intersects_ray(ray_origin, direction) != null:
+	elif sidebar > 0 and GARDEN_HITBOX.intersects_ray(ray_origin, direction) != null:
 		_pick_region(0)
-	elif not _extra_plot(ray_origin, direction):
-		return
+	elif not _pick_plot(ray_origin, direction):
+		if GARDEN_HITBOX.intersects_ray(ray_origin, direction) == null:
+			return
+		_pick_region(0)
 	get_viewport().set_input_as_handled()
 
-func _extra_plot(ray: Vector3, direction: Vector3) -> bool:
+func _pick_plot(ray: Vector3, direction: Vector3) -> bool:
+	# Use the soil surface, leaving paths between rows for the garden overview.
 	for plot in last_crops:
-		var box := AABB(plot_position(plot) - CELL*0.5, CELL)
-		if box.intersects_ray(ray,direction) != null:
+		var center := plot_position(plot)
+		var hit := false
+		if plot.x >= 3:
+			# Keep the full tap area on expansion land, including sloped edges.
+			hit = AABB(center - CELL * 0.5, CELL).intersects_ray(ray, direction) != null
+		else:
+			var at = Plane(Vector3.UP, center.y).intersects_ray(ray, direction)
+			hit = at != null and absf(at.x - center.x) < CELL.x * 0.47 and absf(at.z - center.z) < CELL.z * 0.42
+		if hit:
 			job_requested.emit("plot:" + str(plot.id))
 			return true
 	return false

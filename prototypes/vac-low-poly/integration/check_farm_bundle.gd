@@ -114,6 +114,26 @@ func _run() -> void:
 		_finish(key, "FARM_BUNDLE")
 		return
 	_gestures(farm)
+	var empty: Dictionary = farm.last_crops[2]
+	_click(farm.camera.unproject_position(farm.plot_position(empty)))
+	await process_frame
+	_check(host.work_view != null, "Tapping original empty land opens its own seed selection")
+	if host.work_view == null:
+		_finish(key, "FARM_BUNDLE")
+		return
+	var picker = host.work_view
+	await _wait_work(picker)
+	_check(picker.tile_id == empty.id and picker.plot_jobs.size() > 1 and not picker.group_select.visible,
+		"Only jobs for the chosen plot are displayed")
+	for option in picker.plot_jobs:
+		_check(option.id.begins_with("plant:" + empty.id + ":"), "No actions from other plots")
+	var funds: int = picker.snapshot.gold
+	if picker.plot_jobs.size() > 1:
+		_press(picker.plot_choices.get_child(1))
+		_check(picker.selected_job().id == picker.plot_jobs[1].id and not picker.busy,
+			"Changing seed does not submit it")
+	_press(picker.close)
+	await process_frame
 	var first: Vector3 = farm.plot_position(farm.last_crops[0])
 	var sign: Button = farm.life.notices[4]
 	_check(sign.is_visible_in_tree() and sign.size.y >= 44, "Expansion sign is accessible")
@@ -125,6 +145,7 @@ func _run() -> void:
 		return
 	await _wait_work(host.work_view)
 	var quote = host.work_view
+	_check(quote.snapshot.gold == funds and farm.last_crops[2].species == null, "Closing the seed chooser costs nothing")
 	_check(quote.pending_confirm == "reclaim:0" and quote.snapshot.reclaimed == 0 and quote.detail.visible,
 		"Opening the sign quotes the next plot without charging")
 	var balance := int(quote.snapshot.gold)

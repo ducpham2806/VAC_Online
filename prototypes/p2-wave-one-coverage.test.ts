@@ -141,3 +141,25 @@ it('Kho và HTX cùng đọc tồn rau củ từ bản lưu', () => {
   expect(session.dispatch('GET', '/inventory', '').payload).toMatchObject(counts);
   expect(session.dispatch('GET', '/htx/board', '').payload).toMatchObject(counts);
 });
+
+it('chạm ô chỉ đọc giá giống và thời gian chín của đúng ô trong phiên', () => {
+  const session = createFarmSession({ workFixture: true, chapter2Fixture: true });
+  const work = () => session.dispatch('GET', '/work', '').payload;
+  const before = session.serialize();
+  const seed = GAME_CATALOG.find(item => item.id === 'CROP_02')!;
+  expect(work()).toMatchObject({
+    seedPrices: { CROP_02: seed.buyCostGold },
+    plots: expect.arrayContaining([{ id: 'P7_7', number: 3, crop: null, mature: false, minutes: null }]),
+  });
+  expect(session.serialize()).toBe(before);
+  const initial = snapshot(session);
+  const plant = () => session.dispatch('POST', '/work/run', JSON.stringify({ id: 'plant:P7_7:CROP_02' })).payload;
+  expect(plant()).toMatchObject({ ok: true, gold: initial.save.gold - seed.buyCostGold });
+  const planted = snapshot(session);
+  const tile = planted.save.tiles.find(t => t.id === 'P7_7')!;
+  expect(work()).toMatchObject({
+    plots: expect.arrayContaining([{ id: tile.id, number: 3, crop: seed.name, mature: false,
+      minutes: Math.ceil((tile.matureAt! - planted.now) / 60_000) }]),
+  });
+  expect(plant()).toMatchObject({ ok: false, gold: planted.save.gold });
+});
