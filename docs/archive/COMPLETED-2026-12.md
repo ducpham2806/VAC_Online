@@ -105,3 +105,10 @@
 - Chạm công trình để đổi thao tác cùng camera.
 - Ô đất theo bản lưu, vàng và thể lực theo phiên.
 - Hồ sơ mẫu riêng có sẵn vật nuôi và cây trồng.
+
+## 14/12/2026 · Chi tiết nông trại
+- [Ảnh và bài kiểm](qa/P2-HARVEST-2026-12-14.md).
+- Ngói, gỗ, đá và vải có vân riêng.
+- Kho và Chuồng có huy hiệu riêng.
+- Nông dân bước, dừng, vẫy tay và quay đầu.
+- Giảm chuyển động giữ tư thế đứng.

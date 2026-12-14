@@ -2,6 +2,13 @@
 
 Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) và [tháng 12](archive/COMPLETED-2026-12.md). Chi tiết từng ngày: [archive nhật ký cũ](archive/WORKLOG-2026-11-03-VIEC_CAN_LAM-muc-F.md); hiện trạng đầy đủ: `17` Phần C. "Đã code" ≠ "đã áp DB thật" ≠ "đã có người chơi".
 
+## 14/12/2026 · Luống màu
+- [Ảnh và kiểm Vườn](qa/P2-GREENS-2026-12-14.md).
+- Thêm Rau Muống và Hành Lá vào Vườn.
+- Cây lớn theo trạng thái ô.
+- Thu theo số ô, giữ ô bên cạnh.
+- Mở lại kiểm tồn Kho.
+
 ## 14/12/2026 · Cảm ứng P2
 - [Kiểm Bếp](qa/P2-TOUCH-2026-12-14.md).
 - Giữ ô không đổi.
@@ -15,13 +22,6 @@ Kết quả theo module. Lưu trữ [tháng 11](archive/COMPLETED-2026-11.md) v�
 - Ghi FPS, P95 và số khoảng khung hình dài.
 - Hủy mẫu khi đổi tab hoặc đổi kích thước.
 - Mẫu chỉ ở trong bộ nhớ.
-
-## 14/12/2026 · Chi tiết nông trại
-- [Ảnh và bài kiểm](qa/P2-HARVEST-2026-12-14.md).
-- Ngói, gỗ, đá và vải có vân riêng.
-- Kho và Chuồng có huy hiệu riêng.
-- Nông dân bước, dừng, vẫy tay và quay đầu.
-- Giảm chuyển động giữ tư thế đứng.
 
 ## 14/12/2026 · Mở rộng đất P2
 - [Nông trại](qa/P2-VALLEY-2026-12-14.md) có camera kéo, thu phóng và nút 1×.
